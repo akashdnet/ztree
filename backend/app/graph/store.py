@@ -9,8 +9,11 @@ import threading
 import time
 from typing import Any, NamedTuple
 
+from fastapi import Depends
 from sqlalchemy import text
 from sqlalchemy.orm import Session
+
+from app.core.db import get_db
 
 from app.core.constants import (
     GRAPH_CACHE_TTL_SECONDS,
@@ -226,7 +229,7 @@ def get_graph_store() -> GraphStore:
     return _graph_store
 
 
-def get_graph(db: Session) -> GraphStore:
+def get_graph(db: Session = Depends(get_db)) -> GraphStore:
     """FastAPI helper to retrieve a fresh GraphStore."""
     store = get_graph_store()
     store.ensure_fresh(db)

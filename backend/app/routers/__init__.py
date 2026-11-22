@@ -8,9 +8,11 @@ from app.routers import (
     locations,
     notes,
     persons,
+    predictions,
     relation_types,
     relationships,
     search,
+    suggestions,
 )
 
 __all__ = [
@@ -23,7 +25,9 @@ __all__ = [
     "locations",
     "notes",
     "persons",
+    "predictions",
     "relation_types",
     "relationships",
     "search",
+    "suggestions",
 ]

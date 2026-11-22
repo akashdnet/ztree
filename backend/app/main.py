@@ -22,9 +22,11 @@ from app.routers import (
     locations,
     notes,
     persons,
+    predictions,
     relation_types,
     relationships,
     search,
+    suggestions,
 )
 
 settings = get_settings()
@@ -67,6 +69,10 @@ app.include_router(feed.router)
 app.include_router(feed.router, prefix="/api/v1")
 app.include_router(graph.router)
 app.include_router(graph.router, prefix="/api/v1")
+app.include_router(suggestions.router)
+app.include_router(suggestions.router, prefix="/api/v1")
+app.include_router(predictions.router)
+app.include_router(predictions.router, prefix="/api/v1")
 
 # Mount local media directory for avatars/photos (§3.6)
 local_media_dir = Path(settings.LOCAL_STORAGE_DIR).resolve()
