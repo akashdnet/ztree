@@ -219,6 +219,13 @@ class GraphStore:
         if current_seq != self._version or not self._nodes:
             self.rebuild(db)
 
+    def get_ego_id(self) -> str | None:
+        """Return the person ID of the Ego node (is_self=True) if present."""
+        for nid, node in self._nodes.items():
+            if node.is_ego:
+                return nid
+        return None
+
 
 # Global singleton instance
 _graph_store: GraphStore = GraphStore()

@@ -432,3 +432,47 @@ def detect_communities(
             result[str(node)] = comm_id
 
     return result
+
+
+def closeness_from(
+    adj: dict[str, list[Any]],
+    src: str,
+    max_hops: int = 4,
+) -> dict[str, float]:
+    r"""Strongest positive path product from `src` to all reachable nodes within `max_hops` (§10.2).
+
+    Only positive edges (category != 'conflict', status != 'ended', weight > 0).
+    Path strength is the product of edge weights: \prod w (0.0 to 1.0).
+    Returns map of node_id -> product along strongest path.
+    """
+    if src not in adj:
+        return {}
+
+    # Max-heap priority queue using negative product: (-prod, hops, node_id)
+    pq: list[tuple[float, int, str]] = [(-1.0, 0, src)]
+    best_prod: dict[str, float] = {src: 1.0}
+
+    while pq:
+        neg_p, hops, curr = heapq.heappop(pq)
+        p = -neg_p
+
+        if p < best_prod.get(curr, 0.0) - 1e-9:
+            continue
+
+        if hops >= max_hops:
+            continue
+
+        for edge in adj.get(curr, []):
+            if edge.status == "ended" or edge.category == "conflict" or edge.weight <= 0:
+                continue
+
+            target = edge.target_id
+            new_p = p * edge.weight
+            new_hops = hops + 1
+
+            if new_p > best_prod.get(target, 0.0) + 1e-9:
+                best_prod[target] = new_p
+                heapq.heappush(pq, (-new_p, new_hops, target))
+
+    return {k: round(v, 4) for k, v in best_prod.items()}
+

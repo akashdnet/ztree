@@ -19,6 +19,7 @@ from app.routers import (
     group_links,
     groups,
     institutions,
+    intel,
     locations,
     notes,
     persons,
@@ -73,6 +74,8 @@ app.include_router(suggestions.router)
 app.include_router(suggestions.router, prefix="/api/v1")
 app.include_router(predictions.router)
 app.include_router(predictions.router, prefix="/api/v1")
+app.include_router(intel.router)
+app.include_router(intel.router, prefix="/api/v1")
 
 # Mount local media directory for avatars/photos (§3.6)
 local_media_dir = Path(settings.LOCAL_STORAGE_DIR).resolve()
