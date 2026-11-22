@@ -14,6 +14,7 @@ from app.core.deps import limiter
 from app.core.errors import register_error_handlers
 from app.routers import (
     auth,
+    backup,
     decision,
     feed,
     graph,
@@ -79,6 +80,8 @@ app.include_router(intel.router)
 app.include_router(intel.router, prefix="/api/v1")
 app.include_router(decision.router)
 app.include_router(decision.router, prefix="/api/v1")
+app.include_router(backup.router)
+app.include_router(backup.router, prefix="/api/v1")
 
 # Mount local media directory for avatars/photos (§3.6)
 local_media_dir = Path(settings.LOCAL_STORAGE_DIR).resolve()
