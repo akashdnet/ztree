@@ -1,19 +1,220 @@
-const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || '';
+import type { components } from './schema';
 
-export interface HealthResponse {
-  status: string;
-  db: string;
-  version: string;
+export type Schemas = components['schemas'];
+export type PersonResponse = Schemas['PersonResponse'];
+export type RelationshipResponse = Schemas['RelationshipResponse'];
+export type InstitutionResponse = Schemas['InstitutionResponse'];
+export type GroupResponse = Schemas['GroupResponse'];
+export type NoteResponse = Schemas['NoteResponse'];
+export type FeedItemResponse = Schemas['FeedItemResponse'];
+export type OmniSearchResponse = Schemas['OmniSearchResponse'];
+export type UserResponse = Schemas['UserResponse'];
+export type TokenResponse = Schemas['TokenResponse'];
+
+export interface LocationNode {
+  id: number;
+  name_en: string;
+  name_bn: string;
+  level: string; // division | district | upazila
+  children?: LocationNode[];
 }
 
-export async function fetchHealth(): Promise<HealthResponse> {
-  const res = await fetch(`${API_BASE_URL}/health`, {
-    headers: {
-      Accept: 'application/json',
-    },
+export interface RelationTypeItem {
+  id: string;
+  category: 'family' | 'social' | 'power' | 'business' | 'conflict';
+  label_bn: string;
+  label_en: string;
+  inverse_id?: string | null;
+  default_strength: number;
+  description_bn?: string;
+}
+
+const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || '';
+
+let accessToken: string | null = null;
+let isRefreshing = false;
+let failedQueue: Array<{
+  resolve: (token: string) => void;
+  reject: (error: unknown) => void;
+}> = [];
+
+const processQueue = (error: unknown, token: string | null = null) => {
+  failedQueue.forEach((prom) => {
+    if (error) {
+      prom.reject(error);
+    } else if (token) {
+      prom.resolve(token);
+    }
   });
-  if (!res.ok) {
-    throw new Error(`HTTP error ${res.status}`);
+  failedQueue = [];
+};
+
+export const authStorage = {
+  getAccessToken: () => accessToken,
+  setAccessToken: (token: string | null) => {
+    accessToken = token;
+  },
+  getRefreshToken: () => localStorage.getItem('pg_refresh_token'),
+  setRefreshToken: (token: string | null) => {
+    if (token) {
+      localStorage.setItem('pg_refresh_token', token);
+    } else {
+      localStorage.removeItem('pg_refresh_token');
+    }
+  },
+  clear: () => {
+    accessToken = null;
+    localStorage.removeItem('pg_refresh_token');
+    localStorage.removeItem('pg_user');
+  },
+  getUser: (): UserResponse | null => {
+    const raw = localStorage.getItem('pg_user');
+    if (!raw) return null;
+    try {
+      return JSON.parse(raw);
+    } catch {
+      return null;
+    }
+  },
+  setUser: (user: UserResponse | null) => {
+    if (user) {
+      localStorage.setItem('pg_user', JSON.stringify(user));
+    } else {
+      localStorage.removeItem('pg_user');
+    }
+  },
+};
+
+export class ApiError extends Error {
+  status: number;
+  data: any;
+
+  constructor(status: number, message: string, data?: any) {
+    super(message);
+    this.name = 'ApiError';
+    this.status = status;
+    this.data = data;
   }
-  return res.json();
+}
+
+export async function apiFetch<T>(
+  endpoint: string,
+  options: RequestInit = {}
+): Promise<T> {
+  const url = `${API_BASE_URL}${endpoint.startsWith('/') ? endpoint : `/${endpoint}`}`;
+  const headers = new Headers(options.headers || {});
+
+  if (!headers.has('Accept')) {
+    headers.set('Accept', 'application/json');
+  }
+
+  const token = authStorage.getAccessToken();
+  if (token && !headers.has('Authorization')) {
+    headers.set('Authorization', `Bearer ${token}`);
+  }
+
+  if (
+    options.body &&
+    !(options.body instanceof FormData) &&
+    !headers.has('Content-Type')
+  ) {
+    headers.set('Content-Type', 'application/json');
+  }
+
+  let response: Response;
+  try {
+    response = await fetch(url, { ...options, headers });
+  } catch (err: any) {
+    throw new ApiError(0, err.message || 'Network error');
+  }
+
+  // Handle 401 Unauthorized with token refresh rotation
+  if (response.status === 401 && !endpoint.includes('/auth/login') && !endpoint.includes('/auth/refresh')) {
+    const refreshToken = authStorage.getRefreshToken();
+    if (!refreshToken) {
+      authStorage.clear();
+      window.dispatchEvent(new CustomEvent('auth:unauthorized'));
+      throw new ApiError(401, 'Unauthorized');
+    }
+
+    if (isRefreshing) {
+      // Queue until refresh resolves
+      try {
+        const newToken = await new Promise<string>((resolve, reject) => {
+          failedQueue.push({ resolve, reject });
+        });
+        headers.set('Authorization', `Bearer ${newToken}`);
+        const retryRes = await fetch(url, { ...options, headers });
+        if (!retryRes.ok) {
+          const errData = await retryRes.json().catch(() => null);
+          throw new ApiError(retryRes.status, errData?.detail || retryRes.statusText, errData);
+        }
+        if (retryRes.status === 204) return undefined as unknown as T;
+        return await retryRes.json();
+      } catch (err) {
+        throw err;
+      }
+    }
+
+    isRefreshing = true;
+
+    try {
+      const refreshRes = await fetch(`${API_BASE_URL}/api/v1/auth/refresh`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ refresh_token: refreshToken }),
+      });
+
+      if (!refreshRes.ok) {
+        authStorage.clear();
+        processQueue(new ApiError(401, 'Session expired'));
+        window.dispatchEvent(new CustomEvent('auth:unauthorized'));
+        throw new ApiError(401, 'Session expired');
+      }
+
+      const tokenData: TokenResponse = await refreshRes.json();
+      authStorage.setAccessToken(tokenData.access_token);
+      authStorage.setRefreshToken(tokenData.refresh_token);
+      processQueue(null, tokenData.access_token);
+
+      // Retry original request
+      headers.set('Authorization', `Bearer ${tokenData.access_token}`);
+      const retryRes = await fetch(url, { ...options, headers });
+      if (!retryRes.ok) {
+        const errData = await retryRes.json().catch(() => null);
+        throw new ApiError(retryRes.status, errData?.detail || retryRes.statusText, errData);
+      }
+      if (retryRes.status === 204) return undefined as unknown as T;
+      return await retryRes.json();
+    } catch (refreshErr) {
+      authStorage.clear();
+      processQueue(refreshErr);
+      window.dispatchEvent(new CustomEvent('auth:unauthorized'));
+      throw refreshErr;
+    } finally {
+      isRefreshing = false;
+    }
+  }
+
+  if (!response.ok) {
+    let errorDetail = response.statusText;
+    let errorData = null;
+    try {
+      errorData = await response.json();
+      if (errorData?.detail) {
+        errorDetail = typeof errorData.detail === 'string'
+          ? errorData.detail
+          : JSON.stringify(errorData.detail);
+      }
+    } catch {
+      // not json
+    }
+    throw new ApiError(response.status, errorDetail, errorData);
+  }
+
+  if (response.status === 204) {
+    return undefined as unknown as T;
+  }
+
+  return response.json();
 }
