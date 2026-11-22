@@ -17,3 +17,56 @@ class DecisionBaseResponse(BaseModel):
     is_estimate: bool = True
     generated_at: str
     highlight_node_ids: list[str] = Field(default_factory=list)
+
+
+class ConflictSimulationRequest(BaseModel):
+    target_id: uuid.UUID
+
+
+class CrossfirePerson(BaseModel):
+    person: DecisionPersonInfo
+    closeness: float
+    tie_to_target: float
+    crossfire_score: float
+    relationship_category: str  # "family" | "friend" | "business_partner" | "other"
+    reason: str
+
+
+class InstitutionExposure(BaseModel):
+    institution_id: str
+    institution_name: str
+    institution_type: str
+    is_owner_linked: bool
+    owner_circle_members: list[DecisionPersonInfo]
+    closeness_sum: float
+
+
+class RetaliationRisk(BaseModel):
+    score: float
+    label: str  # "low" | "medium" | "high"
+    influence_contribution: float
+    allies_count: int
+    allies_contribution: float
+    leverage_score: float
+    leverage_contribution: float
+    payable_amount: float
+    holds_power_over_circle: bool
+    explanation: str
+
+
+class SilverLiningOpponent(BaseModel):
+    person: DecisionPersonInfo
+    conflict_strength_with_target: int
+    closeness_to_owner: float
+    reason: str
+
+
+class ConflictSimulationResponse(DecisionBaseResponse):
+    target: DecisionPersonInfo
+    crossfire_list: list[CrossfirePerson]
+    institutional_exposure: list[InstitutionExposure]
+    exposure_score: float
+    retaliation_risk: RetaliationRisk
+    silver_lining: list[SilverLiningOpponent]
+    summary_en: str
+    summary_bn: str
