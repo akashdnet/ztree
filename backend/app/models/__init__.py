@@ -2,6 +2,7 @@ from app.models.group import FamilyGroup, GroupLink, GroupMember
 from app.models.institution import Institution, PersonInstitution
 from app.models.location import Location
 from app.models.mixins import SyncMixin
+from app.models.note import Note, NoteMention
 from app.models.person import Person
 from app.models.refresh_token import RefreshToken
 from app.models.relation_type import RelationType
@@ -22,4 +23,6 @@ __all__ = [
     "FamilyGroup",
     "GroupMember",
     "GroupLink",
+    "Note",
+    "NoteMention",
 ]
