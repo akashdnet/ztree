@@ -17,13 +17,15 @@ Tracking progress according to `PROJECT_SPEC.md` Section 18.
 ---
 
 ## Phase 1: Backend Foundation
-- [ ] **T1.1** Core modules (`config.py`, `db.py`, `errors.py`, `pagination.py`, `constants.py`)
-- [ ] **T1.2** SyncMixin & baseline migration (`sync_seq_global` + trigger)
-- [ ] **T1.3** Models for `users`, `refresh_tokens`, `locations`, `relation_types`
-- [ ] **T1.4** `utils/uuid7.py` and `utils/mentions.py` skeletons
-- [ ] **T1.5** Auth service (`security.py`, `/auth/*` routers, Argon2id, JWT, SlowAPI)
-- [ ] **T1.6** CLI (`create-owner`, `seed`, `reset-lockout`)
-- [ ] **T1.7** Auth test suite
+- [x] **T1.1** Core modules (`config.py`, `db.py`, `errors.py`, `pagination.py`, `constants.py`)
+- [x] **T1.2** SyncMixin & baseline migration (`sync_seq_global` + trigger)
+- [x] **T1.3** Models for `users`, `refresh_tokens`, `locations`, `relation_types`
+- [x] **T1.4** `utils/uuid7.py` and `utils/mentions.py` skeletons
+- [x] **T1.5** Auth service (`security.py`, `/auth/*` routers, Argon2id, JWT, SlowAPI)
+- [x] **T1.6** CLI (`create-owner`, `seed`, `reset-lockout`)
+- [x] **T1.7** Auth test suite (92% security coverage)
+
+**Phase 1 DoD Status:** Satisfied (All criteria verified)
 
 ---
 
