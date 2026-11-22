@@ -272,12 +272,45 @@ Tracking progress according to `PROJECT_SPEC.md` Section 18.
 ---
 
 ## Phase 12: Decision Engine
-- [ ] **T12.1** Shared decision context builder
-- [ ] **T12.2** Conflict Ripple simulator
-- [ ] **T12.3** Alliance & Deal Ripple simulator
-- [ ] **T12.4** Financial Risk Radar & default chain
-- [ ] **T12.5** Leverage & Mediator Finder
-- [ ] **T12.6** Decision Lab frontend with Spotlight Dimming
+- [x] **T12.1** Shared decision context builder
+- [x] **T12.2** Conflict Ripple simulator
+- [x] **T12.3** Alliance & Deal Ripple simulator
+- [x] **T12.4** Financial Risk Radar & default chain
+- [x] **T12.5** Leverage & Mediator Finder
+- [x] **T12.6** Decision Lab frontend with Spotlight Dimming
+
+### Phase 12 Highlights & Achievements:
+- **Shared Decision Context (`DecisionContext`):**
+  - High-performance per-request caching of `closeness(P)` (positive Dijkstra up to 4 hops), `Tie(T, P)` (strongest positive path up to 2 hops, hop 2 multiplied by 0.5), `influence_norm(P)` (95th percentile normalized), `reliability_norm(P)` (from §12.3, defaulting to 0.5 for n < 3), and `owner_circle` set (`closeness >= 0.20`).
+  - Added pure algorithms `compute_ties_from`, `compute_influence_scores`, and `compute_normalized_influence` in `app/graph/algorithms.py`.
+- **Conflict Ripple Simulator (`POST /api/v1/decision/conflict`):**
+  - **Crossfire list:** Identifies contacts $P$ where $\text{crossfire}(P) = \text{closeness}(P) \times \text{Tie}(T, P) > 0.05$, categorized as `family / friend / business_partner / other`.
+  - **Institutional exposure:** Calculates $100 \times (1 - \exp(-\sum \text{closeness}(Q)/2)) + (\text{owner-linked institutions})$, tracking shared institutions and active circle members inside.
+  - **Retaliation risk (পাল্টা ক্ষতির ঝুঁকি):** Weighted formula combining influence ($0.5 \times I$), allies ($0.3 \times \min(1, \text{allies}/10)$ to circle-adjacent or heads), and leverage ($0.2 \times \text{leverage}$ including outstanding payables and boss/patron power edge). Classified as low / medium / high.
+  - **Silver lining:** Identifies existing conflict opponents of $T$ who are positive to the owner (enemy-of-enemy allies).
+  - Highlights nodes for spotlight dimming.
+- **Alliance & Deal Ripple Simulator (`POST /api/v1/decision/alliance`):**
+  - **Gains:** Unlocks new contacts $P$ currently outside owner's reach ($\text{closeness} < 0.10$), with $\text{gain}(P) = \text{Tie}(T, P) \times (0.5 + 0.5 \times \text{influence\_norm}(P)) \times (1.2 \text{ if business/power partner else } 1.0)$.
+  - **Hidden losses:** Calculates internal circle friction from (a) direct conflict between circle members $Q$ and target $T$ ($\text{loss} = \text{closeness}(Q) \times \text{str}/5$), and (b) conflict between $Q$ and members of $T$'s inner circle ($\text{Tie} \ge 0.5$, half penalty).
+  - **Net indicator:** Normalized balance between gain sum (ref 5.0) and loss sum (ref 2.0) clearly marked as "indicative only".
+- **Financial Risk Radar (`GET /api/v1/decision/financial-radar`):**
+  - Aggregates unresolved money notes into `receivable_total`, `payable_total`, and `overdue_receivable`.
+  - Computes default probability per debtor $X$: $p_{\text{default}}(X) = \text{clamp}(0.5 \times (1 - \text{reliability}) + 0.3 \times \text{overdue\_ratio} + 0.2 \times \min(1, \text{debts}/3), 0, 1)$.
+  - Models chain default risk: $p_{\text{chain}}(X) = 1 - (1 - p_{\text{default}}(X)) \prod_{Y \in \text{debtors\_of}(X)} (1 - 0.5 \times p_{\text{default}}(Y))$, where $Y$ are indirect debtors with no direct note with owner.
+  - Computes expected loss ($\text{amount} \times p_{\text{chain}}$) and lists payables due soon ($\le 14$ days or overdue).
+- **Leverage & Mediator Finder (`POST /api/v1/decision/mediators`):**
+  - Two operational modes: `"request"` (get work done from $T$) and `"mediate"` (resolve conflict between $T$ and other party).
+  - Mathematically ranked by balanced ties, influence, and reliability score.
+  - Strictly enforces exclusion of candidates who have conflict edges with owner or target (request mode) or target or other party (mediate mode).
+- **Frontend Decision Lab (`/decision`):**
+  - 4 interactive panels with clear "অনুমান / Simulation (is_estimate: true)" disclaimers throughout.
+  - Retaliation risk meter, institutional exposure cards, crossfire table, gain/loss side-by-side breakdown, debtors default radar, and ranked mediator cards.
+  - "Simulate in Spotlight" integration directly navigating to `/graph` with target centered and scenario nodes highlighted while dimming the background network.
+  - Full bilingual localization (English & Bengali).
+- **Test Coverage & Verification:**
+  - Backend: **201 tests passed** across all modules.
+  - Frontend: **31 tests passed across 10 suites** (including new `DecisionLab.test.tsx`).
+  - Production build clean (`tsc && vite build`, 0 errors).
 
 ---
 
