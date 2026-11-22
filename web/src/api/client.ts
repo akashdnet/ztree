@@ -91,9 +91,45 @@ export interface FamilyGraphResponse {
   root: FamilyGroupNode;
 }
 
+export interface SuggestionReason {
+  code: string;
+  label: string;
+  weight: number;
+  evidence: Record<string, any>;
+}
+
+export interface SuggestionEnvelope {
+  key: string;
+  kind: string;
+  score: number;
+  confidence: number;
+  subject: Record<string, any>;
+  candidate: Record<string, any>;
+  reasons: SuggestionReason[];
+  dismissible: boolean;
+}
+
+export interface SuggestionListResponse {
+  items: SuggestionEnvelope[];
+  total: number;
+}
+
+export interface DismissRequest {
+  kind: string;
+  key: string;
+  payload?: Record<string, any>;
+}
+
+export interface DismissResponse {
+  id: string;
+  key: string;
+  kind: string;
+  status: string;
+}
+
 const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || '';
 
-let accessToken: string | null = null;
+let accessToken: string | null = typeof window !== 'undefined' ? sessionStorage.getItem('pg_access_token') : null;
 let isRefreshing = false;
 let failedQueue: Array<{
   resolve: (token: string) => void;
@@ -112,9 +148,16 @@ const processQueue = (error: unknown, token: string | null = null) => {
 };
 
 export const authStorage = {
-  getAccessToken: () => accessToken,
+  getAccessToken: () => accessToken || (typeof window !== 'undefined' ? sessionStorage.getItem('pg_access_token') : null),
   setAccessToken: (token: string | null) => {
     accessToken = token;
+    if (typeof window !== 'undefined') {
+      if (token) {
+        sessionStorage.setItem('pg_access_token', token);
+      } else {
+        sessionStorage.removeItem('pg_access_token');
+      }
+    }
   },
   getRefreshToken: () => localStorage.getItem('pg_refresh_token'),
   setRefreshToken: (token: string | null) => {
@@ -126,6 +169,9 @@ export const authStorage = {
   },
   clear: () => {
     accessToken = null;
+    if (typeof window !== 'undefined') {
+      sessionStorage.removeItem('pg_access_token');
+    }
     localStorage.removeItem('pg_refresh_token');
     localStorage.removeItem('pg_user');
   },

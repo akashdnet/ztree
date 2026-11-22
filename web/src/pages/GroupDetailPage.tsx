@@ -13,6 +13,7 @@ import {
   ArrowRightLeft,
   Search,
   ExternalLink,
+  Sparkles,
 } from 'lucide-react';
 import {
   apiFetch,
@@ -24,6 +25,7 @@ import { FamilyGroupTree, type GroupTreeNode } from '../components/groups/Family
 import { GroupFormModal } from '../components/groups/GroupFormModal';
 import { GroupMemberMoveModal } from '../components/groups/GroupMemberMoveModal';
 import { GroupLinkModal } from '../components/groups/GroupLinkModal';
+import { GroupSuggestionsTab } from '../components/groups/GroupSuggestionsTab';
 
 type GroupMemberResponse = Schemas['GroupMemberResponse'];
 type GroupLinkResponse = Schemas['GroupLinkResponse'];
@@ -34,7 +36,7 @@ export function GroupDetailPage(): React.ReactElement {
   const navigate = useNavigate();
   const queryClient = useQueryClient();
 
-  const [activeTab, setActiveTab] = useState<'tree' | 'members' | 'links'>('tree');
+  const [activeTab, setActiveTab] = useState<'tree' | 'members' | 'links' | 'suggestions'>('tree');
   const [effectiveMembers, setEffectiveMembers] = useState(false);
 
   const [isAddSubModalOpen, setIsAddSubModalOpen] = useState(false);
@@ -306,6 +308,19 @@ export function GroupDetailPage(): React.ReactElement {
           <span>
             {t('groups.group_links')} ({links.length})
           </span>
+        </button>
+
+        <button
+          type="button"
+          onClick={() => setActiveTab('suggestions')}
+          className={`flex items-center gap-1.5 border-b-2 px-4 py-3 text-xs font-bold transition ${
+            activeTab === 'suggestions'
+              ? 'border-purple-600 text-purple-600 dark:border-purple-400 dark:text-purple-400'
+              : 'border-transparent text-slate-500 hover:text-slate-800 dark:text-slate-400'
+          }`}
+        >
+          <Sparkles className="h-4 w-4" />
+          <span>{t('groups.suggestions_tab', 'সদস্য পরামর্শ')}</span>
         </button>
       </div>
 
@@ -630,6 +645,17 @@ export function GroupDetailPage(): React.ReactElement {
         </div>
       )}
 
+      {/* Tab: Suggestions */}
+      {activeTab === 'suggestions' && (
+        <GroupSuggestionsTab
+          groupId={id!}
+          onMemberAdded={() => {
+            refetchMembers();
+            refetchTree();
+          }}
+        />
+      )}
+
       {/* Add Sub-group Modal */}
       <GroupFormModal
         isOpen={isAddSubModalOpen}
@@ -638,6 +664,8 @@ export function GroupDetailPage(): React.ReactElement {
         onClose={() => setIsAddSubModalOpen(false)}
         onSuccess={() => {
           refetchTree();
+          queryClient.invalidateQueries({ queryKey: ['suggestions-group', id] });
+          setActiveTab('suggestions');
         }}
       />
 

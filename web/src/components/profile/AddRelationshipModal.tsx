@@ -14,6 +14,10 @@ interface AddRelationshipModalProps {
   onClose: () => void;
   onSuccess: (rel: RelationshipResponse) => void;
   personId: string;
+  initialTarget?: PersonResponse | null;
+  initialCategory?: 'family' | 'social' | 'power' | 'business' | 'conflict';
+  initialTypeCode?: string;
+  initialCustomLabel?: string;
 }
 
 export function AddRelationshipModal({
@@ -21,6 +25,10 @@ export function AddRelationshipModal({
   onClose,
   onSuccess,
   personId,
+  initialTarget,
+  initialCategory,
+  initialTypeCode,
+  initialCustomLabel,
 }: AddRelationshipModalProps): React.ReactElement | null {
   const { t, i18n } = useTranslation();
   const isBn = !i18n.language.startsWith('en');
@@ -32,8 +40,8 @@ export function AddRelationshipModal({
 
   const [category, setCategory] = useState<
     'family' | 'social' | 'power' | 'business' | 'conflict'
-  >('social');
-  const [typeCode, setTypeCode] = useState<string>('');
+  >(initialCategory || 'social');
+  const [typeCode, setTypeCode] = useState<string>(initialTypeCode || '');
   const [strength, setStrength] = useState<number>(3);
   const [status, setStatus] = useState<string>('active');
   const [customLabel, setCustomLabel] = useState<string>('');
@@ -70,18 +78,24 @@ export function AddRelationshipModal({
 
   useEffect(() => {
     if (isOpen) {
-      setTargetQuery('');
-      setSelectedTarget(null);
+      setTargetQuery(initialTarget?.full_name || '');
+      setSelectedTarget(initialTarget || null);
       setTargetCandidates([]);
+      if (initialCategory) {
+        setCategory(initialCategory);
+      }
+      if (initialTypeCode) {
+        setTypeCode(initialTypeCode);
+      }
       setStrength(3);
       setStatus('active');
-      setCustomLabel('');
+      setCustomLabel(initialCustomLabel || '');
       setReverseCustomLabel('');
       setSinceYear('');
       setNote('');
       setError(null);
     }
-  }, [isOpen]);
+  }, [isOpen, initialTarget, initialCategory, initialTypeCode, initialCustomLabel]);
 
   // Target person search
   useEffect(() => {

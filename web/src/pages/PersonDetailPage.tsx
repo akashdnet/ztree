@@ -7,6 +7,7 @@ import {
   Network,
   Building2,
   FolderTree,
+  Sparkles,
   ArrowLeft,
   Loader2,
 } from 'lucide-react';
@@ -16,6 +17,7 @@ import { ProfileNotesTab } from '../components/profile/ProfileNotesTab';
 import { ProfileRelationsTab } from '../components/profile/ProfileRelationsTab';
 import { ProfileInstitutionsTab } from '../components/profile/ProfileInstitutionsTab';
 import { ProfileGroupsTab } from '../components/profile/ProfileGroupsTab';
+import { ProfileSuggestionsTab } from '../components/profile/ProfileSuggestionsTab';
 import { PersonFormModal } from '../components/persons/PersonFormModal';
 
 export function PersonDetailPage(): React.ReactElement {
@@ -23,7 +25,9 @@ export function PersonDetailPage(): React.ReactElement {
   const { t } = useTranslation();
   const navigate = useNavigate();
 
-  const [activeTab, setActiveTab] = useState<'notes' | 'relations' | 'institutions' | 'groups'>('notes');
+  const [activeTab, setActiveTab] = useState<
+    'notes' | 'relations' | 'institutions' | 'groups' | 'suggestions'
+  >('notes');
   const [isEditModalOpen, setIsEditModalOpen] = useState(false);
 
   const {
@@ -69,6 +73,7 @@ export function PersonDetailPage(): React.ReactElement {
     { key: 'relations', label: t('profile.relations_tab'), icon: Network },
     { key: 'institutions', label: t('profile.institutions_tab'), icon: Building2 },
     { key: 'groups', label: t('profile.groups_tab'), icon: FolderTree },
+    { key: 'suggestions', label: t('profile.suggestions_tab', 'পরামর্শ ও পূর্বাভাস'), icon: Sparkles },
   ];
 
   return (
@@ -121,6 +126,7 @@ export function PersonDetailPage(): React.ReactElement {
         {activeTab === 'relations' && <ProfileRelationsTab personId={person.id} />}
         {activeTab === 'institutions' && <ProfileInstitutionsTab personId={person.id} />}
         {activeTab === 'groups' && <ProfileGroupsTab personId={person.id} />}
+        {activeTab === 'suggestions' && <ProfileSuggestionsTab personId={person.id} />}
       </div>
 
       {/* Edit Person Modal */}
