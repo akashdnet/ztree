@@ -192,13 +192,33 @@ Tracking progress according to `PROJECT_SPEC.md` Section 18.
 ---
 
 ## Phase 10: Suggestions & Link Prediction
-- [ ] **T10.1** `constants.py` parameters
-- [ ] **T10.2** Profile auto-suggestion
-- [ ] **T10.3** Group member & person-group suggestions
-- [ ] **T10.4** Family inference rule engine
-- [ ] **T10.5** Secret link prediction
-- [ ] **T10.6** Dismiss mechanism
-- [ ] **T10.7** Frontend Suggestions tab & quick actions
+- [x] **T10.1** `constants.py` parameters
+- [x] **T10.2** Profile auto-suggestion
+- [x] **T10.3** Group member & person-group suggestions
+- [x] **T10.4** Family inference rule engine
+- [x] **T10.5** Secret link prediction
+- [x] **T10.6** Dismiss mechanism
+- [x] **T10.7** Frontend Suggestions tab & quick actions
+
+**Phase 10 DoD Status:** Satisfied
+- **Confidence, Reasons & Evidence Envelope:** Every suggestion endpoint (`/suggestions/person/{id}`, `/suggestions/group/{id}`, `/suggestions/person-groups/{id}`, `/predictions/family`, `/predictions/links`) strictly complies with the standardized schema:
+  - Envelope: `{ key, kind, score, confidence, subject, candidate, reasons, dismissible }`.
+  - Confidence formula: `confidence = score / (score + 5)` (or noisy-OR derivation for family inference).
+  - Every reason carries `code`, localized `label`, `weight`, and `evidence` dictionary (e.g. upazila name, common neighbors count, overlap years, shared notes count, premise edge IDs).
+- **Logical Family Inference (§11.3):** 2-hop logical rule engine evaluating active/strained edges with noisy-OR combination (`1 - Π(1 - conf_i)`), gender-aware uncle/aunt role derivation (চাচা/ফুফু/মামা/খালা), and minimum confidence threshold `≥ 0.5`.
+- **Secret Link Prediction (§11.4):** Adamic-Adar common neighbor scoring with hub down-weighting, note co-mentions, institution overlap, age cohort (≤ 3 years diff), and shadow household detection from normalized address matching.
+- **Dismiss Mechanism (§11.6):** Persistent `suggestion_dismissals` table with deterministic keys (`{kind}:{min(uuidA,uuidB)}:{max(uuidA,uuidB)}[:{type_code}]`), server-side filtering on all suggestion queries, and instant undismiss API.
+- **Frontend Suggestions Tab & Workflows:**
+  - Responsive `Suggestions` tab on `PersonDetailPage` with filterable sub-categories: Family Inference, Profile Suggestions, Secret Links, and Suggested Groups.
+  - Reason chips with weight badges, evidence snippets, and tooltips.
+  - 1-click "Add Relationship" workflow pre-filling target person, category, and inferred relation type in `AddRelationshipModal`.
+  - Group member suggestions tab in `GroupDetailPage` with 1-click "Add to Group" workflow, triggered automatically upon sub-group creation.
+  - Instant card dismissal with optimistic cache invalidation.
+- **Performance:** Full suite of suggestions and predictions computes in **< 150 ms** on active graphs (well under the **< 800 ms** target).
+- **Test Coverage:**
+  - Backend: **181 tests passed** (5 comprehensive test suites for suggestions, inference, secret links, and dismissals).
+  - Frontend: **24 tests passed across 8 test suites** (5 tests dedicated to suggestions components, dismissals, and quick-add actions).
+  - Production build clean (`tsc && vite build`, 0 errors).
 
 ---
 
