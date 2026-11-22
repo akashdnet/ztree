@@ -1,0 +1,6849 @@
+[
+  {
+    "id": 1,
+    "level": "division",
+    "parent_id": null,
+    "name_bn": "চট্টগ্রাম",
+    "name_en": "Chattogram",
+    "aliases": [
+      "Chittagong",
+      "Chattogram",
+      "চট্টগ্রাম",
+      "Chattagram",
+      "সিটাগং",
+      "চিটাগাং"
+    ],
+    "search_text": "চট্টগ্রাম chattogram chittagong chattogram চট্টগ্রাম chattagram সিটাগং চিটাগাং"
+  },
+  {
+    "id": 2,
+    "level": "division",
+    "parent_id": null,
+    "name_bn": "রাজশাহী",
+    "name_en": "Rajshahi",
+    "aliases": [
+      "রাজসাহী",
+      "রাজশাহী",
+      "Rajshahi"
+    ],
+    "search_text": "রাজসাহি rajshahi রাজসাহি রাজসাহি rajshahi"
+  },
+  {
+    "id": 3,
+    "level": "division",
+    "parent_id": null,
+    "name_bn": "খুলনা",
+    "name_en": "Khulna",
+    "aliases": [
+      "Khulna",
+      "খুলনা"
+    ],
+    "search_text": "খুলনা khulna khulna খুলনা"
+  },
+  {
+    "id": 4,
+    "level": "division",
+    "parent_id": null,
+    "name_bn": "বরিশাল",
+    "name_en": "Barishal",
+    "aliases": [
+      "Barishal",
+      "বরিশাল",
+      "Barisal",
+      "বরিসাল"
+    ],
+    "search_text": "বরিসাল barishal barishal বরিসাল barisal বরিসাল"
+  },
+  {
+    "id": 5,
+    "level": "division",
+    "parent_id": null,
+    "name_bn": "সিলেট",
+    "name_en": "Sylhet",
+    "aliases": [
+      "শ্রীহট্ট",
+      "সিলেট",
+      "Sylhet"
+    ],
+    "search_text": "সিলেট sylhet স্রিহট্ট সিলেট sylhet"
+  },
+  {
+    "id": 6,
+    "level": "division",
+    "parent_id": null,
+    "name_bn": "ঢাকা",
+    "name_en": "Dhaka",
+    "aliases": [
+      "Dhaka",
+      "ঢাকা",
+      "Dacca"
+    ],
+    "search_text": "ঢাকা dhaka dhaka ঢাকা dacca"
+  },
+  {
+    "id": 7,
+    "level": "division",
+    "parent_id": null,
+    "name_bn": "রংপুর",
+    "name_en": "Rangpur",
+    "aliases": [
+      "Rangpur",
+      "রংপুর"
+    ],
+    "search_text": "রংপুর rangpur rangpur রংপুর"
+  },
+  {
+    "id": 8,
+    "level": "division",
+    "parent_id": null,
+    "name_bn": "ময়মনসিংহ",
+    "name_en": "Mymensingh",
+    "aliases": [
+      "মোমেনশাহী",
+      "Mymensingh",
+      "ময়মনসিংহ",
+      "ময়মনসিংহ"
+    ],
+    "search_text": "মজ়মনসিংহ mymensingh মোমেনসাহি mymensingh মজ়মনসিংহ মজ়মনসিংহ"
+  },
+  {
+    "id": 101,
+    "level": "district",
+    "parent_id": 1,
+    "name_bn": "কুমিল্লা",
+    "name_en": "Cumilla",
+    "aliases": [
+      "কোমিল্লা",
+      "Comilla",
+      "কুমিল্লা",
+      "Cumilla"
+    ],
+    "search_text": "কুমিল্লা cumilla কোমিল্লা comilla কুমিল্লা cumilla"
+  },
+  {
+    "id": 102,
+    "level": "district",
+    "parent_id": 1,
+    "name_bn": "ফেনী",
+    "name_en": "Feni",
+    "aliases": [
+      "Feni",
+      "ফেনী"
+    ],
+    "search_text": "ফেনি feni feni ফেনি"
+  },
+  {
+    "id": 103,
+    "level": "district",
+    "parent_id": 1,
+    "name_bn": "ব্রাহ্মণবাড়িয়া",
+    "name_en": "Brahmanbaria",
+    "aliases": [
+      "ব্রাহ্মণবাড়িয়া",
+      "বি-বাড়িয়া",
+      "Brahmanbaria",
+      "B-Baria",
+      "ব্রাহ্মনবাড়িয়া"
+    ],
+    "search_text": "ব্রাহ্মনবাড়িজ়া brahmanbaria ব্রাহ্মনবাড়িজ়া বি-বাড়িজ়া brahmanbaria b-baria ব্রাহ্মনবাড়িজ়া"
+  },
+  {
+    "id": 104,
+    "level": "district",
+    "parent_id": 1,
+    "name_bn": "রাঙ্গামাটি",
+    "name_en": "Rangamati",
+    "aliases": [
+      "রাঙ্গামাটি",
+      "Rangamati"
+    ],
+    "search_text": "রাঙ্গামাটি rangamati রাঙ্গামাটি rangamati"
+  },
+  {
+    "id": 105,
+    "level": "district",
+    "parent_id": 1,
+    "name_bn": "নোয়াখালী",
+    "name_en": "Noakhali",
+    "aliases": [
+      "Noakhali",
+      "নোয়াখালী"
+    ],
+    "search_text": "নোজ়াখালি noakhali noakhali নোজ়াখালি"
+  },
+  {
+    "id": 106,
+    "level": "district",
+    "parent_id": 1,
+    "name_bn": "চাঁদপুর",
+    "name_en": "Chandpur",
+    "aliases": [
+      "চাঁদপুর",
+      "Chandpur"
+    ],
+    "search_text": "চাঁদপুর chandpur চাঁদপুর chandpur"
+  },
+  {
+    "id": 107,
+    "level": "district",
+    "parent_id": 1,
+    "name_bn": "লক্ষ্মীপুর",
+    "name_en": "Lakshmipur",
+    "aliases": [
+      "লক্ষ্মীপুর",
+      "Lakshmipur"
+    ],
+    "search_text": "লক্স্মিপুর lakshmipur লক্স্মিপুর lakshmipur"
+  },
+  {
+    "id": 108,
+    "level": "district",
+    "parent_id": 1,
+    "name_bn": "চট্টগ্রাম",
+    "name_en": "Chattogram",
+    "aliases": [
+      "Chittagong",
+      "Chattogram",
+      "চট্টগ্রাম",
+      "Chattagram",
+      "সিটাগং",
+      "চিটাগাং"
+    ],
+    "search_text": "চট্টগ্রাম chattogram chittagong chattogram চট্টগ্রাম chattagram সিটাগং চিটাগাং"
+  },
+  {
+    "id": 109,
+    "level": "district",
+    "parent_id": 1,
+    "name_bn": "কক্সবাজার",
+    "name_en": "Cox's Bazar",
+    "aliases": [
+      "Coxs Bazar",
+      "Coxsbazar",
+      "Cox's Bazar",
+      "কক্স বাজার",
+      "কক্সবাজার"
+    ],
+    "search_text": "কক্সবাজার cox's bazar coxs bazar coxsbazar cox's bazar কক্স বাজার কক্সবাজার"
+  },
+  {
+    "id": 110,
+    "level": "district",
+    "parent_id": 1,
+    "name_bn": "খাগড়াছড়ি",
+    "name_en": "Khagrachhari",
+    "aliases": [
+      "Khagrachhari",
+      "খাগড়াছড়ি"
+    ],
+    "search_text": "খাগড়াছড়ি khagrachhari khagrachhari খাগড়াছড়ি"
+  },
+  {
+    "id": 111,
+    "level": "district",
+    "parent_id": 1,
+    "name_bn": "বান্দরবান",
+    "name_en": "Bandarban",
+    "aliases": [
+      "বান্দরবান",
+      "Bandarban"
+    ],
+    "search_text": "বান্দরবান bandarban বান্দরবান bandarban"
+  },
+  {
+    "id": 112,
+    "level": "district",
+    "parent_id": 2,
+    "name_bn": "সিরাজগঞ্জ",
+    "name_en": "Sirajganj",
+    "aliases": [
+      "সিরাজগঞ্জ",
+      "Sirajganj"
+    ],
+    "search_text": "সিরাজগঞ্জ sirajganj সিরাজগঞ্জ sirajganj"
+  },
+  {
+    "id": 113,
+    "level": "district",
+    "parent_id": 2,
+    "name_bn": "পাবনা",
+    "name_en": "Pabna",
+    "aliases": [
+      "Pabna",
+      "পাবনা"
+    ],
+    "search_text": "পাবনা pabna pabna পাবনা"
+  },
+  {
+    "id": 114,
+    "level": "district",
+    "parent_id": 2,
+    "name_bn": "বগুড়া",
+    "name_en": "Bogura",
+    "aliases": [
+      "বগুরা",
+      "বগুড়া",
+      "Bogura",
+      "বগুড়া",
+      "Bogra"
+    ],
+    "search_text": "বগুড়া bogura বগুরা বগুড়া bogura বগুড়া bogra"
+  },
+  {
+    "id": 115,
+    "level": "district",
+    "parent_id": 2,
+    "name_bn": "রাজশাহী",
+    "name_en": "Rajshahi",
+    "aliases": [
+      "রাজসাহী",
+      "রাজশাহী",
+      "Rajshahi"
+    ],
+    "search_text": "রাজসাহি rajshahi রাজসাহি রাজসাহি rajshahi"
+  },
+  {
+    "id": 116,
+    "level": "district",
+    "parent_id": 2,
+    "name_bn": "নাটোর",
+    "name_en": "Natore",
+    "aliases": [
+      "Natore",
+      "নাটোর"
+    ],
+    "search_text": "নাটোর natore natore নাটোর"
+  },
+  {
+    "id": 117,
+    "level": "district",
+    "parent_id": 2,
+    "name_bn": "জয়পুরহাট",
+    "name_en": "Joypurhat",
+    "aliases": [
+      "জয়পুরহাট",
+      "Joypurhat"
+    ],
+    "search_text": "জজ়পুরহাট joypurhat জজ়পুরহাট joypurhat"
+  },
+  {
+    "id": 118,
+    "level": "district",
+    "parent_id": 2,
+    "name_bn": "চাঁপাইনবাবগঞ্জ",
+    "name_en": "Chapainababganj",
+    "aliases": [
+      "চাঁপাইনবাবগঞ্জ",
+      "Chapainababganj"
+    ],
+    "search_text": "চাঁপাইনবাবগঞ্জ chapainababganj চাঁপাইনবাবগঞ্জ chapainababganj"
+  },
+  {
+    "id": 119,
+    "level": "district",
+    "parent_id": 2,
+    "name_bn": "নওগাঁ",
+    "name_en": "Naogaon",
+    "aliases": [
+      "নওগাঁ",
+      "Naogaon"
+    ],
+    "search_text": "নওগাঁ naogaon নওগাঁ naogaon"
+  },
+  {
+    "id": 120,
+    "level": "district",
+    "parent_id": 3,
+    "name_bn": "যশোর",
+    "name_en": "Jashore",
+    "aliases": [
+      "যশোর",
+      "Jashore",
+      "জশোর",
+      "Jessore"
+    ],
+    "search_text": "জসোর jashore জসোর jashore জসোর jessore"
+  },
+  {
+    "id": 121,
+    "level": "district",
+    "parent_id": 3,
+    "name_bn": "সাতক্ষীরা",
+    "name_en": "Satkhira",
+    "aliases": [
+      "সাতক্ষীরা",
+      "Satkhira"
+    ],
+    "search_text": "সাতক্সিরা satkhira সাতক্সিরা satkhira"
+  },
+  {
+    "id": 122,
+    "level": "district",
+    "parent_id": 3,
+    "name_bn": "মেহেরপুর",
+    "name_en": "Meherpur",
+    "aliases": [
+      "মেহেরপুর",
+      "Meherpur"
+    ],
+    "search_text": "মেহেরপুর meherpur মেহেরপুর meherpur"
+  },
+  {
+    "id": 123,
+    "level": "district",
+    "parent_id": 3,
+    "name_bn": "নড়াইল",
+    "name_en": "Narail",
+    "aliases": [
+      "নড়াইল",
+      "Narail"
+    ],
+    "search_text": "নড়াইল narail নড়াইল narail"
+  },
+  {
+    "id": 124,
+    "level": "district",
+    "parent_id": 3,
+    "name_bn": "চুয়াডাঙ্গা",
+    "name_en": "Chuadanga",
+    "aliases": [
+      "চুয়াডাঙ্গা",
+      "Chuadanga"
+    ],
+    "search_text": "চুজ়াডাঙ্গা chuadanga চুজ়াডাঙ্গা chuadanga"
+  },
+  {
+    "id": 125,
+    "level": "district",
+    "parent_id": 3,
+    "name_bn": "কুষ্টিয়া",
+    "name_en": "Kushtia",
+    "aliases": [
+      "Kushtia",
+      "কুষ্টিয়া"
+    ],
+    "search_text": "কুস্টিজ়া kushtia kushtia কুস্টিজ়া"
+  },
+  {
+    "id": 126,
+    "level": "district",
+    "parent_id": 3,
+    "name_bn": "মাগুরা",
+    "name_en": "Magura",
+    "aliases": [
+      "মাগুরা",
+      "Magura"
+    ],
+    "search_text": "মাগুরা magura মাগুরা magura"
+  },
+  {
+    "id": 127,
+    "level": "district",
+    "parent_id": 3,
+    "name_bn": "খুলনা",
+    "name_en": "Khulna",
+    "aliases": [
+      "Khulna",
+      "খুলনা"
+    ],
+    "search_text": "খুলনা khulna khulna খুলনা"
+  },
+  {
+    "id": 128,
+    "level": "district",
+    "parent_id": 3,
+    "name_bn": "বাগেরহাট",
+    "name_en": "Bagerhat",
+    "aliases": [
+      "Bagerhat",
+      "বাগেরহাট"
+    ],
+    "search_text": "বাগেরহাট bagerhat bagerhat বাগেরহাট"
+  },
+  {
+    "id": 129,
+    "level": "district",
+    "parent_id": 3,
+    "name_bn": "ঝিনাইদহ",
+    "name_en": "Jhenaidah",
+    "aliases": [
+      "Jhenaidah",
+      "ঝিনাইদহ"
+    ],
+    "search_text": "ঝিনাইদহ jhenaidah jhenaidah ঝিনাইদহ"
+  },
+  {
+    "id": 130,
+    "level": "district",
+    "parent_id": 4,
+    "name_bn": "ঝালকাঠি",
+    "name_en": "Jhalokati",
+    "aliases": [
+      "Jhalokati",
+      "ঝালকাঠি"
+    ],
+    "search_text": "ঝালকাঠি jhalokati jhalokati ঝালকাঠি"
+  },
+  {
+    "id": 131,
+    "level": "district",
+    "parent_id": 4,
+    "name_bn": "পটুয়াখালী",
+    "name_en": "Patuakhali",
+    "aliases": [
+      "পটুয়াখালী",
+      "Patuakhali"
+    ],
+    "search_text": "পটুজ়াখালি patuakhali পটুজ়াখালি patuakhali"
+  },
+  {
+    "id": 132,
+    "level": "district",
+    "parent_id": 4,
+    "name_bn": "পিরোজপুর",
+    "name_en": "Pirojpur",
+    "aliases": [
+      "পিরোজপুর",
+      "Pirojpur"
+    ],
+    "search_text": "পিরোজপুর pirojpur পিরোজপুর pirojpur"
+  },
+  {
+    "id": 133,
+    "level": "district",
+    "parent_id": 4,
+    "name_bn": "বরিশাল",
+    "name_en": "Barishal",
+    "aliases": [
+      "Barishal",
+      "বরিশাল",
+      "Barisal",
+      "বরিসাল"
+    ],
+    "search_text": "বরিসাল barishal barishal বরিসাল barisal বরিসাল"
+  },
+  {
+    "id": 134,
+    "level": "district",
+    "parent_id": 4,
+    "name_bn": "ভোলা",
+    "name_en": "Bhola",
+    "aliases": [
+      "Bhola",
+      "ভোলা"
+    ],
+    "search_text": "ভোলা bhola bhola ভোলা"
+  },
+  {
+    "id": 135,
+    "level": "district",
+    "parent_id": 4,
+    "name_bn": "বরগুনা",
+    "name_en": "Barguna",
+    "aliases": [
+      "Barguna",
+      "বরগুনা"
+    ],
+    "search_text": "বরগুনা barguna barguna বরগুনা"
+  },
+  {
+    "id": 136,
+    "level": "district",
+    "parent_id": 5,
+    "name_bn": "সিলেট",
+    "name_en": "Sylhet",
+    "aliases": [
+      "শ্রীহট্ট",
+      "সিলেট",
+      "Sylhet"
+    ],
+    "search_text": "সিলেট sylhet স্রিহট্ট সিলেট sylhet"
+  },
+  {
+    "id": 137,
+    "level": "district",
+    "parent_id": 5,
+    "name_bn": "মৌলভীবাজার",
+    "name_en": "Moulvibazar",
+    "aliases": [
+      "মৌলভাবাজার",
+      "Moulvibazar",
+      "মৌলভীবাজার"
+    ],
+    "search_text": "মৌলভিবাজার moulvibazar মৌলভাবাজার moulvibazar মৌলভিবাজার"
+  },
+  {
+    "id": 138,
+    "level": "district",
+    "parent_id": 5,
+    "name_bn": "হবিগঞ্জ",
+    "name_en": "Habiganj",
+    "aliases": [
+      "Habiganj",
+      "হবিগঞ্জ"
+    ],
+    "search_text": "হবিগঞ্জ habiganj habiganj হবিগঞ্জ"
+  },
+  {
+    "id": 139,
+    "level": "district",
+    "parent_id": 5,
+    "name_bn": "সুনামগঞ্জ",
+    "name_en": "Sunamganj",
+    "aliases": [
+      "সুনামগঞ্জ",
+      "Sunamganj"
+    ],
+    "search_text": "সুনামগঞ্জ sunamganj সুনামগঞ্জ sunamganj"
+  },
+  {
+    "id": 140,
+    "level": "district",
+    "parent_id": 6,
+    "name_bn": "নরসিংদী",
+    "name_en": "Narsingdi",
+    "aliases": [
+      "Narsingdi",
+      "নরসিংদী",
+      "নরসিংদি"
+    ],
+    "search_text": "নরসিংদি narsingdi narsingdi নরসিংদি নরসিংদি"
+  },
+  {
+    "id": 141,
+    "level": "district",
+    "parent_id": 6,
+    "name_bn": "গাজীপুর",
+    "name_en": "Gazipur",
+    "aliases": [
+      "গাজিপুর",
+      "গাজীপুর",
+      "Gazipur"
+    ],
+    "search_text": "গাজিপুর gazipur গাজিপুর গাজিপুর gazipur"
+  },
+  {
+    "id": 142,
+    "level": "district",
+    "parent_id": 6,
+    "name_bn": "শরীয়তপুর",
+    "name_en": "Shariatpur",
+    "aliases": [
+      "শরীয়তপুর",
+      "Shariatpur"
+    ],
+    "search_text": "সরিজ়তপুর shariatpur সরিজ়তপুর shariatpur"
+  },
+  {
+    "id": 143,
+    "level": "district",
+    "parent_id": 6,
+    "name_bn": "নারায়ণগঞ্জ",
+    "name_en": "Narayanganj",
+    "aliases": [
+      "নারায়ণগঞ্জ",
+      "নারায়নগঞ্জ",
+      "Narayanganj",
+      "নারায়ণগঞ্জ"
+    ],
+    "search_text": "নারাজ়নগঞ্জ narayanganj নারাজ়নগঞ্জ নারাজ়নগঞ্জ narayanganj নারাজ়নগঞ্জ"
+  },
+  {
+    "id": 144,
+    "level": "district",
+    "parent_id": 6,
+    "name_bn": "টাঙ্গাইল",
+    "name_en": "Tangail",
+    "aliases": [
+      "টাঙ্গাইল",
+      "Tangail"
+    ],
+    "search_text": "টাঙ্গাইল tangail টাঙ্গাইল tangail"
+  },
+  {
+    "id": 145,
+    "level": "district",
+    "parent_id": 6,
+    "name_bn": "কিশোরগঞ্জ",
+    "name_en": "Kishoreganj",
+    "aliases": [
+      "কিশোরগঞ্জ",
+      "কিসোরগঞ্জ",
+      "Kishoreganj"
+    ],
+    "search_text": "কিসোরগঞ্জ kishoreganj কিসোরগঞ্জ কিসোরগঞ্জ kishoreganj"
+  },
+  {
+    "id": 146,
+    "level": "district",
+    "parent_id": 6,
+    "name_bn": "মানিকগঞ্জ",
+    "name_en": "Manikganj",
+    "aliases": [
+      "Manikganj",
+      "মানিকগঞ্জ"
+    ],
+    "search_text": "মানিকগঞ্জ manikganj manikganj মানিকগঞ্জ"
+  },
+  {
+    "id": 147,
+    "level": "district",
+    "parent_id": 6,
+    "name_bn": "ঢাকা",
+    "name_en": "Dhaka",
+    "aliases": [
+      "Dhaka",
+      "ঢাকা",
+      "Dacca"
+    ],
+    "search_text": "ঢাকা dhaka dhaka ঢাকা dacca"
+  },
+  {
+    "id": 148,
+    "level": "district",
+    "parent_id": 6,
+    "name_bn": "মুন্সিগঞ্জ",
+    "name_en": "Munshiganj",
+    "aliases": [
+      "মুন্সীগঞ্জ",
+      "Munshiganj",
+      "মুন্সিগঞ্জ"
+    ],
+    "search_text": "মুন্সিগঞ্জ munshiganj মুন্সিগঞ্জ munshiganj মুন্সিগঞ্জ"
+  },
+  {
+    "id": 149,
+    "level": "district",
+    "parent_id": 6,
+    "name_bn": "রাজবাড়ী",
+    "name_en": "Rajbari",
+    "aliases": [
+      "Rajbari",
+      "রাজবাড়ী"
+    ],
+    "search_text": "রাজবাড়ি rajbari rajbari রাজবাড়ি"
+  },
+  {
+    "id": 150,
+    "level": "district",
+    "parent_id": 6,
+    "name_bn": "মাদারীপুর",
+    "name_en": "Madaripur",
+    "aliases": [
+      "Madaripur",
+      "মাদারীপুর"
+    ],
+    "search_text": "মাদারিপুর madaripur madaripur মাদারিপুর"
+  },
+  {
+    "id": 151,
+    "level": "district",
+    "parent_id": 6,
+    "name_bn": "গোপালগঞ্জ",
+    "name_en": "Gopalganj",
+    "aliases": [
+      "গোপালগঞ্জ",
+      "Gopalganj"
+    ],
+    "search_text": "গোপালগঞ্জ gopalganj গোপালগঞ্জ gopalganj"
+  },
+  {
+    "id": 152,
+    "level": "district",
+    "parent_id": 6,
+    "name_bn": "ফরিদপুর",
+    "name_en": "Faridpur",
+    "aliases": [
+      "ফরিদপুর",
+      "Faridpur"
+    ],
+    "search_text": "ফরিদপুর faridpur ফরিদপুর faridpur"
+  },
+  {
+    "id": 153,
+    "level": "district",
+    "parent_id": 7,
+    "name_bn": "পঞ্চগড়",
+    "name_en": "Panchagarh",
+    "aliases": [
+      "Panchagarh",
+      "পঞ্চগড়"
+    ],
+    "search_text": "পঞ্চগড় panchagarh panchagarh পঞ্চগড়"
+  },
+  {
+    "id": 154,
+    "level": "district",
+    "parent_id": 7,
+    "name_bn": "দিনাজপুর",
+    "name_en": "Dinajpur",
+    "aliases": [
+      "Dinajpur",
+      "দিনাজপুর"
+    ],
+    "search_text": "দিনাজপুর dinajpur dinajpur দিনাজপুর"
+  },
+  {
+    "id": 155,
+    "level": "district",
+    "parent_id": 7,
+    "name_bn": "লালমনিরহাট",
+    "name_en": "Lalmonirhat",
+    "aliases": [
+      "Lalmonirhat",
+      "লালমনিরহাট"
+    ],
+    "search_text": "লালমনিরহাট lalmonirhat lalmonirhat লালমনিরহাট"
+  },
+  {
+    "id": 156,
+    "level": "district",
+    "parent_id": 7,
+    "name_bn": "নীলফামারী",
+    "name_en": "Nilphamari",
+    "aliases": [
+      "Nilphamari",
+      "নীলফামারী"
+    ],
+    "search_text": "নিলফামারি nilphamari nilphamari নিলফামারি"
+  },
+  {
+    "id": 157,
+    "level": "district",
+    "parent_id": 7,
+    "name_bn": "গাইবান্ধা",
+    "name_en": "Gaibandha",
+    "aliases": [
+      "Gaibandha",
+      "গাইবান্ধা"
+    ],
+    "search_text": "গাইবান্ধা gaibandha gaibandha গাইবান্ধা"
+  },
+  {
+    "id": 158,
+    "level": "district",
+    "parent_id": 7,
+    "name_bn": "ঠাকুরগাঁও",
+    "name_en": "Thakurgaon",
+    "aliases": [
+      "ঠাকুরগাঁও",
+      "Thakurgaon"
+    ],
+    "search_text": "ঠাকুরগাঁও thakurgaon ঠাকুরগাঁও thakurgaon"
+  },
+  {
+    "id": 159,
+    "level": "district",
+    "parent_id": 7,
+    "name_bn": "রংপুর",
+    "name_en": "Rangpur",
+    "aliases": [
+      "Rangpur",
+      "রংপুর"
+    ],
+    "search_text": "রংপুর rangpur rangpur রংপুর"
+  },
+  {
+    "id": 160,
+    "level": "district",
+    "parent_id": 7,
+    "name_bn": "কুড়িগ্রাম",
+    "name_en": "Kurigram",
+    "aliases": [
+      "কুড়িগ্রাম",
+      "Kurigram"
+    ],
+    "search_text": "কুড়িগ্রাম kurigram কুড়িগ্রাম kurigram"
+  },
+  {
+    "id": 161,
+    "level": "district",
+    "parent_id": 8,
+    "name_bn": "শেরপুর",
+    "name_en": "Sherpur",
+    "aliases": [
+      "শেরপুর",
+      "Sherpur"
+    ],
+    "search_text": "সেরপুর sherpur সেরপুর sherpur"
+  },
+  {
+    "id": 162,
+    "level": "district",
+    "parent_id": 8,
+    "name_bn": "ময়মনসিংহ",
+    "name_en": "Mymensingh",
+    "aliases": [
+      "মোমেনশাহী",
+      "Mymensingh",
+      "ময়মনসিংহ",
+      "ময়মনসিংহ"
+    ],
+    "search_text": "মজ়মনসিংহ mymensingh মোমেনসাহি mymensingh মজ়মনসিংহ মজ়মনসিংহ"
+  },
+  {
+    "id": 163,
+    "level": "district",
+    "parent_id": 8,
+    "name_bn": "জামালপুর",
+    "name_en": "Jamalpur",
+    "aliases": [
+      "Jamalpur",
+      "জামালপুর"
+    ],
+    "search_text": "জামালপুর jamalpur jamalpur জামালপুর"
+  },
+  {
+    "id": 164,
+    "level": "district",
+    "parent_id": 8,
+    "name_bn": "নেত্রকোণা",
+    "name_en": "Netrakona",
+    "aliases": [
+      "নেত্রকোণা",
+      "Netrakona"
+    ],
+    "search_text": "নেত্রকোনা netrakona নেত্রকোনা netrakona"
+  },
+  {
+    "id": 1001,
+    "level": "upazila",
+    "parent_id": 101,
+    "name_bn": "দেবিদ্বার",
+    "name_en": "Debidwar",
+    "aliases": [
+      "Debidwar",
+      "দেবিদ্বার"
+    ],
+    "search_text": "দেবিদ্বার debidwar debidwar দেবিদ্বার"
+  },
+  {
+    "id": 1002,
+    "level": "upazila",
+    "parent_id": 101,
+    "name_bn": "বরুড়া",
+    "name_en": "Barura",
+    "aliases": [
+      "বরুড়া",
+      "Barura"
+    ],
+    "search_text": "বরুড়া barura বরুড়া barura"
+  },
+  {
+    "id": 1003,
+    "level": "upazila",
+    "parent_id": 101,
+    "name_bn": "ব্রাহ্মণপাড়া",
+    "name_en": "Brahmanpara",
+    "aliases": [
+      "ব্রাহ্মণপাড়া",
+      "Brahmanpara"
+    ],
+    "search_text": "ব্রাহ্মনপাড়া brahmanpara ব্রাহ্মনপাড়া brahmanpara"
+  },
+  {
+    "id": 1004,
+    "level": "upazila",
+    "parent_id": 101,
+    "name_bn": "চান্দিনা",
+    "name_en": "Chandina",
+    "aliases": [
+      "Chandina",
+      "চান্দিনা"
+    ],
+    "search_text": "চান্দিনা chandina chandina চান্দিনা"
+  },
+  {
+    "id": 1005,
+    "level": "upazila",
+    "parent_id": 101,
+    "name_bn": "চৌদ্দগ্রাম",
+    "name_en": "Chauddagram",
+    "aliases": [
+      "Chauddagram",
+      "চৌদ্দগ্রাম"
+    ],
+    "search_text": "চৌদ্দগ্রাম chauddagram chauddagram চৌদ্দগ্রাম"
+  },
+  {
+    "id": 1006,
+    "level": "upazila",
+    "parent_id": 101,
+    "name_bn": "দাউদকান্দি",
+    "name_en": "Daudkandi",
+    "aliases": [
+      "দাউদকান্দি",
+      "Daudkandi"
+    ],
+    "search_text": "দাউদকান্দি daudkandi দাউদকান্দি daudkandi"
+  },
+  {
+    "id": 1007,
+    "level": "upazila",
+    "parent_id": 101,
+    "name_bn": "হোমনা",
+    "name_en": "Homna",
+    "aliases": [
+      "হোমনা",
+      "Homna"
+    ],
+    "search_text": "হোমনা homna হোমনা homna"
+  },
+  {
+    "id": 1008,
+    "level": "upazila",
+    "parent_id": 101,
+    "name_bn": "লাকসাম",
+    "name_en": "Laksam",
+    "aliases": [
+      "Laksam",
+      "লাকসাম"
+    ],
+    "search_text": "লাকসাম laksam laksam লাকসাম"
+  },
+  {
+    "id": 1009,
+    "level": "upazila",
+    "parent_id": 101,
+    "name_bn": "মুরাদনগর",
+    "name_en": "Muradnagar",
+    "aliases": [
+      "মুরাদনগর",
+      "Muradnagar"
+    ],
+    "search_text": "মুরাদনগর muradnagar মুরাদনগর muradnagar"
+  },
+  {
+    "id": 1010,
+    "level": "upazila",
+    "parent_id": 101,
+    "name_bn": "নাঙ্গলকোট",
+    "name_en": "Nangalkot",
+    "aliases": [
+      "Nangalkot",
+      "নাঙ্গলকোট"
+    ],
+    "search_text": "নাঙ্গলকোট nangalkot nangalkot নাঙ্গলকোট"
+  },
+  {
+    "id": 1011,
+    "level": "upazila",
+    "parent_id": 101,
+    "name_bn": "কুমিল্লা আদর্শ সদর",
+    "name_en": "Adarsha Sadar",
+    "aliases": [
+      "কুমিল্লা আদর্শ সদর",
+      "Adarsha Sadar"
+    ],
+    "search_text": "কুমিল্লা আদর্স সদর adarsha sadar কুমিল্লা আদর্স সদর adarsha sadar"
+  },
+  {
+    "id": 1012,
+    "level": "upazila",
+    "parent_id": 101,
+    "name_bn": "মেঘনা",
+    "name_en": "Meghna",
+    "aliases": [
+      "মেঘনা",
+      "Meghna"
+    ],
+    "search_text": "মেঘনা meghna মেঘনা meghna"
+  },
+  {
+    "id": 1013,
+    "level": "upazila",
+    "parent_id": 101,
+    "name_bn": "মনোহরগঞ্জ",
+    "name_en": "Manoharganj",
+    "aliases": [
+      "Manoharganj",
+      "মনোহরগঞ্জ"
+    ],
+    "search_text": "মনোহরগঞ্জ manoharganj manoharganj মনোহরগঞ্জ"
+  },
+  {
+    "id": 1014,
+    "level": "upazila",
+    "parent_id": 101,
+    "name_bn": "সদর দক্ষিণ",
+    "name_en": "Sadar Dakkhin",
+    "aliases": [
+      "সদর দক্ষিণ",
+      "Sadar Dakkhin"
+    ],
+    "search_text": "সদর দক্সিন sadar dakkhin সদর দক্সিন sadar dakkhin"
+  },
+  {
+    "id": 1015,
+    "level": "upazila",
+    "parent_id": 101,
+    "name_bn": "তিতাস",
+    "name_en": "Titas",
+    "aliases": [
+      "তিতাস",
+      "Titas"
+    ],
+    "search_text": "তিতাস titas তিতাস titas"
+  },
+  {
+    "id": 1016,
+    "level": "upazila",
+    "parent_id": 101,
+    "name_bn": "বুড়িচং",
+    "name_en": "Burichang",
+    "aliases": [
+      "Burichang",
+      "বুড়িচং"
+    ],
+    "search_text": "বুড়িচং burichang burichang বুড়িচং"
+  },
+  {
+    "id": 1017,
+    "level": "upazila",
+    "parent_id": 101,
+    "name_bn": "লালমাই",
+    "name_en": "Lalmai",
+    "aliases": [
+      "Lalmai",
+      "লালমাই"
+    ],
+    "search_text": "লালমাই lalmai lalmai লালমাই"
+  },
+  {
+    "id": 1018,
+    "level": "upazila",
+    "parent_id": 102,
+    "name_bn": "ছাগলনাইয়া",
+    "name_en": "Chhagalnaiya",
+    "aliases": [
+      "ছাগলনাইয়া",
+      "Chhagalnaiya"
+    ],
+    "search_text": "ছাগলনাইজ়া chhagalnaiya ছাগলনাইজ়া chhagalnaiya"
+  },
+  {
+    "id": 1019,
+    "level": "upazila",
+    "parent_id": 102,
+    "name_bn": "ফেনী সদর",
+    "name_en": "Feni Sadar",
+    "aliases": [
+      "Feni Sadar",
+      "ফেনী সদর"
+    ],
+    "search_text": "ফেনি সদর feni sadar feni sadar ফেনি সদর"
+  },
+  {
+    "id": 1020,
+    "level": "upazila",
+    "parent_id": 102,
+    "name_bn": "সোনাগাজী",
+    "name_en": "Sonagazi",
+    "aliases": [
+      "সোনাগাজী",
+      "Sonagazi"
+    ],
+    "search_text": "সোনাগাজি sonagazi সোনাগাজি sonagazi"
+  },
+  {
+    "id": 1021,
+    "level": "upazila",
+    "parent_id": 102,
+    "name_bn": "ফুলগাজী",
+    "name_en": "Fulgazi",
+    "aliases": [
+      "ফুলগাজী",
+      "Fulgazi"
+    ],
+    "search_text": "ফুলগাজি fulgazi ফুলগাজি fulgazi"
+  },
+  {
+    "id": 1022,
+    "level": "upazila",
+    "parent_id": 102,
+    "name_bn": "পরশুরাম",
+    "name_en": "Parashuram",
+    "aliases": [
+      "পরশুরাম",
+      "Parashuram"
+    ],
+    "search_text": "পরসুরাম parashuram পরসুরাম parashuram"
+  },
+  {
+    "id": 1023,
+    "level": "upazila",
+    "parent_id": 102,
+    "name_bn": "দাগনভূঞা",
+    "name_en": "Daganbhuiyan",
+    "aliases": [
+      "দাগনভূঞা",
+      "Daganbhuiyan"
+    ],
+    "search_text": "দাগনভুঞা daganbhuiyan দাগনভুঞা daganbhuiyan"
+  },
+  {
+    "id": 1024,
+    "level": "upazila",
+    "parent_id": 103,
+    "name_bn": "ব্রাহ্মণবাড়িয়া সদর",
+    "name_en": "Brahmanbaria Sadar",
+    "aliases": [
+      "Brahmanbaria Sadar",
+      "ব্রাহ্মণবাড়িয়া সদর"
+    ],
+    "search_text": "ব্রাহ্মনবাড়িজ়া সদর brahmanbaria sadar brahmanbaria sadar ব্রাহ্মনবাড়িজ়া সদর"
+  },
+  {
+    "id": 1025,
+    "level": "upazila",
+    "parent_id": 103,
+    "name_bn": "কসবা",
+    "name_en": "Kasba",
+    "aliases": [
+      "Kasba",
+      "কসবা"
+    ],
+    "search_text": "কসবা kasba kasba কসবা"
+  },
+  {
+    "id": 1026,
+    "level": "upazila",
+    "parent_id": 103,
+    "name_bn": "নাসিরনগর",
+    "name_en": "Nasirnagar",
+    "aliases": [
+      "Nasirnagar",
+      "নাসিরনগর"
+    ],
+    "search_text": "নাসিরনগর nasirnagar nasirnagar নাসিরনগর"
+  },
+  {
+    "id": 1027,
+    "level": "upazila",
+    "parent_id": 103,
+    "name_bn": "সরাইল",
+    "name_en": "Sarail",
+    "aliases": [
+      "সরাইল",
+      "Sarail"
+    ],
+    "search_text": "সরাইল sarail সরাইল sarail"
+  },
+  {
+    "id": 1028,
+    "level": "upazila",
+    "parent_id": 103,
+    "name_bn": "আশুগঞ্জ",
+    "name_en": "Ashuganj",
+    "aliases": [
+      "আশুগঞ্জ",
+      "Ashuganj"
+    ],
+    "search_text": "আসুগঞ্জ ashuganj আসুগঞ্জ ashuganj"
+  },
+  {
+    "id": 1029,
+    "level": "upazila",
+    "parent_id": 103,
+    "name_bn": "আখাউড়া",
+    "name_en": "Akhaura",
+    "aliases": [
+      "Akhaura",
+      "আখাউড়া"
+    ],
+    "search_text": "আখাউড়া akhaura akhaura আখাউড়া"
+  },
+  {
+    "id": 1030,
+    "level": "upazila",
+    "parent_id": 103,
+    "name_bn": "নবীনগর",
+    "name_en": "Nabinagar",
+    "aliases": [
+      "Nabinagar",
+      "নবীনগর"
+    ],
+    "search_text": "নবিনগর nabinagar nabinagar নবিনগর"
+  },
+  {
+    "id": 1031,
+    "level": "upazila",
+    "parent_id": 103,
+    "name_bn": "বাঞ্ছারামপুর",
+    "name_en": "Banchharampur",
+    "aliases": [
+      "বাঞ্ছারামপুর",
+      "Banchharampur"
+    ],
+    "search_text": "বাঞ্ছারামপুর banchharampur বাঞ্ছারামপুর banchharampur"
+  },
+  {
+    "id": 1032,
+    "level": "upazila",
+    "parent_id": 103,
+    "name_bn": "বিজয়নগর",
+    "name_en": "Bijoynagar",
+    "aliases": [
+      "বিজয়নগর",
+      "Bijoynagar"
+    ],
+    "search_text": "বিজজ়নগর bijoynagar বিজজ়নগর bijoynagar"
+  },
+  {
+    "id": 1033,
+    "level": "upazila",
+    "parent_id": 104,
+    "name_bn": "রাঙ্গামাটি সদর",
+    "name_en": "Rangamati Sadar",
+    "aliases": [
+      "Rangamati Sadar",
+      "রাঙ্গামাটি সদর"
+    ],
+    "search_text": "রাঙ্গামাটি সদর rangamati sadar rangamati sadar রাঙ্গামাটি সদর"
+  },
+  {
+    "id": 1034,
+    "level": "upazila",
+    "parent_id": 104,
+    "name_bn": "কাপ্তাই",
+    "name_en": "Kaptai",
+    "aliases": [
+      "কাপ্তাই",
+      "Kaptai"
+    ],
+    "search_text": "কাপ্তাই kaptai কাপ্তাই kaptai"
+  },
+  {
+    "id": 1035,
+    "level": "upazila",
+    "parent_id": 104,
+    "name_bn": "কাউখালী",
+    "name_en": "Kawkhali",
+    "aliases": [
+      "Kawkhali",
+      "কাউখালী"
+    ],
+    "search_text": "কাউখালি kawkhali kawkhali কাউখালি"
+  },
+  {
+    "id": 1036,
+    "level": "upazila",
+    "parent_id": 104,
+    "name_bn": "বাঘাইছড়ি",
+    "name_en": "Baghaichhari",
+    "aliases": [
+      "Baghaichhari",
+      "বাঘাইছড়ি"
+    ],
+    "search_text": "বাঘাইছড়ি baghaichhari baghaichhari বাঘাইছড়ি"
+  },
+  {
+    "id": 1037,
+    "level": "upazila",
+    "parent_id": 104,
+    "name_bn": "বরকল",
+    "name_en": "Barkal",
+    "aliases": [
+      "বরকল",
+      "Barkal"
+    ],
+    "search_text": "বরকল barkal বরকল barkal"
+  },
+  {
+    "id": 1038,
+    "level": "upazila",
+    "parent_id": 104,
+    "name_bn": "লংগদু",
+    "name_en": "Langadu",
+    "aliases": [
+      "Langadu",
+      "লংগদু"
+    ],
+    "search_text": "লংগদু langadu langadu লংগদু"
+  },
+  {
+    "id": 1039,
+    "level": "upazila",
+    "parent_id": 104,
+    "name_bn": "রাজস্থলী",
+    "name_en": "Rajasthali",
+    "aliases": [
+      "Rajasthali",
+      "রাজস্থলী"
+    ],
+    "search_text": "রাজস্থলি rajasthali rajasthali রাজস্থলি"
+  },
+  {
+    "id": 1040,
+    "level": "upazila",
+    "parent_id": 104,
+    "name_bn": "বিলাইছড়ি",
+    "name_en": "Belaichhari",
+    "aliases": [
+      "বিলাইছড়ি",
+      "Belaichhari"
+    ],
+    "search_text": "বিলাইছড়ি belaichhari বিলাইছড়ি belaichhari"
+  },
+  {
+    "id": 1041,
+    "level": "upazila",
+    "parent_id": 104,
+    "name_bn": "জুরাছড়ি",
+    "name_en": "Jurachhari",
+    "aliases": [
+      "Jurachhari",
+      "জুরাছড়ি"
+    ],
+    "search_text": "জুরাছড়ি jurachhari jurachhari জুরাছড়ি"
+  },
+  {
+    "id": 1042,
+    "level": "upazila",
+    "parent_id": 104,
+    "name_bn": "নানিয়ারচর",
+    "name_en": "Naniarchar",
+    "aliases": [
+      "Naniarchar",
+      "নানিয়ারচর"
+    ],
+    "search_text": "নানিজ়ারচর naniarchar naniarchar নানিজ়ারচর"
+  },
+  {
+    "id": 1043,
+    "level": "upazila",
+    "parent_id": 105,
+    "name_bn": "নোয়াখালী সদর",
+    "name_en": "Noakhali Sadar",
+    "aliases": [
+      "Noakhali Sadar",
+      "নোয়াখালী সদর"
+    ],
+    "search_text": "নোজ়াখালি সদর noakhali sadar noakhali sadar নোজ়াখালি সদর"
+  },
+  {
+    "id": 1044,
+    "level": "upazila",
+    "parent_id": 105,
+    "name_bn": "কোম্পানীগঞ্জ",
+    "name_en": "Companiganj",
+    "aliases": [
+      "Companiganj",
+      "কোম্পানীগঞ্জ"
+    ],
+    "search_text": "কোম্পানিগঞ্জ companiganj companiganj কোম্পানিগঞ্জ"
+  },
+  {
+    "id": 1045,
+    "level": "upazila",
+    "parent_id": 105,
+    "name_bn": "বেগমগঞ্জ",
+    "name_en": "Begumganj",
+    "aliases": [
+      "Begumganj",
+      "বেগমগঞ্জ"
+    ],
+    "search_text": "বেগমগঞ্জ begumganj begumganj বেগমগঞ্জ"
+  },
+  {
+    "id": 1046,
+    "level": "upazila",
+    "parent_id": 105,
+    "name_bn": "হাতিয়া",
+    "name_en": "Hatiya",
+    "aliases": [
+      "হাতিয়া",
+      "Hatiya"
+    ],
+    "search_text": "হাতিজ়া hatiya হাতিজ়া hatiya"
+  },
+  {
+    "id": 1047,
+    "level": "upazila",
+    "parent_id": 105,
+    "name_bn": "সুবর্ণচর",
+    "name_en": "Subarnachar",
+    "aliases": [
+      "Subarnachar",
+      "সুবর্ণচর"
+    ],
+    "search_text": "সুবর্নচর subarnachar subarnachar সুবর্নচর"
+  },
+  {
+    "id": 1048,
+    "level": "upazila",
+    "parent_id": 105,
+    "name_bn": "কবিরহাট",
+    "name_en": "Kabirhat",
+    "aliases": [
+      "Kabirhat",
+      "কবিরহাট"
+    ],
+    "search_text": "কবিরহাট kabirhat kabirhat কবিরহাট"
+  },
+  {
+    "id": 1049,
+    "level": "upazila",
+    "parent_id": 105,
+    "name_bn": "সেনবাগ",
+    "name_en": "Senbag",
+    "aliases": [
+      "সেনবাগ",
+      "Senbag"
+    ],
+    "search_text": "সেনবাগ senbag সেনবাগ senbag"
+  },
+  {
+    "id": 1050,
+    "level": "upazila",
+    "parent_id": 105,
+    "name_bn": "চাটখিল",
+    "name_en": "Chatkhil",
+    "aliases": [
+      "চাটখিল",
+      "Chatkhil"
+    ],
+    "search_text": "চাটখিল chatkhil চাটখিল chatkhil"
+  },
+  {
+    "id": 1051,
+    "level": "upazila",
+    "parent_id": 105,
+    "name_bn": "সোনাইমুড়ী",
+    "name_en": "Sonaimuri",
+    "aliases": [
+      "Sonaimuri",
+      "সোনাইমুড়ী"
+    ],
+    "search_text": "সোনাইমুড়ি sonaimuri sonaimuri সোনাইমুড়ি"
+  },
+  {
+    "id": 1052,
+    "level": "upazila",
+    "parent_id": 106,
+    "name_bn": "হাইমচর",
+    "name_en": "Haimchar",
+    "aliases": [
+      "হাইমচর",
+      "Haimchar"
+    ],
+    "search_text": "হাইমচর haimchar হাইমচর haimchar"
+  },
+  {
+    "id": 1053,
+    "level": "upazila",
+    "parent_id": 106,
+    "name_bn": "কচুয়া",
+    "name_en": "Kachua",
+    "aliases": [
+      "Kachua",
+      "কচুয়া"
+    ],
+    "search_text": "কচুজ়া kachua kachua কচুজ়া"
+  },
+  {
+    "id": 1054,
+    "level": "upazila",
+    "parent_id": 106,
+    "name_bn": "শাহরাস্তি",
+    "name_en": "Shahrasti",
+    "aliases": [
+      "Shahrasti",
+      "শাহরাস্তি"
+    ],
+    "search_text": "সাহরাস্তি shahrasti shahrasti সাহরাস্তি"
+  },
+  {
+    "id": 1055,
+    "level": "upazila",
+    "parent_id": 106,
+    "name_bn": "চাঁদপুর সদর",
+    "name_en": "Chandpur Sadar",
+    "aliases": [
+      "Chandpur Sadar",
+      "চাঁদপুর সদর"
+    ],
+    "search_text": "চাঁদপুর সদর chandpur sadar chandpur sadar চাঁদপুর সদর"
+  },
+  {
+    "id": 1056,
+    "level": "upazila",
+    "parent_id": 106,
+    "name_bn": "মতলব দক্ষিণ",
+    "name_en": "Matlab Dakkhin",
+    "aliases": [
+      "Matlab Dakkhin",
+      "মতলব দক্ষিণ"
+    ],
+    "search_text": "মতলব দক্সিন matlab dakkhin matlab dakkhin মতলব দক্সিন"
+  },
+  {
+    "id": 1057,
+    "level": "upazila",
+    "parent_id": 106,
+    "name_bn": "হাজীগঞ্জ",
+    "name_en": "Hajiganj",
+    "aliases": [
+      "Hajiganj",
+      "হাজীগঞ্জ"
+    ],
+    "search_text": "হাজিগঞ্জ hajiganj hajiganj হাজিগঞ্জ"
+  },
+  {
+    "id": 1058,
+    "level": "upazila",
+    "parent_id": 106,
+    "name_bn": "মতলব উত্তর",
+    "name_en": "Matlab Uttar",
+    "aliases": [
+      "Matlab Uttar",
+      "মতলব উত্তর"
+    ],
+    "search_text": "মতলব উত্তর matlab uttar matlab uttar মতলব উত্তর"
+  },
+  {
+    "id": 1059,
+    "level": "upazila",
+    "parent_id": 106,
+    "name_bn": "ফরিদগঞ্জ",
+    "name_en": "Faridganj",
+    "aliases": [
+      "ফরিদগঞ্জ",
+      "Faridganj"
+    ],
+    "search_text": "ফরিদগঞ্জ faridganj ফরিদগঞ্জ faridganj"
+  },
+  {
+    "id": 1060,
+    "level": "upazila",
+    "parent_id": 107,
+    "name_bn": "লক্ষ্মীপুর সদর",
+    "name_en": "Lakshmipur Sadar",
+    "aliases": [
+      "Lakshmipur Sadar",
+      "লক্ষ্মীপুর সদর"
+    ],
+    "search_text": "লক্স্মিপুর সদর lakshmipur sadar lakshmipur sadar লক্স্মিপুর সদর"
+  },
+  {
+    "id": 1061,
+    "level": "upazila",
+    "parent_id": 107,
+    "name_bn": "কমলনগর",
+    "name_en": "Kamalnagar",
+    "aliases": [
+      "Kamalnagar",
+      "কমলনগর"
+    ],
+    "search_text": "কমলনগর kamalnagar kamalnagar কমলনগর"
+  },
+  {
+    "id": 1062,
+    "level": "upazila",
+    "parent_id": 107,
+    "name_bn": "রায়পুর",
+    "name_en": "Raipur",
+    "aliases": [
+      "Raipur",
+      "রায়পুর"
+    ],
+    "search_text": "রাজ়পুর raipur raipur রাজ়পুর"
+  },
+  {
+    "id": 1063,
+    "level": "upazila",
+    "parent_id": 107,
+    "name_bn": "রামগতি",
+    "name_en": "Ramgati",
+    "aliases": [
+      "Ramgati",
+      "রামগতি"
+    ],
+    "search_text": "রামগতি ramgati ramgati রামগতি"
+  },
+  {
+    "id": 1064,
+    "level": "upazila",
+    "parent_id": 107,
+    "name_bn": "রামগঞ্জ",
+    "name_en": "Ramganj",
+    "aliases": [
+      "রামগঞ্জ",
+      "Ramganj"
+    ],
+    "search_text": "রামগঞ্জ ramganj রামগঞ্জ ramganj"
+  },
+  {
+    "id": 1065,
+    "level": "upazila",
+    "parent_id": 108,
+    "name_bn": "রাঙ্গুনিয়া",
+    "name_en": "Rangunia",
+    "aliases": [
+      "রাঙ্গুনিয়া",
+      "Rangunia"
+    ],
+    "search_text": "রাঙ্গুনিজ়া rangunia রাঙ্গুনিজ়া rangunia"
+  },
+  {
+    "id": 1066,
+    "level": "upazila",
+    "parent_id": 108,
+    "name_bn": "সীতাকুন্ড",
+    "name_en": "Sitakunda",
+    "aliases": [
+      "সীতাকুন্ড",
+      "Sitakunda"
+    ],
+    "search_text": "সিতাকুন্ড sitakunda সিতাকুন্ড sitakunda"
+  },
+  {
+    "id": 1067,
+    "level": "upazila",
+    "parent_id": 108,
+    "name_bn": "মীরসরাই",
+    "name_en": "Mirsarai",
+    "aliases": [
+      "মীরসরাই",
+      "Mirsarai"
+    ],
+    "search_text": "মিরসরাই mirsarai মিরসরাই mirsarai"
+  },
+  {
+    "id": 1068,
+    "level": "upazila",
+    "parent_id": 108,
+    "name_bn": "পটিয়া",
+    "name_en": "Patiya",
+    "aliases": [
+      "পটিয়া",
+      "Patiya"
+    ],
+    "search_text": "পটিজ়া patiya পটিজ়া patiya"
+  },
+  {
+    "id": 1069,
+    "level": "upazila",
+    "parent_id": 108,
+    "name_bn": "সন্দ্বীপ",
+    "name_en": "Sandwip",
+    "aliases": [
+      "Sandwip",
+      "সন্দ্বীপ"
+    ],
+    "search_text": "সন্দ্বিপ sandwip sandwip সন্দ্বিপ"
+  },
+  {
+    "id": 1070,
+    "level": "upazila",
+    "parent_id": 108,
+    "name_bn": "বাঁশখালী",
+    "name_en": "Banshkhali",
+    "aliases": [
+      "বাঁশখালী",
+      "Banshkhali"
+    ],
+    "search_text": "বাঁসখালি banshkhali বাঁসখালি banshkhali"
+  },
+  {
+    "id": 1071,
+    "level": "upazila",
+    "parent_id": 108,
+    "name_bn": "বোয়ালখালী",
+    "name_en": "Boalkhali",
+    "aliases": [
+      "বোয়ালখালী",
+      "Boalkhali"
+    ],
+    "search_text": "বোজ়ালখালি boalkhali বোজ়ালখালি boalkhali"
+  },
+  {
+    "id": 1072,
+    "level": "upazila",
+    "parent_id": 108,
+    "name_bn": "আনোয়ারা",
+    "name_en": "Anwara",
+    "aliases": [
+      "Anwara",
+      "আনোয়ারা"
+    ],
+    "search_text": "আনোজ়ারা anwara anwara আনোজ়ারা"
+  },
+  {
+    "id": 1073,
+    "level": "upazila",
+    "parent_id": 108,
+    "name_bn": "চন্দনাইশ",
+    "name_en": "Chandanaish",
+    "aliases": [
+      "চন্দনাইশ",
+      "Chandanaish"
+    ],
+    "search_text": "চন্দনাইস chandanaish চন্দনাইস chandanaish"
+  },
+  {
+    "id": 1074,
+    "level": "upazila",
+    "parent_id": 108,
+    "name_bn": "সাতকানিয়া",
+    "name_en": "Satkania",
+    "aliases": [
+      "সাতকানিয়া",
+      "Satkania"
+    ],
+    "search_text": "সাতকানিজ়া satkania সাতকানিজ়া satkania"
+  },
+  {
+    "id": 1075,
+    "level": "upazila",
+    "parent_id": 108,
+    "name_bn": "লোহাগাড়া",
+    "name_en": "Lohagara",
+    "aliases": [
+      "লোহাগাড়া",
+      "Lohagara"
+    ],
+    "search_text": "লোহাগাড়া lohagara লোহাগাড়া lohagara"
+  },
+  {
+    "id": 1076,
+    "level": "upazila",
+    "parent_id": 108,
+    "name_bn": "হাটহাজারী",
+    "name_en": "Hathazari",
+    "aliases": [
+      "হাটহাজারী",
+      "Hathazari"
+    ],
+    "search_text": "হাটহাজারি hathazari হাটহাজারি hathazari"
+  },
+  {
+    "id": 1077,
+    "level": "upazila",
+    "parent_id": 108,
+    "name_bn": "ফটিকছড়ি",
+    "name_en": "Fatikchhari",
+    "aliases": [
+      "Fatikchhari",
+      "ফটিকছড়ি"
+    ],
+    "search_text": "ফটিকছড়ি fatikchhari fatikchhari ফটিকছড়ি"
+  },
+  {
+    "id": 1078,
+    "level": "upazila",
+    "parent_id": 108,
+    "name_bn": "রাউজান",
+    "name_en": "Raozan",
+    "aliases": [
+      "Raozan",
+      "রাউজান"
+    ],
+    "search_text": "রাউজান raozan raozan রাউজান"
+  },
+  {
+    "id": 1079,
+    "level": "upazila",
+    "parent_id": 108,
+    "name_bn": "কর্ণফুলী",
+    "name_en": "Karnaphuli",
+    "aliases": [
+      "Karnaphuli",
+      "কর্ণফুলী"
+    ],
+    "search_text": "কর্নফুলি karnaphuli karnaphuli কর্নফুলি"
+  },
+  {
+    "id": 1080,
+    "level": "upazila",
+    "parent_id": 109,
+    "name_bn": "কক্সবাজার সদর",
+    "name_en": "Coxs Bazar Sadar",
+    "aliases": [
+      "Coxs Bazar Sadar",
+      "কক্সবাজার সদর"
+    ],
+    "search_text": "কক্সবাজার সদর coxs bazar sadar coxs bazar sadar কক্সবাজার সদর"
+  },
+  {
+    "id": 1081,
+    "level": "upazila",
+    "parent_id": 109,
+    "name_bn": "চকরিয়া",
+    "name_en": "Chakaria",
+    "aliases": [
+      "চকরিয়া",
+      "Chakaria"
+    ],
+    "search_text": "চকরিজ়া chakaria চকরিজ়া chakaria"
+  },
+  {
+    "id": 1082,
+    "level": "upazila",
+    "parent_id": 109,
+    "name_bn": "কুতুবদিয়া",
+    "name_en": "Kutubdia",
+    "aliases": [
+      "Kutubdia",
+      "কুতুবদিয়া"
+    ],
+    "search_text": "কুতুবদিজ়া kutubdia kutubdia কুতুবদিজ়া"
+  },
+  {
+    "id": 1083,
+    "level": "upazila",
+    "parent_id": 109,
+    "name_bn": "উখিয়া",
+    "name_en": "Ukhia",
+    "aliases": [
+      "Ukhia",
+      "উখিয়া"
+    ],
+    "search_text": "উখিজ়া ukhia ukhia উখিজ়া"
+  },
+  {
+    "id": 1084,
+    "level": "upazila",
+    "parent_id": 109,
+    "name_bn": "মহেশখালী",
+    "name_en": "Maheshkhali",
+    "aliases": [
+      "Maheshkhali",
+      "মহেশখালী"
+    ],
+    "search_text": "মহেসখালি maheshkhali maheshkhali মহেসখালি"
+  },
+  {
+    "id": 1085,
+    "level": "upazila",
+    "parent_id": 109,
+    "name_bn": "পেকুয়া",
+    "name_en": "Pekua",
+    "aliases": [
+      "Pekua",
+      "পেকুয়া"
+    ],
+    "search_text": "পেকুজ়া pekua pekua পেকুজ়া"
+  },
+  {
+    "id": 1086,
+    "level": "upazila",
+    "parent_id": 109,
+    "name_bn": "রামু",
+    "name_en": "Ramu",
+    "aliases": [
+      "Ramu",
+      "রামু"
+    ],
+    "search_text": "রামু ramu ramu রামু"
+  },
+  {
+    "id": 1087,
+    "level": "upazila",
+    "parent_id": 109,
+    "name_bn": "টেকনাফ",
+    "name_en": "Teknaf",
+    "aliases": [
+      "Teknaf",
+      "টেকনাফ"
+    ],
+    "search_text": "টেকনাফ teknaf teknaf টেকনাফ"
+  },
+  {
+    "id": 1088,
+    "level": "upazila",
+    "parent_id": 110,
+    "name_bn": "খাগড়াছড়ি সদর",
+    "name_en": "Khagrachhari Sadar",
+    "aliases": [
+      "খাগড়াছড়ি সদর",
+      "Khagrachhari Sadar"
+    ],
+    "search_text": "খাগড়াছড়ি সদর khagrachhari sadar খাগড়াছড়ি সদর khagrachhari sadar"
+  },
+  {
+    "id": 1089,
+    "level": "upazila",
+    "parent_id": 110,
+    "name_bn": "দিঘীনালা",
+    "name_en": "Dighinala",
+    "aliases": [
+      "দিঘীনালা",
+      "Dighinala"
+    ],
+    "search_text": "দিঘিনালা dighinala দিঘিনালা dighinala"
+  },
+  {
+    "id": 1090,
+    "level": "upazila",
+    "parent_id": 110,
+    "name_bn": "পানছড়ি",
+    "name_en": "Panchhari",
+    "aliases": [
+      "Panchhari",
+      "পানছড়ি"
+    ],
+    "search_text": "পানছড়ি panchhari panchhari পানছড়ি"
+  },
+  {
+    "id": 1091,
+    "level": "upazila",
+    "parent_id": 110,
+    "name_bn": "লক্ষীছড়ি",
+    "name_en": "Lakkhichhari",
+    "aliases": [
+      "Lakkhichhari",
+      "লক্ষীছড়ি"
+    ],
+    "search_text": "লক্সিছড়ি lakkhichhari lakkhichhari লক্সিছড়ি"
+  },
+  {
+    "id": 1092,
+    "level": "upazila",
+    "parent_id": 110,
+    "name_bn": "মহালছড়ি",
+    "name_en": "Mahalchhari",
+    "aliases": [
+      "মহালছড়ি",
+      "Mahalchhari"
+    ],
+    "search_text": "মহালছড়ি mahalchhari মহালছড়ি mahalchhari"
+  },
+  {
+    "id": 1093,
+    "level": "upazila",
+    "parent_id": 110,
+    "name_bn": "মানিকছড়ি",
+    "name_en": "Manikchhari",
+    "aliases": [
+      "Manikchhari",
+      "মানিকছড়ি"
+    ],
+    "search_text": "মানিকছড়ি manikchhari manikchhari মানিকছড়ি"
+  },
+  {
+    "id": 1094,
+    "level": "upazila",
+    "parent_id": 110,
+    "name_bn": "রামগড়",
+    "name_en": "Ramgarh",
+    "aliases": [
+      "রামগড়",
+      "Ramgarh"
+    ],
+    "search_text": "রামগড় ramgarh রামগড় ramgarh"
+  },
+  {
+    "id": 1095,
+    "level": "upazila",
+    "parent_id": 110,
+    "name_bn": "মাটিরাঙ্গা",
+    "name_en": "Matiranga",
+    "aliases": [
+      "Matiranga",
+      "মাটিরাঙ্গা"
+    ],
+    "search_text": "মাটিরাঙ্গা matiranga matiranga মাটিরাঙ্গা"
+  },
+  {
+    "id": 1096,
+    "level": "upazila",
+    "parent_id": 110,
+    "name_bn": "গুইমারা",
+    "name_en": "Guimara",
+    "aliases": [
+      "গুইমারা",
+      "Guimara"
+    ],
+    "search_text": "গুইমারা guimara গুইমারা guimara"
+  },
+  {
+    "id": 1097,
+    "level": "upazila",
+    "parent_id": 111,
+    "name_bn": "বান্দরবান সদর",
+    "name_en": "Bandarban Sadar",
+    "aliases": [
+      "Bandarban Sadar",
+      "বান্দরবান সদর"
+    ],
+    "search_text": "বান্দরবান সদর bandarban sadar bandarban sadar বান্দরবান সদর"
+  },
+  {
+    "id": 1098,
+    "level": "upazila",
+    "parent_id": 111,
+    "name_bn": "আলীকদম",
+    "name_en": "Alikadam",
+    "aliases": [
+      "আলীকদম",
+      "Alikadam"
+    ],
+    "search_text": "আলিকদম alikadam আলিকদম alikadam"
+  },
+  {
+    "id": 1099,
+    "level": "upazila",
+    "parent_id": 111,
+    "name_bn": "নাইক্ষ্যংছড়ি",
+    "name_en": "Naikkhongchhari",
+    "aliases": [
+      "Naikkhongchhari",
+      "নাইক্ষ্যংছড়ি"
+    ],
+    "search_text": "নাইক্স্জংছড়ি naikkhongchhari naikkhongchhari নাইক্স্জংছড়ি"
+  },
+  {
+    "id": 1100,
+    "level": "upazila",
+    "parent_id": 111,
+    "name_bn": "রোয়াংছড়ি",
+    "name_en": "Rowangchhari",
+    "aliases": [
+      "Rowangchhari",
+      "রোয়াংছড়ি"
+    ],
+    "search_text": "রোজ়াংছড়ি rowangchhari rowangchhari রোজ়াংছড়ি"
+  },
+  {
+    "id": 1101,
+    "level": "upazila",
+    "parent_id": 111,
+    "name_bn": "লামা",
+    "name_en": "Lama",
+    "aliases": [
+      "লামা",
+      "Lama"
+    ],
+    "search_text": "লামা lama লামা lama"
+  },
+  {
+    "id": 1102,
+    "level": "upazila",
+    "parent_id": 111,
+    "name_bn": "রুমা",
+    "name_en": "Ruma",
+    "aliases": [
+      "রুমা",
+      "Ruma"
+    ],
+    "search_text": "রুমা ruma রুমা ruma"
+  },
+  {
+    "id": 1103,
+    "level": "upazila",
+    "parent_id": 111,
+    "name_bn": "থানচি",
+    "name_en": "Thanchi",
+    "aliases": [
+      "Thanchi",
+      "থানচি"
+    ],
+    "search_text": "থানচি thanchi thanchi থানচি"
+  },
+  {
+    "id": 1104,
+    "level": "upazila",
+    "parent_id": 112,
+    "name_bn": "বেলকুচি",
+    "name_en": "Belkuchi",
+    "aliases": [
+      "Belkuchi",
+      "বেলকুচি"
+    ],
+    "search_text": "বেলকুচি belkuchi belkuchi বেলকুচি"
+  },
+  {
+    "id": 1105,
+    "level": "upazila",
+    "parent_id": 112,
+    "name_bn": "চৌহালি",
+    "name_en": "Chouhali",
+    "aliases": [
+      "চৌহালি",
+      "Chouhali"
+    ],
+    "search_text": "চৌহালি chouhali চৌহালি chouhali"
+  },
+  {
+    "id": 1106,
+    "level": "upazila",
+    "parent_id": 112,
+    "name_bn": "কামারখন্দ",
+    "name_en": "Kamarkhanda",
+    "aliases": [
+      "Kamarkhanda",
+      "কামারখন্দ"
+    ],
+    "search_text": "কামারখন্দ kamarkhanda kamarkhanda কামারখন্দ"
+  },
+  {
+    "id": 1107,
+    "level": "upazila",
+    "parent_id": 112,
+    "name_bn": "কাজীপুর",
+    "name_en": "Kazipur",
+    "aliases": [
+      "কাজীপুর",
+      "Kazipur"
+    ],
+    "search_text": "কাজিপুর kazipur কাজিপুর kazipur"
+  },
+  {
+    "id": 1108,
+    "level": "upazila",
+    "parent_id": 112,
+    "name_bn": "রায়গঞ্জ",
+    "name_en": "Rayganj",
+    "aliases": [
+      "Rayganj",
+      "রায়গঞ্জ"
+    ],
+    "search_text": "রাজ়গঞ্জ rayganj rayganj রাজ়গঞ্জ"
+  },
+  {
+    "id": 1109,
+    "level": "upazila",
+    "parent_id": 112,
+    "name_bn": "শাহজাদপুর",
+    "name_en": "Shahjadpur",
+    "aliases": [
+      "Shahjadpur",
+      "শাহজাদপুর"
+    ],
+    "search_text": "সাহজাদপুর shahjadpur shahjadpur সাহজাদপুর"
+  },
+  {
+    "id": 1110,
+    "level": "upazila",
+    "parent_id": 112,
+    "name_bn": "সিরাজগঞ্জ সদর",
+    "name_en": "Sirajganj Sadar",
+    "aliases": [
+      "সিরাজগঞ্জ সদর",
+      "Sirajganj Sadar"
+    ],
+    "search_text": "সিরাজগঞ্জ সদর sirajganj sadar সিরাজগঞ্জ সদর sirajganj sadar"
+  },
+  {
+    "id": 1111,
+    "level": "upazila",
+    "parent_id": 112,
+    "name_bn": "তাড়াশ",
+    "name_en": "Tarash",
+    "aliases": [
+      "তাড়াশ",
+      "Tarash"
+    ],
+    "search_text": "তাড়াস tarash তাড়াস tarash"
+  },
+  {
+    "id": 1112,
+    "level": "upazila",
+    "parent_id": 112,
+    "name_bn": "উল্লাপাড়া",
+    "name_en": "Ullapara",
+    "aliases": [
+      "Ullapara",
+      "উল্লাপাড়া"
+    ],
+    "search_text": "উল্লাপাড়া ullapara ullapara উল্লাপাড়া"
+  },
+  {
+    "id": 1113,
+    "level": "upazila",
+    "parent_id": 113,
+    "name_bn": "সুজানগর",
+    "name_en": "Sujanagar",
+    "aliases": [
+      "Sujanagar",
+      "সুজানগর"
+    ],
+    "search_text": "সুজানগর sujanagar sujanagar সুজানগর"
+  },
+  {
+    "id": 1114,
+    "level": "upazila",
+    "parent_id": 113,
+    "name_bn": "ঈশ্বরদী",
+    "name_en": "Ishwardi",
+    "aliases": [
+      "Ishwardi",
+      "ঈশ্বরদী"
+    ],
+    "search_text": "ইস্বরদি ishwardi ishwardi ইস্বরদি"
+  },
+  {
+    "id": 1115,
+    "level": "upazila",
+    "parent_id": 113,
+    "name_bn": "ভাঙ্গুড়া",
+    "name_en": "Bhangura",
+    "aliases": [
+      "ভাঙ্গুড়া",
+      "Bhangura"
+    ],
+    "search_text": "ভাঙ্গুড়া bhangura ভাঙ্গুড়া bhangura"
+  },
+  {
+    "id": 1116,
+    "level": "upazila",
+    "parent_id": 113,
+    "name_bn": "পাবনা সদর",
+    "name_en": "Pabna Sadar",
+    "aliases": [
+      "পাবনা সদর",
+      "Pabna Sadar"
+    ],
+    "search_text": "পাবনা সদর pabna sadar পাবনা সদর pabna sadar"
+  },
+  {
+    "id": 1117,
+    "level": "upazila",
+    "parent_id": 113,
+    "name_bn": "বেড়া",
+    "name_en": "Bera",
+    "aliases": [
+      "বেড়া",
+      "Bera"
+    ],
+    "search_text": "বেড়া bera বেড়া bera"
+  },
+  {
+    "id": 1118,
+    "level": "upazila",
+    "parent_id": 113,
+    "name_bn": "আটঘরিয়া",
+    "name_en": "Atgharia",
+    "aliases": [
+      "আটঘরিয়া",
+      "Atgharia"
+    ],
+    "search_text": "আটঘরিজ়া atgharia আটঘরিজ়া atgharia"
+  },
+  {
+    "id": 1119,
+    "level": "upazila",
+    "parent_id": 113,
+    "name_bn": "চাটমোহর",
+    "name_en": "Chatmohar",
+    "aliases": [
+      "চাটমোহর",
+      "Chatmohar"
+    ],
+    "search_text": "চাটমোহর chatmohar চাটমোহর chatmohar"
+  },
+  {
+    "id": 1120,
+    "level": "upazila",
+    "parent_id": 113,
+    "name_bn": "সাঁথিয়া",
+    "name_en": "Santhia",
+    "aliases": [
+      "সাঁথিয়া",
+      "Santhia"
+    ],
+    "search_text": "সাঁথিজ়া santhia সাঁথিজ়া santhia"
+  },
+  {
+    "id": 1121,
+    "level": "upazila",
+    "parent_id": 113,
+    "name_bn": "ফরিদপুর",
+    "name_en": "Faridpur",
+    "aliases": [
+      "ফরিদপুর",
+      "Faridpur"
+    ],
+    "search_text": "ফরিদপুর faridpur ফরিদপুর faridpur"
+  },
+  {
+    "id": 1122,
+    "level": "upazila",
+    "parent_id": 114,
+    "name_bn": "কাহালু",
+    "name_en": "Kahaloo",
+    "aliases": [
+      "Kahaloo",
+      "কাহালু"
+    ],
+    "search_text": "কাহালু kahaloo kahaloo কাহালু"
+  },
+  {
+    "id": 1123,
+    "level": "upazila",
+    "parent_id": 114,
+    "name_bn": "বগুড়া সদর",
+    "name_en": "Bogura Sadar",
+    "aliases": [
+      "বগুড়া সদর",
+      "Bogura Sadar"
+    ],
+    "search_text": "বগুড়া সদর bogura sadar বগুড়া সদর bogura sadar"
+  },
+  {
+    "id": 1124,
+    "level": "upazila",
+    "parent_id": 114,
+    "name_bn": "সারিয়াকান্দি",
+    "name_en": "Sariakandi",
+    "aliases": [
+      "Sariakandi",
+      "সারিয়াকান্দি"
+    ],
+    "search_text": "সারিজ়াকান্দি sariakandi sariakandi সারিজ়াকান্দি"
+  },
+  {
+    "id": 1125,
+    "level": "upazila",
+    "parent_id": 114,
+    "name_bn": "শাজাহানপুর",
+    "name_en": "Shajahanpur",
+    "aliases": [
+      "Shajahanpur",
+      "শাজাহানপুর"
+    ],
+    "search_text": "সাজাহানপুর shajahanpur shajahanpur সাজাহানপুর"
+  },
+  {
+    "id": 1126,
+    "level": "upazila",
+    "parent_id": 114,
+    "name_bn": "দুপচাচিঁয়া",
+    "name_en": "Dupchachia",
+    "aliases": [
+      "Dupchachia",
+      "দুপচাচিঁয়া"
+    ],
+    "search_text": "দুপচাচিঁজ়া dupchachia dupchachia দুপচাচিঁজ়া"
+  },
+  {
+    "id": 1127,
+    "level": "upazila",
+    "parent_id": 114,
+    "name_bn": "আদমদিঘি",
+    "name_en": "Adamdighi",
+    "aliases": [
+      "Adamdighi",
+      "আদমদিঘি"
+    ],
+    "search_text": "আদমদিঘি adamdighi adamdighi আদমদিঘি"
+  },
+  {
+    "id": 1128,
+    "level": "upazila",
+    "parent_id": 114,
+    "name_bn": "নন্দিগ্রাম",
+    "name_en": "Nandigram",
+    "aliases": [
+      "Nandigram",
+      "নন্দিগ্রাম"
+    ],
+    "search_text": "নন্দিগ্রাম nandigram nandigram নন্দিগ্রাম"
+  },
+  {
+    "id": 1129,
+    "level": "upazila",
+    "parent_id": 114,
+    "name_bn": "সোনাতলা",
+    "name_en": "Sonatala",
+    "aliases": [
+      "Sonatala",
+      "সোনাতলা"
+    ],
+    "search_text": "সোনাতলা sonatala sonatala সোনাতলা"
+  },
+  {
+    "id": 1130,
+    "level": "upazila",
+    "parent_id": 114,
+    "name_bn": "ধুনট",
+    "name_en": "Dhunat",
+    "aliases": [
+      "ধুনট",
+      "Dhunat"
+    ],
+    "search_text": "ধুনট dhunat ধুনট dhunat"
+  },
+  {
+    "id": 1131,
+    "level": "upazila",
+    "parent_id": 114,
+    "name_bn": "গাবতলী",
+    "name_en": "Gabtali",
+    "aliases": [
+      "Gabtali",
+      "গাবতলী"
+    ],
+    "search_text": "গাবতলি gabtali gabtali গাবতলি"
+  },
+  {
+    "id": 1132,
+    "level": "upazila",
+    "parent_id": 114,
+    "name_bn": "শেরপুর",
+    "name_en": "Sherpur",
+    "aliases": [
+      "শেরপুর",
+      "Sherpur"
+    ],
+    "search_text": "সেরপুর sherpur সেরপুর sherpur"
+  },
+  {
+    "id": 1133,
+    "level": "upazila",
+    "parent_id": 114,
+    "name_bn": "শিবগঞ্জ",
+    "name_en": "Shibganj",
+    "aliases": [
+      "Shibganj",
+      "শিবগঞ্জ"
+    ],
+    "search_text": "সিবগঞ্জ shibganj shibganj সিবগঞ্জ"
+  },
+  {
+    "id": 1134,
+    "level": "upazila",
+    "parent_id": 115,
+    "name_bn": "পবা",
+    "name_en": "Paba",
+    "aliases": [
+      "পবা",
+      "Paba"
+    ],
+    "search_text": "পবা paba পবা paba"
+  },
+  {
+    "id": 1135,
+    "level": "upazila",
+    "parent_id": 115,
+    "name_bn": "দুর্গাপুর",
+    "name_en": "Durgapur",
+    "aliases": [
+      "Durgapur",
+      "দুর্গাপুর"
+    ],
+    "search_text": "দুর্গাপুর durgapur durgapur দুর্গাপুর"
+  },
+  {
+    "id": 1136,
+    "level": "upazila",
+    "parent_id": 115,
+    "name_bn": "মোহনপুর",
+    "name_en": "Mohanpur",
+    "aliases": [
+      "মোহনপুর",
+      "Mohanpur"
+    ],
+    "search_text": "মোহনপুর mohanpur মোহনপুর mohanpur"
+  },
+  {
+    "id": 1137,
+    "level": "upazila",
+    "parent_id": 115,
+    "name_bn": "চারঘাট",
+    "name_en": "Charghat",
+    "aliases": [
+      "চারঘাট",
+      "Charghat"
+    ],
+    "search_text": "চারঘাট charghat চারঘাট charghat"
+  },
+  {
+    "id": 1138,
+    "level": "upazila",
+    "parent_id": 115,
+    "name_bn": "পুঠিয়া",
+    "name_en": "Puthia",
+    "aliases": [
+      "Puthia",
+      "পুঠিয়া"
+    ],
+    "search_text": "পুঠিজ়া puthia puthia পুঠিজ়া"
+  },
+  {
+    "id": 1139,
+    "level": "upazila",
+    "parent_id": 115,
+    "name_bn": "বাঘা",
+    "name_en": "Bagha",
+    "aliases": [
+      "Bagha",
+      "বাঘা"
+    ],
+    "search_text": "বাঘা bagha bagha বাঘা"
+  },
+  {
+    "id": 1140,
+    "level": "upazila",
+    "parent_id": 115,
+    "name_bn": "গোদাগাড়ী",
+    "name_en": "Godagari",
+    "aliases": [
+      "গোদাগাড়ী",
+      "Godagari"
+    ],
+    "search_text": "গোদাগাড়ি godagari গোদাগাড়ি godagari"
+  },
+  {
+    "id": 1141,
+    "level": "upazila",
+    "parent_id": 115,
+    "name_bn": "তানোর",
+    "name_en": "Tanore",
+    "aliases": [
+      "তানোর",
+      "Tanore"
+    ],
+    "search_text": "তানোর tanore তানোর tanore"
+  },
+  {
+    "id": 1142,
+    "level": "upazila",
+    "parent_id": 115,
+    "name_bn": "বাগমারা",
+    "name_en": "Bagmara",
+    "aliases": [
+      "বাগমারা",
+      "Bagmara"
+    ],
+    "search_text": "বাগমারা bagmara বাগমারা bagmara"
+  },
+  {
+    "id": 1143,
+    "level": "upazila",
+    "parent_id": 116,
+    "name_bn": "নাটোর সদর",
+    "name_en": "Natore Sadar",
+    "aliases": [
+      "Natore Sadar",
+      "নাটোর সদর"
+    ],
+    "search_text": "নাটোর সদর natore sadar natore sadar নাটোর সদর"
+  },
+  {
+    "id": 1144,
+    "level": "upazila",
+    "parent_id": 116,
+    "name_bn": "সিংড়া",
+    "name_en": "Singra",
+    "aliases": [
+      "সিংড়া",
+      "Singra"
+    ],
+    "search_text": "সিংড়া singra সিংড়া singra"
+  },
+  {
+    "id": 1145,
+    "level": "upazila",
+    "parent_id": 116,
+    "name_bn": "বড়াইগ্রাম",
+    "name_en": "Baraigram",
+    "aliases": [
+      "বড়াইগ্রাম",
+      "Baraigram"
+    ],
+    "search_text": "বড়াইগ্রাম baraigram বড়াইগ্রাম baraigram"
+  },
+  {
+    "id": 1146,
+    "level": "upazila",
+    "parent_id": 116,
+    "name_bn": "বাগাতিপাড়া",
+    "name_en": "Bagatipara",
+    "aliases": [
+      "Bagatipara",
+      "বাগাতিপাড়া"
+    ],
+    "search_text": "বাগাতিপাড়া bagatipara bagatipara বাগাতিপাড়া"
+  },
+  {
+    "id": 1147,
+    "level": "upazila",
+    "parent_id": 116,
+    "name_bn": "লালপুর",
+    "name_en": "Lalpur",
+    "aliases": [
+      "Lalpur",
+      "লালপুর"
+    ],
+    "search_text": "লালপুর lalpur lalpur লালপুর"
+  },
+  {
+    "id": 1148,
+    "level": "upazila",
+    "parent_id": 116,
+    "name_bn": "গুরুদাসপুর",
+    "name_en": "Gurudaspur",
+    "aliases": [
+      "গুরুদাসপুর",
+      "Gurudaspur"
+    ],
+    "search_text": "গুরুদাসপুর gurudaspur গুরুদাসপুর gurudaspur"
+  },
+  {
+    "id": 1149,
+    "level": "upazila",
+    "parent_id": 116,
+    "name_bn": "নলডাঙ্গা",
+    "name_en": "Naldanga",
+    "aliases": [
+      "নলডাঙ্গা",
+      "Naldanga"
+    ],
+    "search_text": "নলডাঙ্গা naldanga নলডাঙ্গা naldanga"
+  },
+  {
+    "id": 1150,
+    "level": "upazila",
+    "parent_id": 117,
+    "name_bn": "আক্কেলপুর",
+    "name_en": "Akkelpur",
+    "aliases": [
+      "Akkelpur",
+      "আক্কেলপুর"
+    ],
+    "search_text": "আক্কেলপুর akkelpur akkelpur আক্কেলপুর"
+  },
+  {
+    "id": 1151,
+    "level": "upazila",
+    "parent_id": 117,
+    "name_bn": "কালাই",
+    "name_en": "Kalai",
+    "aliases": [
+      "কালাই",
+      "Kalai"
+    ],
+    "search_text": "কালাই kalai কালাই kalai"
+  },
+  {
+    "id": 1152,
+    "level": "upazila",
+    "parent_id": 117,
+    "name_bn": "ক্ষেতলাল",
+    "name_en": "Khetlal",
+    "aliases": [
+      "ক্ষেতলাল",
+      "Khetlal"
+    ],
+    "search_text": "ক্সেতলাল khetlal ক্সেতলাল khetlal"
+  },
+  {
+    "id": 1153,
+    "level": "upazila",
+    "parent_id": 117,
+    "name_bn": "পাঁচবিবি",
+    "name_en": "Panchbibi",
+    "aliases": [
+      "Panchbibi",
+      "পাঁচবিবি"
+    ],
+    "search_text": "পাঁচবিবি panchbibi panchbibi পাঁচবিবি"
+  },
+  {
+    "id": 1154,
+    "level": "upazila",
+    "parent_id": 117,
+    "name_bn": "জয়পুরহাট সদর",
+    "name_en": "Joypurhat Sadar",
+    "aliases": [
+      "Joypurhat Sadar",
+      "জয়পুরহাট সদর"
+    ],
+    "search_text": "জজ়পুরহাট সদর joypurhat sadar joypurhat sadar জজ়পুরহাট সদর"
+  },
+  {
+    "id": 1155,
+    "level": "upazila",
+    "parent_id": 118,
+    "name_bn": "চাঁপাইনবাবগঞ্জ সদর",
+    "name_en": "Chapainawabganj Sadar",
+    "aliases": [
+      "Chapainawabganj Sadar",
+      "চাঁপাইনবাবগঞ্জ সদর"
+    ],
+    "search_text": "চাঁপাইনবাবগঞ্জ সদর chapainawabganj sadar chapainawabganj sadar চাঁপাইনবাবগঞ্জ সদর"
+  },
+  {
+    "id": 1156,
+    "level": "upazila",
+    "parent_id": 118,
+    "name_bn": "গোমস্তাপুর",
+    "name_en": "Gomastapur",
+    "aliases": [
+      "গোমস্তাপুর",
+      "Gomastapur"
+    ],
+    "search_text": "গোমস্তাপুর gomastapur গোমস্তাপুর gomastapur"
+  },
+  {
+    "id": 1157,
+    "level": "upazila",
+    "parent_id": 118,
+    "name_bn": "নাচোল",
+    "name_en": "Nachole",
+    "aliases": [
+      "Nachole",
+      "নাচোল"
+    ],
+    "search_text": "নাচোল nachole nachole নাচোল"
+  },
+  {
+    "id": 1158,
+    "level": "upazila",
+    "parent_id": 118,
+    "name_bn": "ভোলাহাট",
+    "name_en": "Bholahat",
+    "aliases": [
+      "Bholahat",
+      "ভোলাহাট"
+    ],
+    "search_text": "ভোলাহাট bholahat bholahat ভোলাহাট"
+  },
+  {
+    "id": 1159,
+    "level": "upazila",
+    "parent_id": 118,
+    "name_bn": "শিবগঞ্জ",
+    "name_en": "Shibganj",
+    "aliases": [
+      "Shibganj",
+      "শিবগঞ্জ"
+    ],
+    "search_text": "সিবগঞ্জ shibganj shibganj সিবগঞ্জ"
+  },
+  {
+    "id": 1160,
+    "level": "upazila",
+    "parent_id": 119,
+    "name_bn": "মহাদেবপুর",
+    "name_en": "Mahadebpur",
+    "aliases": [
+      "Mahadebpur",
+      "মহাদেবপুর"
+    ],
+    "search_text": "মহাদেবপুর mahadebpur mahadebpur মহাদেবপুর"
+  },
+  {
+    "id": 1161,
+    "level": "upazila",
+    "parent_id": 119,
+    "name_bn": "বদলগাছী",
+    "name_en": "Badalgachhi",
+    "aliases": [
+      "Badalgachhi",
+      "বদলগাছী"
+    ],
+    "search_text": "বদলগাছি badalgachhi badalgachhi বদলগাছি"
+  },
+  {
+    "id": 1162,
+    "level": "upazila",
+    "parent_id": 119,
+    "name_bn": "পত্নিতলা",
+    "name_en": "Patnitala",
+    "aliases": [
+      "পত্নিতলা",
+      "Patnitala"
+    ],
+    "search_text": "পত্নিতলা patnitala পত্নিতলা patnitala"
+  },
+  {
+    "id": 1163,
+    "level": "upazila",
+    "parent_id": 119,
+    "name_bn": "ধামইরহাট",
+    "name_en": "Dhamoirhat",
+    "aliases": [
+      "Dhamoirhat",
+      "ধামইরহাট"
+    ],
+    "search_text": "ধামইরহাট dhamoirhat dhamoirhat ধামইরহাট"
+  },
+  {
+    "id": 1164,
+    "level": "upazila",
+    "parent_id": 119,
+    "name_bn": "নিয়ামতপুর",
+    "name_en": "Niamatpur",
+    "aliases": [
+      "Niamatpur",
+      "নিয়ামতপুর"
+    ],
+    "search_text": "নিজ়ামতপুর niamatpur niamatpur নিজ়ামতপুর"
+  },
+  {
+    "id": 1165,
+    "level": "upazila",
+    "parent_id": 119,
+    "name_bn": "মান্দা",
+    "name_en": "Manda",
+    "aliases": [
+      "মান্দা",
+      "Manda"
+    ],
+    "search_text": "মান্দা manda মান্দা manda"
+  },
+  {
+    "id": 1166,
+    "level": "upazila",
+    "parent_id": 119,
+    "name_bn": "আত্রাই",
+    "name_en": "Atrai",
+    "aliases": [
+      "Atrai",
+      "আত্রাই"
+    ],
+    "search_text": "আত্রাই atrai atrai আত্রাই"
+  },
+  {
+    "id": 1167,
+    "level": "upazila",
+    "parent_id": 119,
+    "name_bn": "রাণীনগর",
+    "name_en": "Raninagar",
+    "aliases": [
+      "Raninagar",
+      "রাণীনগর"
+    ],
+    "search_text": "রানিনগর raninagar raninagar রানিনগর"
+  },
+  {
+    "id": 1168,
+    "level": "upazila",
+    "parent_id": 119,
+    "name_bn": "নওগাঁ সদর",
+    "name_en": "Naogaon Sadar",
+    "aliases": [
+      "Naogaon Sadar",
+      "নওগাঁ সদর"
+    ],
+    "search_text": "নওগাঁ সদর naogaon sadar naogaon sadar নওগাঁ সদর"
+  },
+  {
+    "id": 1169,
+    "level": "upazila",
+    "parent_id": 119,
+    "name_bn": "পোরশা",
+    "name_en": "Porsha",
+    "aliases": [
+      "Porsha",
+      "পোরশা"
+    ],
+    "search_text": "পোরসা porsha porsha পোরসা"
+  },
+  {
+    "id": 1170,
+    "level": "upazila",
+    "parent_id": 119,
+    "name_bn": "সাপাহার",
+    "name_en": "Sapahar",
+    "aliases": [
+      "সাপাহার",
+      "Sapahar"
+    ],
+    "search_text": "সাপাহার sapahar সাপাহার sapahar"
+  },
+  {
+    "id": 1171,
+    "level": "upazila",
+    "parent_id": 120,
+    "name_bn": "মণিরামপুর",
+    "name_en": "Manirampur",
+    "aliases": [
+      "মণিরামপুর",
+      "Manirampur"
+    ],
+    "search_text": "মনিরামপুর manirampur মনিরামপুর manirampur"
+  },
+  {
+    "id": 1172,
+    "level": "upazila",
+    "parent_id": 120,
+    "name_bn": "অভয়নগর",
+    "name_en": "Abhaynagar",
+    "aliases": [
+      "Abhaynagar",
+      "অভয়নগর"
+    ],
+    "search_text": "অভজ়নগর abhaynagar abhaynagar অভজ়নগর"
+  },
+  {
+    "id": 1173,
+    "level": "upazila",
+    "parent_id": 120,
+    "name_bn": "বাঘারপাড়া",
+    "name_en": "Bagharpara",
+    "aliases": [
+      "Bagharpara",
+      "বাঘারপাড়া"
+    ],
+    "search_text": "বাঘারপাড়া bagharpara bagharpara বাঘারপাড়া"
+  },
+  {
+    "id": 1174,
+    "level": "upazila",
+    "parent_id": 120,
+    "name_bn": "চৌগাছা",
+    "name_en": "Chaugachha",
+    "aliases": [
+      "চৌগাছা",
+      "Chaugachha"
+    ],
+    "search_text": "চৌগাছা chaugachha চৌগাছা chaugachha"
+  },
+  {
+    "id": 1175,
+    "level": "upazila",
+    "parent_id": 120,
+    "name_bn": "ঝিকরগাছা",
+    "name_en": "Jhikargachha",
+    "aliases": [
+      "ঝিকরগাছা",
+      "Jhikargachha"
+    ],
+    "search_text": "ঝিকরগাছা jhikargachha ঝিকরগাছা jhikargachha"
+  },
+  {
+    "id": 1176,
+    "level": "upazila",
+    "parent_id": 120,
+    "name_bn": "কেশবপুর",
+    "name_en": "Keshabpur",
+    "aliases": [
+      "Keshabpur",
+      "কেশবপুর"
+    ],
+    "search_text": "কেসবপুর keshabpur keshabpur কেসবপুর"
+  },
+  {
+    "id": 1177,
+    "level": "upazila",
+    "parent_id": 120,
+    "name_bn": "যশোর সদর",
+    "name_en": "Jashore Sadar",
+    "aliases": [
+      "যশোর সদর",
+      "Jashore Sadar"
+    ],
+    "search_text": "জসোর সদর jashore sadar জসোর সদর jashore sadar"
+  },
+  {
+    "id": 1178,
+    "level": "upazila",
+    "parent_id": 120,
+    "name_bn": "শার্শা",
+    "name_en": "Sharsha",
+    "aliases": [
+      "শার্শা",
+      "Sharsha"
+    ],
+    "search_text": "সার্সা sharsha সার্সা sharsha"
+  },
+  {
+    "id": 1179,
+    "level": "upazila",
+    "parent_id": 121,
+    "name_bn": "আশাশুনি",
+    "name_en": "Ashashuni",
+    "aliases": [
+      "Ashashuni",
+      "আশাশুনি"
+    ],
+    "search_text": "আসাসুনি ashashuni ashashuni আসাসুনি"
+  },
+  {
+    "id": 1180,
+    "level": "upazila",
+    "parent_id": 121,
+    "name_bn": "দেবহাটা",
+    "name_en": "Debhata",
+    "aliases": [
+      "Debhata",
+      "দেবহাটা"
+    ],
+    "search_text": "দেবহাটা debhata debhata দেবহাটা"
+  },
+  {
+    "id": 1181,
+    "level": "upazila",
+    "parent_id": 121,
+    "name_bn": "কলারোয়া",
+    "name_en": "Kalaroa",
+    "aliases": [
+      "কলারোয়া",
+      "Kalaroa"
+    ],
+    "search_text": "কলারোজ়া kalaroa কলারোজ়া kalaroa"
+  },
+  {
+    "id": 1182,
+    "level": "upazila",
+    "parent_id": 121,
+    "name_bn": "সাতক্ষীরা সদর",
+    "name_en": "Satkhira Sadar",
+    "aliases": [
+      "সাতক্ষীরা সদর",
+      "Satkhira Sadar"
+    ],
+    "search_text": "সাতক্সিরা সদর satkhira sadar সাতক্সিরা সদর satkhira sadar"
+  },
+  {
+    "id": 1183,
+    "level": "upazila",
+    "parent_id": 121,
+    "name_bn": "শ্যামনগর",
+    "name_en": "Shyamnagar",
+    "aliases": [
+      "Shyamnagar",
+      "শ্যামনগর"
+    ],
+    "search_text": "স্জামনগর shyamnagar shyamnagar স্জামনগর"
+  },
+  {
+    "id": 1184,
+    "level": "upazila",
+    "parent_id": 121,
+    "name_bn": "তালা",
+    "name_en": "Tala",
+    "aliases": [
+      "Tala",
+      "তালা"
+    ],
+    "search_text": "তালা tala tala তালা"
+  },
+  {
+    "id": 1185,
+    "level": "upazila",
+    "parent_id": 121,
+    "name_bn": "কালিগঞ্জ",
+    "name_en": "Kaliganj",
+    "aliases": [
+      "Kaliganj",
+      "কালিগঞ্জ"
+    ],
+    "search_text": "কালিগঞ্জ kaliganj kaliganj কালিগঞ্জ"
+  },
+  {
+    "id": 1186,
+    "level": "upazila",
+    "parent_id": 122,
+    "name_bn": "মুজিবনগর",
+    "name_en": "Mujibnagar",
+    "aliases": [
+      "মুজিবনগর",
+      "Mujibnagar"
+    ],
+    "search_text": "মুজিবনগর mujibnagar মুজিবনগর mujibnagar"
+  },
+  {
+    "id": 1187,
+    "level": "upazila",
+    "parent_id": 122,
+    "name_bn": "মেহেরপুর সদর",
+    "name_en": "Meherpur Sadar",
+    "aliases": [
+      "Meherpur Sadar",
+      "মেহেরপুর সদর"
+    ],
+    "search_text": "মেহেরপুর সদর meherpur sadar meherpur sadar মেহেরপুর সদর"
+  },
+  {
+    "id": 1188,
+    "level": "upazila",
+    "parent_id": 122,
+    "name_bn": "গাংনী",
+    "name_en": "Gangni",
+    "aliases": [
+      "Gangni",
+      "গাংনী"
+    ],
+    "search_text": "গাংনি gangni gangni গাংনি"
+  },
+  {
+    "id": 1189,
+    "level": "upazila",
+    "parent_id": 123,
+    "name_bn": "নড়াইল সদর",
+    "name_en": "Narail Sadar",
+    "aliases": [
+      "নড়াইল সদর",
+      "Narail Sadar"
+    ],
+    "search_text": "নড়াইল সদর narail sadar নড়াইল সদর narail sadar"
+  },
+  {
+    "id": 1190,
+    "level": "upazila",
+    "parent_id": 123,
+    "name_bn": "লোহাগড়া",
+    "name_en": "Lohagara",
+    "aliases": [
+      "লোহাগড়া",
+      "Lohagara"
+    ],
+    "search_text": "লোহাগড়া lohagara লোহাগড়া lohagara"
+  },
+  {
+    "id": 1191,
+    "level": "upazila",
+    "parent_id": 123,
+    "name_bn": "কালিয়া",
+    "name_en": "Kalia",
+    "aliases": [
+      "কালিয়া",
+      "Kalia"
+    ],
+    "search_text": "কালিজ়া kalia কালিজ়া kalia"
+  },
+  {
+    "id": 1192,
+    "level": "upazila",
+    "parent_id": 124,
+    "name_bn": "চুয়াডাঙ্গা সদর",
+    "name_en": "Chuadanga Sadar",
+    "aliases": [
+      "চুয়াডাঙ্গা সদর",
+      "Chuadanga Sadar"
+    ],
+    "search_text": "চুজ়াডাঙ্গা সদর chuadanga sadar চুজ়াডাঙ্গা সদর chuadanga sadar"
+  },
+  {
+    "id": 1193,
+    "level": "upazila",
+    "parent_id": 124,
+    "name_bn": "আলমডাঙ্গা",
+    "name_en": "Alamdanga",
+    "aliases": [
+      "Alamdanga",
+      "আলমডাঙ্গা"
+    ],
+    "search_text": "আলমডাঙ্গা alamdanga alamdanga আলমডাঙ্গা"
+  },
+  {
+    "id": 1194,
+    "level": "upazila",
+    "parent_id": 124,
+    "name_bn": "দামুড়হুদা",
+    "name_en": "Damurhuda",
+    "aliases": [
+      "দামুড়হুদা",
+      "Damurhuda"
+    ],
+    "search_text": "দামুড়হুদা damurhuda দামুড়হুদা damurhuda"
+  },
+  {
+    "id": 1195,
+    "level": "upazila",
+    "parent_id": 124,
+    "name_bn": "জীবননগর",
+    "name_en": "Jibannagar",
+    "aliases": [
+      "জীবননগর",
+      "Jibannagar"
+    ],
+    "search_text": "জিবননগর jibannagar জিবননগর jibannagar"
+  },
+  {
+    "id": 1196,
+    "level": "upazila",
+    "parent_id": 125,
+    "name_bn": "কুষ্টিয়া সদর",
+    "name_en": "Kushtia Sadar",
+    "aliases": [
+      "Kushtia Sadar",
+      "কুষ্টিয়া সদর"
+    ],
+    "search_text": "কুস্টিজ়া সদর kushtia sadar kushtia sadar কুস্টিজ়া সদর"
+  },
+  {
+    "id": 1197,
+    "level": "upazila",
+    "parent_id": 125,
+    "name_bn": "কুমারখালী",
+    "name_en": "Kumarkhali",
+    "aliases": [
+      "কুমারখালী",
+      "Kumarkhali"
+    ],
+    "search_text": "কুমারখালি kumarkhali কুমারখালি kumarkhali"
+  },
+  {
+    "id": 1198,
+    "level": "upazila",
+    "parent_id": 125,
+    "name_bn": "খোকসা",
+    "name_en": "Khoksa",
+    "aliases": [
+      "Khoksa",
+      "খোকসা"
+    ],
+    "search_text": "খোকসা khoksa khoksa খোকসা"
+  },
+  {
+    "id": 1199,
+    "level": "upazila",
+    "parent_id": 125,
+    "name_bn": "মিরপুর",
+    "name_en": "Mirpur",
+    "aliases": [
+      "Mirpur",
+      "মিরপুর"
+    ],
+    "search_text": "মিরপুর mirpur mirpur মিরপুর"
+  },
+  {
+    "id": 1200,
+    "level": "upazila",
+    "parent_id": 125,
+    "name_bn": "দৌলতপুর",
+    "name_en": "Daulatpur",
+    "aliases": [
+      "Daulatpur",
+      "দৌলতপুর"
+    ],
+    "search_text": "দৌলতপুর daulatpur daulatpur দৌলতপুর"
+  },
+  {
+    "id": 1201,
+    "level": "upazila",
+    "parent_id": 125,
+    "name_bn": "ভেড়ামারা",
+    "name_en": "Bheramara",
+    "aliases": [
+      "Bheramara",
+      "ভেড়ামারা"
+    ],
+    "search_text": "ভেড়ামারা bheramara bheramara ভেড়ামারা"
+  },
+  {
+    "id": 1202,
+    "level": "upazila",
+    "parent_id": 126,
+    "name_bn": "শালিখা",
+    "name_en": "Shalikha",
+    "aliases": [
+      "Shalikha",
+      "শালিখা"
+    ],
+    "search_text": "সালিখা shalikha shalikha সালিখা"
+  },
+  {
+    "id": 1203,
+    "level": "upazila",
+    "parent_id": 126,
+    "name_bn": "শ্রীপুর",
+    "name_en": "Sreepur",
+    "aliases": [
+      "শ্রীপুর",
+      "Sreepur"
+    ],
+    "search_text": "স্রিপুর sreepur স্রিপুর sreepur"
+  },
+  {
+    "id": 1204,
+    "level": "upazila",
+    "parent_id": 126,
+    "name_bn": "মাগুরা সদর",
+    "name_en": "Magura Sadar",
+    "aliases": [
+      "মাগুরা সদর",
+      "Magura Sadar"
+    ],
+    "search_text": "মাগুরা সদর magura sadar মাগুরা সদর magura sadar"
+  },
+  {
+    "id": 1205,
+    "level": "upazila",
+    "parent_id": 126,
+    "name_bn": "মহম্মদপুর",
+    "name_en": "Mohammadpur",
+    "aliases": [
+      "মহম্মদপুর",
+      "Mohammadpur"
+    ],
+    "search_text": "মহম্মদপুর mohammadpur মহম্মদপুর mohammadpur"
+  },
+  {
+    "id": 1206,
+    "level": "upazila",
+    "parent_id": 127,
+    "name_bn": "পাইকগাছা",
+    "name_en": "Paikgachha",
+    "aliases": [
+      "পাইকগাছা",
+      "Paikgachha"
+    ],
+    "search_text": "পাইকগাছা paikgachha পাইকগাছা paikgachha"
+  },
+  {
+    "id": 1207,
+    "level": "upazila",
+    "parent_id": 127,
+    "name_bn": "ফুলতলা",
+    "name_en": "Phultala",
+    "aliases": [
+      "ফুলতলা",
+      "Phultala"
+    ],
+    "search_text": "ফুলতলা phultala ফুলতলা phultala"
+  },
+  {
+    "id": 1208,
+    "level": "upazila",
+    "parent_id": 127,
+    "name_bn": "দিঘলিয়া",
+    "name_en": "Dighalia",
+    "aliases": [
+      "দিঘলিয়া",
+      "Dighalia"
+    ],
+    "search_text": "দিঘলিজ়া dighalia দিঘলিজ়া dighalia"
+  },
+  {
+    "id": 1209,
+    "level": "upazila",
+    "parent_id": 127,
+    "name_bn": "রূপসা",
+    "name_en": "Rupsa",
+    "aliases": [
+      "Rupsa",
+      "রূপসা"
+    ],
+    "search_text": "রুপসা rupsa rupsa রুপসা"
+  },
+  {
+    "id": 1210,
+    "level": "upazila",
+    "parent_id": 127,
+    "name_bn": "তেরখাদা",
+    "name_en": "Terokhada",
+    "aliases": [
+      "তেরখাদা",
+      "Terokhada"
+    ],
+    "search_text": "তেরখাদা terokhada তেরখাদা terokhada"
+  },
+  {
+    "id": 1211,
+    "level": "upazila",
+    "parent_id": 127,
+    "name_bn": "ডুমুরিয়া",
+    "name_en": "Dumuria",
+    "aliases": [
+      "Dumuria",
+      "ডুমুরিয়া"
+    ],
+    "search_text": "ডুমুরিজ়া dumuria dumuria ডুমুরিজ়া"
+  },
+  {
+    "id": 1212,
+    "level": "upazila",
+    "parent_id": 127,
+    "name_bn": "বটিয়াঘাটা",
+    "name_en": "Batiaghata",
+    "aliases": [
+      "বটিয়াঘাটা",
+      "Batiaghata"
+    ],
+    "search_text": "বটিজ়াঘাটা batiaghata বটিজ়াঘাটা batiaghata"
+  },
+  {
+    "id": 1213,
+    "level": "upazila",
+    "parent_id": 127,
+    "name_bn": "দাকোপ",
+    "name_en": "Dacope",
+    "aliases": [
+      "দাকোপ",
+      "Dacope"
+    ],
+    "search_text": "দাকোপ dacope দাকোপ dacope"
+  },
+  {
+    "id": 1214,
+    "level": "upazila",
+    "parent_id": 127,
+    "name_bn": "কয়রা",
+    "name_en": "Koyra",
+    "aliases": [
+      "কয়রা",
+      "Koyra"
+    ],
+    "search_text": "কজ়রা koyra কজ়রা koyra"
+  },
+  {
+    "id": 1215,
+    "level": "upazila",
+    "parent_id": 128,
+    "name_bn": "ফকিরহাট",
+    "name_en": "Fakirhat",
+    "aliases": [
+      "ফকিরহাট",
+      "Fakirhat"
+    ],
+    "search_text": "ফকিরহাট fakirhat ফকিরহাট fakirhat"
+  },
+  {
+    "id": 1216,
+    "level": "upazila",
+    "parent_id": 128,
+    "name_bn": "বাগেরহাট সদর",
+    "name_en": "Bagerhat Sadar",
+    "aliases": [
+      "বাগেরহাট সদর",
+      "Bagerhat Sadar"
+    ],
+    "search_text": "বাগেরহাট সদর bagerhat sadar বাগেরহাট সদর bagerhat sadar"
+  },
+  {
+    "id": 1217,
+    "level": "upazila",
+    "parent_id": 128,
+    "name_bn": "মোল্লাহাট",
+    "name_en": "Mollahat",
+    "aliases": [
+      "মোল্লাহাট",
+      "Mollahat"
+    ],
+    "search_text": "মোল্লাহাট mollahat মোল্লাহাট mollahat"
+  },
+  {
+    "id": 1218,
+    "level": "upazila",
+    "parent_id": 128,
+    "name_bn": "শরণখোলা",
+    "name_en": "Sharankhola",
+    "aliases": [
+      "শরণখোলা",
+      "Sharankhola"
+    ],
+    "search_text": "সরনখোলা sharankhola সরনখোলা sharankhola"
+  },
+  {
+    "id": 1219,
+    "level": "upazila",
+    "parent_id": 128,
+    "name_bn": "রামপাল",
+    "name_en": "Rampal",
+    "aliases": [
+      "Rampal",
+      "রামপাল"
+    ],
+    "search_text": "রামপাল rampal rampal রামপাল"
+  },
+  {
+    "id": 1220,
+    "level": "upazila",
+    "parent_id": 128,
+    "name_bn": "মোড়েলগঞ্জ",
+    "name_en": "Morelganj",
+    "aliases": [
+      "মোড়েলগঞ্জ",
+      "Morelganj"
+    ],
+    "search_text": "মোড়েলগঞ্জ morelganj মোড়েলগঞ্জ morelganj"
+  },
+  {
+    "id": 1221,
+    "level": "upazila",
+    "parent_id": 128,
+    "name_bn": "কচুয়া",
+    "name_en": "Kachua",
+    "aliases": [
+      "কচুয়া",
+      "Kachua"
+    ],
+    "search_text": "কচুজ়া kachua কচুজ়া kachua"
+  },
+  {
+    "id": 1222,
+    "level": "upazila",
+    "parent_id": 128,
+    "name_bn": "মোংলা",
+    "name_en": "Mongla",
+    "aliases": [
+      "মোংলা",
+      "Mongla"
+    ],
+    "search_text": "মোংলা mongla মোংলা mongla"
+  },
+  {
+    "id": 1223,
+    "level": "upazila",
+    "parent_id": 128,
+    "name_bn": "চিতলমারী",
+    "name_en": "Chitalmari",
+    "aliases": [
+      "Chitalmari",
+      "চিতলমারী"
+    ],
+    "search_text": "চিতলমারি chitalmari chitalmari চিতলমারি"
+  },
+  {
+    "id": 1224,
+    "level": "upazila",
+    "parent_id": 129,
+    "name_bn": "ঝিনাইদহ সদর",
+    "name_en": "Jhenaidah Sadar",
+    "aliases": [
+      "Jhenaidah Sadar",
+      "ঝিনাইদহ সদর"
+    ],
+    "search_text": "ঝিনাইদহ সদর jhenaidah sadar jhenaidah sadar ঝিনাইদহ সদর"
+  },
+  {
+    "id": 1225,
+    "level": "upazila",
+    "parent_id": 129,
+    "name_bn": "শৈলকুপা",
+    "name_en": "Shailkupa",
+    "aliases": [
+      "শৈলকুপা",
+      "Shailkupa"
+    ],
+    "search_text": "সৈলকুপা shailkupa সৈলকুপা shailkupa"
+  },
+  {
+    "id": 1226,
+    "level": "upazila",
+    "parent_id": 129,
+    "name_bn": "হরিণাকুন্ডু",
+    "name_en": "Harinakundu",
+    "aliases": [
+      "Harinakundu",
+      "হরিণাকুন্ডু"
+    ],
+    "search_text": "হরিনাকুন্ডু harinakundu harinakundu হরিনাকুন্ডু"
+  },
+  {
+    "id": 1227,
+    "level": "upazila",
+    "parent_id": 129,
+    "name_bn": "কালীগঞ্জ",
+    "name_en": "Kaliganj",
+    "aliases": [
+      "Kaliganj",
+      "কালীগঞ্জ"
+    ],
+    "search_text": "কালিগঞ্জ kaliganj kaliganj কালিগঞ্জ"
+  },
+  {
+    "id": 1228,
+    "level": "upazila",
+    "parent_id": 129,
+    "name_bn": "কোটচাঁদপুর",
+    "name_en": "Kotchandpur",
+    "aliases": [
+      "Kotchandpur",
+      "কোটচাঁদপুর"
+    ],
+    "search_text": "কোটচাঁদপুর kotchandpur kotchandpur কোটচাঁদপুর"
+  },
+  {
+    "id": 1229,
+    "level": "upazila",
+    "parent_id": 129,
+    "name_bn": "মহেশপুর",
+    "name_en": "Maheshpur",
+    "aliases": [
+      "Maheshpur",
+      "মহেশপুর"
+    ],
+    "search_text": "মহেসপুর maheshpur maheshpur মহেসপুর"
+  },
+  {
+    "id": 1230,
+    "level": "upazila",
+    "parent_id": 130,
+    "name_bn": "ঝালকাঠি সদর",
+    "name_en": "Jhalokathi Sadar",
+    "aliases": [
+      "ঝালকাঠি সদর",
+      "Jhalokathi Sadar"
+    ],
+    "search_text": "ঝালকাঠি সদর jhalokathi sadar ঝালকাঠি সদর jhalokathi sadar"
+  },
+  {
+    "id": 1231,
+    "level": "upazila",
+    "parent_id": 130,
+    "name_bn": "কাঠালিয়া",
+    "name_en": "Kanthalia",
+    "aliases": [
+      "কাঠালিয়া",
+      "Kanthalia"
+    ],
+    "search_text": "কাঠালিজ়া kanthalia কাঠালিজ়া kanthalia"
+  },
+  {
+    "id": 1232,
+    "level": "upazila",
+    "parent_id": 130,
+    "name_bn": "নলছিটি",
+    "name_en": "Nalchhity",
+    "aliases": [
+      "Nalchhity",
+      "নলছিটি"
+    ],
+    "search_text": "নলছিটি nalchhity nalchhity নলছিটি"
+  },
+  {
+    "id": 1233,
+    "level": "upazila",
+    "parent_id": 130,
+    "name_bn": "রাজাপুর",
+    "name_en": "Rajapur",
+    "aliases": [
+      "Rajapur",
+      "রাজাপুর"
+    ],
+    "search_text": "রাজাপুর rajapur rajapur রাজাপুর"
+  },
+  {
+    "id": 1234,
+    "level": "upazila",
+    "parent_id": 131,
+    "name_bn": "বাউফল",
+    "name_en": "Bauphal",
+    "aliases": [
+      "বাউফল",
+      "Bauphal"
+    ],
+    "search_text": "বাউফল bauphal বাউফল bauphal"
+  },
+  {
+    "id": 1235,
+    "level": "upazila",
+    "parent_id": 131,
+    "name_bn": "পটুয়াখালী সদর",
+    "name_en": "Patuakhali Sadar",
+    "aliases": [
+      "পটুয়াখালী সদর",
+      "Patuakhali Sadar"
+    ],
+    "search_text": "পটুজ়াখালি সদর patuakhali sadar পটুজ়াখালি সদর patuakhali sadar"
+  },
+  {
+    "id": 1236,
+    "level": "upazila",
+    "parent_id": 131,
+    "name_bn": "দুমকি",
+    "name_en": "Dumki",
+    "aliases": [
+      "Dumki",
+      "দুমকি"
+    ],
+    "search_text": "দুমকি dumki dumki দুমকি"
+  },
+  {
+    "id": 1237,
+    "level": "upazila",
+    "parent_id": 131,
+    "name_bn": "দশমিনা",
+    "name_en": "Dashmina",
+    "aliases": [
+      "Dashmina",
+      "দশমিনা"
+    ],
+    "search_text": "দসমিনা dashmina dashmina দসমিনা"
+  },
+  {
+    "id": 1238,
+    "level": "upazila",
+    "parent_id": 131,
+    "name_bn": "কলাপাড়া",
+    "name_en": "Kalapara",
+    "aliases": [
+      "কলাপাড়া",
+      "Kalapara"
+    ],
+    "search_text": "কলাপাড়া kalapara কলাপাড়া kalapara"
+  },
+  {
+    "id": 1239,
+    "level": "upazila",
+    "parent_id": 131,
+    "name_bn": "মির্জাগঞ্জ",
+    "name_en": "Mirzaganj",
+    "aliases": [
+      "Mirzaganj",
+      "মির্জাগঞ্জ"
+    ],
+    "search_text": "মির্জাগঞ্জ mirzaganj mirzaganj মির্জাগঞ্জ"
+  },
+  {
+    "id": 1240,
+    "level": "upazila",
+    "parent_id": 131,
+    "name_bn": "গলাচিপা",
+    "name_en": "Galachipa",
+    "aliases": [
+      "গলাচিপা",
+      "Galachipa"
+    ],
+    "search_text": "গলাচিপা galachipa গলাচিপা galachipa"
+  },
+  {
+    "id": 1241,
+    "level": "upazila",
+    "parent_id": 131,
+    "name_bn": "রাঙ্গাবালী",
+    "name_en": "Rangabali",
+    "aliases": [
+      "রাঙ্গাবালী",
+      "Rangabali"
+    ],
+    "search_text": "রাঙ্গাবালি rangabali রাঙ্গাবালি rangabali"
+  },
+  {
+    "id": 1242,
+    "level": "upazila",
+    "parent_id": 132,
+    "name_bn": "পিরোজপুর সদর",
+    "name_en": "Pirojpur Sadar",
+    "aliases": [
+      "পিরোজপুর সদর",
+      "Pirojpur Sadar"
+    ],
+    "search_text": "পিরোজপুর সদর pirojpur sadar পিরোজপুর সদর pirojpur sadar"
+  },
+  {
+    "id": 1243,
+    "level": "upazila",
+    "parent_id": 132,
+    "name_bn": "নাজিরপুর",
+    "name_en": "Nazirpur",
+    "aliases": [
+      "Nazirpur",
+      "নাজিরপুর"
+    ],
+    "search_text": "নাজিরপুর nazirpur nazirpur নাজিরপুর"
+  },
+  {
+    "id": 1244,
+    "level": "upazila",
+    "parent_id": 132,
+    "name_bn": "কাউখালী",
+    "name_en": "Kawkhali",
+    "aliases": [
+      "Kawkhali",
+      "কাউখালী"
+    ],
+    "search_text": "কাউখালি kawkhali kawkhali কাউখালি"
+  },
+  {
+    "id": 1245,
+    "level": "upazila",
+    "parent_id": 132,
+    "name_bn": "ইন্দুরকানী",
+    "name_en": "Indurkani",
+    "aliases": [
+      "ইন্দুরকানী",
+      "Indurkani"
+    ],
+    "search_text": "ইন্দুরকানি indurkani ইন্দুরকানি indurkani"
+  },
+  {
+    "id": 1246,
+    "level": "upazila",
+    "parent_id": 132,
+    "name_bn": "ভান্ডারিয়া",
+    "name_en": "Bhandaria",
+    "aliases": [
+      "ভান্ডারিয়া",
+      "Bhandaria"
+    ],
+    "search_text": "ভান্ডারিজ়া bhandaria ভান্ডারিজ়া bhandaria"
+  },
+  {
+    "id": 1247,
+    "level": "upazila",
+    "parent_id": 132,
+    "name_bn": "মঠবাড়ীয়া",
+    "name_en": "Mathbaria",
+    "aliases": [
+      "মঠবাড়ীয়া",
+      "Mathbaria"
+    ],
+    "search_text": "মঠবাড়িজ়া mathbaria মঠবাড়িজ়া mathbaria"
+  },
+  {
+    "id": 1248,
+    "level": "upazila",
+    "parent_id": 132,
+    "name_bn": "নেছারাবাদ",
+    "name_en": "Nesarabad (Swarupkathi)",
+    "aliases": [
+      "Nesarabad (Swarupkathi)",
+      "নেছারাবাদ"
+    ],
+    "search_text": "নেছারাবাদ nesarabad (swarupkathi) nesarabad (swarupkathi) নেছারাবাদ"
+  },
+  {
+    "id": 1249,
+    "level": "upazila",
+    "parent_id": 133,
+    "name_bn": "বরিশাল সদর",
+    "name_en": "Barishal Sadar (Kotwali)",
+    "aliases": [
+      "বরিশাল সদর",
+      "Barishal Sadar (Kotwali)"
+    ],
+    "search_text": "বরিসাল সদর barishal sadar (kotwali) বরিসাল সদর barishal sadar (kotwali)"
+  },
+  {
+    "id": 1250,
+    "level": "upazila",
+    "parent_id": 133,
+    "name_bn": "বাকেরগঞ্জ",
+    "name_en": "Bakerganj",
+    "aliases": [
+      "Bakerganj",
+      "বাকেরগঞ্জ"
+    ],
+    "search_text": "বাকেরগঞ্জ bakerganj bakerganj বাকেরগঞ্জ"
+  },
+  {
+    "id": 1251,
+    "level": "upazila",
+    "parent_id": 133,
+    "name_bn": "বাবুগঞ্জ",
+    "name_en": "Babuganj",
+    "aliases": [
+      "Babuganj",
+      "বাবুগঞ্জ"
+    ],
+    "search_text": "বাবুগঞ্জ babuganj babuganj বাবুগঞ্জ"
+  },
+  {
+    "id": 1252,
+    "level": "upazila",
+    "parent_id": 133,
+    "name_bn": "উজিরপুর",
+    "name_en": "Ujirpur",
+    "aliases": [
+      "উজিরপুর",
+      "Ujirpur"
+    ],
+    "search_text": "উজিরপুর ujirpur উজিরপুর ujirpur"
+  },
+  {
+    "id": 1253,
+    "level": "upazila",
+    "parent_id": 133,
+    "name_bn": "বানারীপাড়া",
+    "name_en": "Banaripara",
+    "aliases": [
+      "বানারীপাড়া",
+      "Banaripara"
+    ],
+    "search_text": "বানারিপাড়া banaripara বানারিপাড়া banaripara"
+  },
+  {
+    "id": 1254,
+    "level": "upazila",
+    "parent_id": 133,
+    "name_bn": "গৌরনদী",
+    "name_en": "Gaurnadi",
+    "aliases": [
+      "গৌরনদী",
+      "Gaurnadi"
+    ],
+    "search_text": "গৌরনদি gaurnadi গৌরনদি gaurnadi"
+  },
+  {
+    "id": 1255,
+    "level": "upazila",
+    "parent_id": 133,
+    "name_bn": "আগৈলঝাড়া",
+    "name_en": "Agailjhara",
+    "aliases": [
+      "আগৈলঝাড়া",
+      "Agailjhara"
+    ],
+    "search_text": "আগৈলঝাড়া agailjhara আগৈলঝাড়া agailjhara"
+  },
+  {
+    "id": 1256,
+    "level": "upazila",
+    "parent_id": 133,
+    "name_bn": "মেহেন্দিগঞ্জ",
+    "name_en": "Mehendiganj",
+    "aliases": [
+      "Mehendiganj",
+      "মেহেন্দিগঞ্জ"
+    ],
+    "search_text": "মেহেন্দিগঞ্জ mehendiganj mehendiganj মেহেন্দিগঞ্জ"
+  },
+  {
+    "id": 1257,
+    "level": "upazila",
+    "parent_id": 133,
+    "name_bn": "মুলাদী",
+    "name_en": "Muladi",
+    "aliases": [
+      "Muladi",
+      "মুলাদী"
+    ],
+    "search_text": "মুলাদি muladi muladi মুলাদি"
+  },
+  {
+    "id": 1258,
+    "level": "upazila",
+    "parent_id": 133,
+    "name_bn": "হিজলা",
+    "name_en": "Hijla",
+    "aliases": [
+      "হিজলা",
+      "Hijla"
+    ],
+    "search_text": "হিজলা hijla হিজলা hijla"
+  },
+  {
+    "id": 1259,
+    "level": "upazila",
+    "parent_id": 134,
+    "name_bn": "ভোলা সদর",
+    "name_en": "Bhola Sadar",
+    "aliases": [
+      "Bhola Sadar",
+      "ভোলা সদর"
+    ],
+    "search_text": "ভোলা সদর bhola sadar bhola sadar ভোলা সদর"
+  },
+  {
+    "id": 1260,
+    "level": "upazila",
+    "parent_id": 134,
+    "name_bn": "বোরহান উদ্দিন",
+    "name_en": "Borhanuddin",
+    "aliases": [
+      "Borhanuddin",
+      "বোরহান উদ্দিন"
+    ],
+    "search_text": "বোরহান উদ্দিন borhanuddin borhanuddin বোরহান উদ্দিন"
+  },
+  {
+    "id": 1261,
+    "level": "upazila",
+    "parent_id": 134,
+    "name_bn": "চরফ্যাশন",
+    "name_en": "Charfasson",
+    "aliases": [
+      "Charfasson",
+      "চরফ্যাশন"
+    ],
+    "search_text": "চরফ্জাসন charfasson charfasson চরফ্জাসন"
+  },
+  {
+    "id": 1262,
+    "level": "upazila",
+    "parent_id": 134,
+    "name_bn": "দৌলতখান",
+    "name_en": "Daulatkhan",
+    "aliases": [
+      "দৌলতখান",
+      "Daulatkhan"
+    ],
+    "search_text": "দৌলতখান daulatkhan দৌলতখান daulatkhan"
+  },
+  {
+    "id": 1263,
+    "level": "upazila",
+    "parent_id": 134,
+    "name_bn": "মনপুরা",
+    "name_en": "Monpura",
+    "aliases": [
+      "মনপুরা",
+      "Monpura"
+    ],
+    "search_text": "মনপুরা monpura মনপুরা monpura"
+  },
+  {
+    "id": 1264,
+    "level": "upazila",
+    "parent_id": 134,
+    "name_bn": "তজুমদ্দিন",
+    "name_en": "Tazumuddin",
+    "aliases": [
+      "Tazumuddin",
+      "তজুমদ্দিন"
+    ],
+    "search_text": "তজুমদ্দিন tazumuddin tazumuddin তজুমদ্দিন"
+  },
+  {
+    "id": 1265,
+    "level": "upazila",
+    "parent_id": 134,
+    "name_bn": "লালমোহন",
+    "name_en": "Lalmohan",
+    "aliases": [
+      "লালমোহন",
+      "Lalmohan"
+    ],
+    "search_text": "লালমোহন lalmohan লালমোহন lalmohan"
+  },
+  {
+    "id": 1266,
+    "level": "upazila",
+    "parent_id": 135,
+    "name_bn": "আমতলী",
+    "name_en": "Amtali",
+    "aliases": [
+      "আমতলী",
+      "Amtali"
+    ],
+    "search_text": "আমতলি amtali আমতলি amtali"
+  },
+  {
+    "id": 1267,
+    "level": "upazila",
+    "parent_id": 135,
+    "name_bn": "বরগুনা সদর",
+    "name_en": "Barguna Sadar",
+    "aliases": [
+      "Barguna Sadar",
+      "বরগুনা সদর"
+    ],
+    "search_text": "বরগুনা সদর barguna sadar barguna sadar বরগুনা সদর"
+  },
+  {
+    "id": 1268,
+    "level": "upazila",
+    "parent_id": 135,
+    "name_bn": "বেতাগী",
+    "name_en": "Betagi",
+    "aliases": [
+      "Betagi",
+      "বেতাগী"
+    ],
+    "search_text": "বেতাগি betagi betagi বেতাগি"
+  },
+  {
+    "id": 1269,
+    "level": "upazila",
+    "parent_id": 135,
+    "name_bn": "বামনা",
+    "name_en": "Bamna",
+    "aliases": [
+      "Bamna",
+      "বামনা"
+    ],
+    "search_text": "বামনা bamna bamna বামনা"
+  },
+  {
+    "id": 1270,
+    "level": "upazila",
+    "parent_id": 135,
+    "name_bn": "পাথরঘাটা",
+    "name_en": "Patharghata",
+    "aliases": [
+      "Patharghata",
+      "পাথরঘাটা"
+    ],
+    "search_text": "পাথরঘাটা patharghata patharghata পাথরঘাটা"
+  },
+  {
+    "id": 1271,
+    "level": "upazila",
+    "parent_id": 135,
+    "name_bn": "তালতলি",
+    "name_en": "Taltali",
+    "aliases": [
+      "তালতলি",
+      "Taltali"
+    ],
+    "search_text": "তালতলি taltali তালতলি taltali"
+  },
+  {
+    "id": 1272,
+    "level": "upazila",
+    "parent_id": 136,
+    "name_bn": "বালাগঞ্জ",
+    "name_en": "Balaganj",
+    "aliases": [
+      "Balaganj",
+      "বালাগঞ্জ"
+    ],
+    "search_text": "বালাগঞ্জ balaganj balaganj বালাগঞ্জ"
+  },
+  {
+    "id": 1273,
+    "level": "upazila",
+    "parent_id": 136,
+    "name_bn": "বিয়ানীবাজার",
+    "name_en": "Beanibazar",
+    "aliases": [
+      "Beanibazar",
+      "বিয়ানীবাজার"
+    ],
+    "search_text": "বিজ়ানিবাজার beanibazar beanibazar বিজ়ানিবাজার"
+  },
+  {
+    "id": 1274,
+    "level": "upazila",
+    "parent_id": 136,
+    "name_bn": "বিশ্বনাথ",
+    "name_en": "Bishwanath",
+    "aliases": [
+      "বিশ্বনাথ",
+      "Bishwanath"
+    ],
+    "search_text": "বিস্বনাথ bishwanath বিস্বনাথ bishwanath"
+  },
+  {
+    "id": 1275,
+    "level": "upazila",
+    "parent_id": 136,
+    "name_bn": "কোম্পানীগঞ্জ",
+    "name_en": "Companiganj",
+    "aliases": [
+      "Companiganj",
+      "কোম্পানীগঞ্জ"
+    ],
+    "search_text": "কোম্পানিগঞ্জ companiganj companiganj কোম্পানিগঞ্জ"
+  },
+  {
+    "id": 1276,
+    "level": "upazila",
+    "parent_id": 136,
+    "name_bn": "ফেঞ্চুগঞ্জ",
+    "name_en": "Fenchuganj",
+    "aliases": [
+      "ফেঞ্চুগঞ্জ",
+      "Fenchuganj"
+    ],
+    "search_text": "ফেঞ্চুগঞ্জ fenchuganj ফেঞ্চুগঞ্জ fenchuganj"
+  },
+  {
+    "id": 1277,
+    "level": "upazila",
+    "parent_id": 136,
+    "name_bn": "গোলাপগঞ্জ",
+    "name_en": "Golapganj",
+    "aliases": [
+      "গোলাপগঞ্জ",
+      "Golapganj"
+    ],
+    "search_text": "গোলাপগঞ্জ golapganj গোলাপগঞ্জ golapganj"
+  },
+  {
+    "id": 1278,
+    "level": "upazila",
+    "parent_id": 136,
+    "name_bn": "গোয়াইনঘাট",
+    "name_en": "Gowainghat",
+    "aliases": [
+      "গোয়াইনঘাট",
+      "Gowainghat"
+    ],
+    "search_text": "গোজ়াইনঘাট gowainghat গোজ়াইনঘাট gowainghat"
+  },
+  {
+    "id": 1279,
+    "level": "upazila",
+    "parent_id": 136,
+    "name_bn": "জৈন্তাপুর",
+    "name_en": "Jaintapur",
+    "aliases": [
+      "জৈন্তাপুর",
+      "Jaintapur"
+    ],
+    "search_text": "জৈন্তাপুর jaintapur জৈন্তাপুর jaintapur"
+  },
+  {
+    "id": 1280,
+    "level": "upazila",
+    "parent_id": 136,
+    "name_bn": "কানাইঘাট",
+    "name_en": "Kanaighat",
+    "aliases": [
+      "কানাইঘাট",
+      "Kanaighat"
+    ],
+    "search_text": "কানাইঘাট kanaighat কানাইঘাট kanaighat"
+  },
+  {
+    "id": 1281,
+    "level": "upazila",
+    "parent_id": 136,
+    "name_bn": "সিলেট সদর",
+    "name_en": "Sylhet Sadar",
+    "aliases": [
+      "সিলেট সদর",
+      "Sylhet Sadar"
+    ],
+    "search_text": "সিলেট সদর sylhet sadar সিলেট সদর sylhet sadar"
+  },
+  {
+    "id": 1282,
+    "level": "upazila",
+    "parent_id": 136,
+    "name_bn": "জকিগঞ্জ",
+    "name_en": "Zakiganj",
+    "aliases": [
+      "Zakiganj",
+      "জকিগঞ্জ"
+    ],
+    "search_text": "জকিগঞ্জ zakiganj zakiganj জকিগঞ্জ"
+  },
+  {
+    "id": 1283,
+    "level": "upazila",
+    "parent_id": 136,
+    "name_bn": "দক্ষিণ সুরমা",
+    "name_en": "Dakkhin Surma",
+    "aliases": [
+      "দক্ষিণ সুরমা",
+      "Dakkhin Surma"
+    ],
+    "search_text": "দক্সিন সুরমা dakkhin surma দক্সিন সুরমা dakkhin surma"
+  },
+  {
+    "id": 1284,
+    "level": "upazila",
+    "parent_id": 136,
+    "name_bn": "ওসমানী নগর",
+    "name_en": "Osmaninagar",
+    "aliases": [
+      "Osmaninagar",
+      "ওসমানী নগর"
+    ],
+    "search_text": "ওসমানি নগর osmaninagar osmaninagar ওসমানি নগর"
+  },
+  {
+    "id": 1285,
+    "level": "upazila",
+    "parent_id": 137,
+    "name_bn": "বড়লেখা",
+    "name_en": "Baralekha",
+    "aliases": [
+      "বড়লেখা",
+      "Baralekha"
+    ],
+    "search_text": "বড়লেখা baralekha বড়লেখা baralekha"
+  },
+  {
+    "id": 1286,
+    "level": "upazila",
+    "parent_id": 137,
+    "name_bn": "কমলগঞ্জ",
+    "name_en": "Kamalganj",
+    "aliases": [
+      "Kamalganj",
+      "কমলগঞ্জ"
+    ],
+    "search_text": "কমলগঞ্জ kamalganj kamalganj কমলগঞ্জ"
+  },
+  {
+    "id": 1287,
+    "level": "upazila",
+    "parent_id": 137,
+    "name_bn": "কুলাউড়া",
+    "name_en": "Kulaura",
+    "aliases": [
+      "কুলাউড়া",
+      "Kulaura"
+    ],
+    "search_text": "কুলাউড়া kulaura কুলাউড়া kulaura"
+  },
+  {
+    "id": 1288,
+    "level": "upazila",
+    "parent_id": 137,
+    "name_bn": "মৌলভীবাজার সদর",
+    "name_en": "Moulvibazar Sadar",
+    "aliases": [
+      "Moulvibazar Sadar",
+      "মৌলভীবাজার সদর"
+    ],
+    "search_text": "মৌলভিবাজার সদর moulvibazar sadar moulvibazar sadar মৌলভিবাজার সদর"
+  },
+  {
+    "id": 1289,
+    "level": "upazila",
+    "parent_id": 137,
+    "name_bn": "রাজনগর",
+    "name_en": "Rajnagar",
+    "aliases": [
+      "Rajnagar",
+      "রাজনগর"
+    ],
+    "search_text": "রাজনগর rajnagar rajnagar রাজনগর"
+  },
+  {
+    "id": 1290,
+    "level": "upazila",
+    "parent_id": 137,
+    "name_bn": "শ্রীমঙ্গল",
+    "name_en": "Sreemangal",
+    "aliases": [
+      "শ্রীমঙ্গল",
+      "Sreemangal"
+    ],
+    "search_text": "স্রিমঙ্গল sreemangal স্রিমঙ্গল sreemangal"
+  },
+  {
+    "id": 1291,
+    "level": "upazila",
+    "parent_id": 137,
+    "name_bn": "জুড়ী",
+    "name_en": "Juri",
+    "aliases": [
+      "Juri",
+      "জুড়ী"
+    ],
+    "search_text": "জুড়ি juri juri জুড়ি"
+  },
+  {
+    "id": 1292,
+    "level": "upazila",
+    "parent_id": 138,
+    "name_bn": "নবীগঞ্জ",
+    "name_en": "Nabiganj",
+    "aliases": [
+      "Nabiganj",
+      "নবীগঞ্জ"
+    ],
+    "search_text": "নবিগঞ্জ nabiganj nabiganj নবিগঞ্জ"
+  },
+  {
+    "id": 1293,
+    "level": "upazila",
+    "parent_id": 138,
+    "name_bn": "বাহুবল",
+    "name_en": "Bahubal",
+    "aliases": [
+      "Bahubal",
+      "বাহুবল"
+    ],
+    "search_text": "বাহুবল bahubal bahubal বাহুবল"
+  },
+  {
+    "id": 1294,
+    "level": "upazila",
+    "parent_id": 138,
+    "name_bn": "আজমিরীগঞ্জ",
+    "name_en": "Ajmiriganj",
+    "aliases": [
+      "আজমিরীগঞ্জ",
+      "Ajmiriganj"
+    ],
+    "search_text": "আজমিরিগঞ্জ ajmiriganj আজমিরিগঞ্জ ajmiriganj"
+  },
+  {
+    "id": 1295,
+    "level": "upazila",
+    "parent_id": 138,
+    "name_bn": "বানিয়াচং",
+    "name_en": "Baniachong",
+    "aliases": [
+      "Baniachong",
+      "বানিয়াচং"
+    ],
+    "search_text": "বানিজ়াচং baniachong baniachong বানিজ়াচং"
+  },
+  {
+    "id": 1296,
+    "level": "upazila",
+    "parent_id": 138,
+    "name_bn": "লাখাই",
+    "name_en": "Lakhai",
+    "aliases": [
+      "লাখাই",
+      "Lakhai"
+    ],
+    "search_text": "লাখাই lakhai লাখাই lakhai"
+  },
+  {
+    "id": 1297,
+    "level": "upazila",
+    "parent_id": 138,
+    "name_bn": "চুনারুঘাট",
+    "name_en": "Chunarughat",
+    "aliases": [
+      "চুনারুঘাট",
+      "Chunarughat"
+    ],
+    "search_text": "চুনারুঘাট chunarughat চুনারুঘাট chunarughat"
+  },
+  {
+    "id": 1298,
+    "level": "upazila",
+    "parent_id": 138,
+    "name_bn": "হবিগঞ্জ সদর",
+    "name_en": "Habiganj Sadar",
+    "aliases": [
+      "Habiganj Sadar",
+      "হবিগঞ্জ সদর"
+    ],
+    "search_text": "হবিগঞ্জ সদর habiganj sadar habiganj sadar হবিগঞ্জ সদর"
+  },
+  {
+    "id": 1299,
+    "level": "upazila",
+    "parent_id": 138,
+    "name_bn": "মাধবপুর",
+    "name_en": "Madhabpur",
+    "aliases": [
+      "Madhabpur",
+      "মাধবপুর"
+    ],
+    "search_text": "মাধবপুর madhabpur madhabpur মাধবপুর"
+  },
+  {
+    "id": 1300,
+    "level": "upazila",
+    "parent_id": 139,
+    "name_bn": "সুনামগঞ্জ সদর",
+    "name_en": "Sunamganj Sadar",
+    "aliases": [
+      "সুনামগঞ্জ সদর",
+      "Sunamganj Sadar"
+    ],
+    "search_text": "সুনামগঞ্জ সদর sunamganj sadar সুনামগঞ্জ সদর sunamganj sadar"
+  },
+  {
+    "id": 1301,
+    "level": "upazila",
+    "parent_id": 139,
+    "name_bn": "শান্তিগঞ্জ",
+    "name_en": "Shantiganj",
+    "aliases": [
+      "Shantiganj",
+      "শান্তিগঞ্জ"
+    ],
+    "search_text": "সান্তিগঞ্জ shantiganj shantiganj সান্তিগঞ্জ"
+  },
+  {
+    "id": 1302,
+    "level": "upazila",
+    "parent_id": 139,
+    "name_bn": "বিশ্বম্ভরপুর",
+    "name_en": "Bishwambharpur",
+    "aliases": [
+      "Bishwambharpur",
+      "বিশ্বম্ভরপুর"
+    ],
+    "search_text": "বিস্বম্ভরপুর bishwambharpur bishwambharpur বিস্বম্ভরপুর"
+  },
+  {
+    "id": 1303,
+    "level": "upazila",
+    "parent_id": 139,
+    "name_bn": "ছাতক",
+    "name_en": "Chhatak",
+    "aliases": [
+      "Chhatak",
+      "ছাতক"
+    ],
+    "search_text": "ছাতক chhatak chhatak ছাতক"
+  },
+  {
+    "id": 1304,
+    "level": "upazila",
+    "parent_id": 139,
+    "name_bn": "জগন্নাথপুর",
+    "name_en": "Jagannathpur",
+    "aliases": [
+      "Jagannathpur",
+      "জগন্নাথপুর"
+    ],
+    "search_text": "জগন্নাথপুর jagannathpur jagannathpur জগন্নাথপুর"
+  },
+  {
+    "id": 1305,
+    "level": "upazila",
+    "parent_id": 139,
+    "name_bn": "দোয়ারাবাজার",
+    "name_en": "Dowarabazar",
+    "aliases": [
+      "Dowarabazar",
+      "দোয়ারাবাজার"
+    ],
+    "search_text": "দোজ়ারাবাজার dowarabazar dowarabazar দোজ়ারাবাজার"
+  },
+  {
+    "id": 1306,
+    "level": "upazila",
+    "parent_id": 139,
+    "name_bn": "তাহিরপুর",
+    "name_en": "Tahirpur",
+    "aliases": [
+      "Tahirpur",
+      "তাহিরপুর"
+    ],
+    "search_text": "তাহিরপুর tahirpur tahirpur তাহিরপুর"
+  },
+  {
+    "id": 1307,
+    "level": "upazila",
+    "parent_id": 139,
+    "name_bn": "ধর্মপাশা",
+    "name_en": "Dharmapasha",
+    "aliases": [
+      "ধর্মপাশা",
+      "Dharmapasha"
+    ],
+    "search_text": "ধর্মপাসা dharmapasha ধর্মপাসা dharmapasha"
+  },
+  {
+    "id": 1308,
+    "level": "upazila",
+    "parent_id": 139,
+    "name_bn": "জামালগঞ্জ",
+    "name_en": "Jamalganj",
+    "aliases": [
+      "জামালগঞ্জ",
+      "Jamalganj"
+    ],
+    "search_text": "জামালগঞ্জ jamalganj জামালগঞ্জ jamalganj"
+  },
+  {
+    "id": 1309,
+    "level": "upazila",
+    "parent_id": 139,
+    "name_bn": "শাল্লা",
+    "name_en": "Shalla",
+    "aliases": [
+      "শাল্লা",
+      "Shalla"
+    ],
+    "search_text": "সাল্লা shalla সাল্লা shalla"
+  },
+  {
+    "id": 1310,
+    "level": "upazila",
+    "parent_id": 139,
+    "name_bn": "দিরাই",
+    "name_en": "Derai",
+    "aliases": [
+      "দিরাই",
+      "Derai"
+    ],
+    "search_text": "দিরাই derai দিরাই derai"
+  },
+  {
+    "id": 1311,
+    "level": "upazila",
+    "parent_id": 140,
+    "name_bn": "বেলাবো",
+    "name_en": "Belabo",
+    "aliases": [
+      "Belabo",
+      "বেলাবো"
+    ],
+    "search_text": "বেলাবো belabo belabo বেলাবো"
+  },
+  {
+    "id": 1312,
+    "level": "upazila",
+    "parent_id": 140,
+    "name_bn": "মনোহরদী",
+    "name_en": "Manohardi",
+    "aliases": [
+      "মনোহরদী",
+      "Manohardi"
+    ],
+    "search_text": "মনোহরদি manohardi মনোহরদি manohardi"
+  },
+  {
+    "id": 1313,
+    "level": "upazila",
+    "parent_id": 140,
+    "name_bn": "নরসিংদী সদর",
+    "name_en": "Narsingdi Sadar",
+    "aliases": [
+      "Narsingdi Sadar",
+      "নরসিংদী সদর"
+    ],
+    "search_text": "নরসিংদি সদর narsingdi sadar narsingdi sadar নরসিংদি সদর"
+  },
+  {
+    "id": 1314,
+    "level": "upazila",
+    "parent_id": 140,
+    "name_bn": "পলাশ",
+    "name_en": "Palash",
+    "aliases": [
+      "Palash",
+      "পলাশ"
+    ],
+    "search_text": "পলাস palash palash পলাস"
+  },
+  {
+    "id": 1315,
+    "level": "upazila",
+    "parent_id": 140,
+    "name_bn": "রায়পুরা",
+    "name_en": "Raipura",
+    "aliases": [
+      "রায়পুরা",
+      "Raipura"
+    ],
+    "search_text": "রাজ়পুরা raipura রাজ়পুরা raipura"
+  },
+  {
+    "id": 1316,
+    "level": "upazila",
+    "parent_id": 140,
+    "name_bn": "শিবপুর",
+    "name_en": "Shibpur",
+    "aliases": [
+      "Shibpur",
+      "শিবপুর"
+    ],
+    "search_text": "সিবপুর shibpur shibpur সিবপুর"
+  },
+  {
+    "id": 1317,
+    "level": "upazila",
+    "parent_id": 141,
+    "name_bn": "কালীগঞ্জ",
+    "name_en": "Kaliganj",
+    "aliases": [
+      "Kaliganj",
+      "কালীগঞ্জ"
+    ],
+    "search_text": "কালিগঞ্জ kaliganj kaliganj কালিগঞ্জ"
+  },
+  {
+    "id": 1318,
+    "level": "upazila",
+    "parent_id": 141,
+    "name_bn": "কালিয়াকৈর",
+    "name_en": "Kaliakair",
+    "aliases": [
+      "Kaliakair",
+      "কালিয়াকৈর"
+    ],
+    "search_text": "কালিজ়াকৈর kaliakair kaliakair কালিজ়াকৈর"
+  },
+  {
+    "id": 1319,
+    "level": "upazila",
+    "parent_id": 141,
+    "name_bn": "কাপাসিয়া",
+    "name_en": "Kapasia",
+    "aliases": [
+      "Kapasia",
+      "কাপাসিয়া"
+    ],
+    "search_text": "কাপাসিজ়া kapasia kapasia কাপাসিজ়া"
+  },
+  {
+    "id": 1320,
+    "level": "upazila",
+    "parent_id": 141,
+    "name_bn": "গাজীপুর সদর",
+    "name_en": "Gazipur Sadar",
+    "aliases": [
+      "গাজীপুর সদর",
+      "Gazipur Sadar"
+    ],
+    "search_text": "গাজিপুর সদর gazipur sadar গাজিপুর সদর gazipur sadar"
+  },
+  {
+    "id": 1321,
+    "level": "upazila",
+    "parent_id": 141,
+    "name_bn": "শ্রীপুর",
+    "name_en": "Sreepur",
+    "aliases": [
+      "শ্রীপুর",
+      "Sreepur"
+    ],
+    "search_text": "স্রিপুর sreepur স্রিপুর sreepur"
+  },
+  {
+    "id": 1322,
+    "level": "upazila",
+    "parent_id": 142,
+    "name_bn": "শরিয়তপুর সদর",
+    "name_en": "Shariatpur Sadar",
+    "aliases": [
+      "Shariatpur Sadar",
+      "শরিয়তপুর সদর"
+    ],
+    "search_text": "সরিজ়তপুর সদর shariatpur sadar shariatpur sadar সরিজ়তপুর সদর"
+  },
+  {
+    "id": 1323,
+    "level": "upazila",
+    "parent_id": 142,
+    "name_bn": "নড়িয়া",
+    "name_en": "Naria",
+    "aliases": [
+      "Naria",
+      "নড়িয়া"
+    ],
+    "search_text": "নড়িজ়া naria naria নড়িজ়া"
+  },
+  {
+    "id": 1324,
+    "level": "upazila",
+    "parent_id": 142,
+    "name_bn": "জাজিরা",
+    "name_en": "Zajira",
+    "aliases": [
+      "জাজিরা",
+      "Zajira"
+    ],
+    "search_text": "জাজিরা zajira জাজিরা zajira"
+  },
+  {
+    "id": 1325,
+    "level": "upazila",
+    "parent_id": 142,
+    "name_bn": "গোসাইরহাট",
+    "name_en": "Gosairhat",
+    "aliases": [
+      "গোসাইরহাট",
+      "Gosairhat"
+    ],
+    "search_text": "গোসাইরহাট gosairhat গোসাইরহাট gosairhat"
+  },
+  {
+    "id": 1326,
+    "level": "upazila",
+    "parent_id": 142,
+    "name_bn": "ভেদরগঞ্জ",
+    "name_en": "Bhedarganj",
+    "aliases": [
+      "Bhedarganj",
+      "ভেদরগঞ্জ"
+    ],
+    "search_text": "ভেদরগঞ্জ bhedarganj bhedarganj ভেদরগঞ্জ"
+  },
+  {
+    "id": 1327,
+    "level": "upazila",
+    "parent_id": 142,
+    "name_bn": "ডামুড্যা",
+    "name_en": "Damudya",
+    "aliases": [
+      "ডামুড্যা",
+      "Damudya"
+    ],
+    "search_text": "ডামুড্জা damudya ডামুড্জা damudya"
+  },
+  {
+    "id": 1328,
+    "level": "upazila",
+    "parent_id": 143,
+    "name_bn": "আড়াইহাজার",
+    "name_en": "Araihazar",
+    "aliases": [
+      "Araihazar",
+      "আড়াইহাজার"
+    ],
+    "search_text": "আড়াইহাজার araihazar araihazar আড়াইহাজার"
+  },
+  {
+    "id": 1329,
+    "level": "upazila",
+    "parent_id": 143,
+    "name_bn": "বন্দর",
+    "name_en": "Bandar",
+    "aliases": [
+      "বন্দর",
+      "Bandar"
+    ],
+    "search_text": "বন্দর bandar বন্দর bandar"
+  },
+  {
+    "id": 1330,
+    "level": "upazila",
+    "parent_id": 143,
+    "name_bn": "নারায়নগঞ্জ সদর",
+    "name_en": "Narayanganj Sadar",
+    "aliases": [
+      "নারায়নগঞ্জ সদর",
+      "Narayanganj Sadar"
+    ],
+    "search_text": "নারাজ়নগঞ্জ সদর narayanganj sadar নারাজ়নগঞ্জ সদর narayanganj sadar"
+  },
+  {
+    "id": 1331,
+    "level": "upazila",
+    "parent_id": 143,
+    "name_bn": "রূপগঞ্জ",
+    "name_en": "Rupganj",
+    "aliases": [
+      "রূপগঞ্জ",
+      "Rupganj"
+    ],
+    "search_text": "রুপগঞ্জ rupganj রুপগঞ্জ rupganj"
+  },
+  {
+    "id": 1332,
+    "level": "upazila",
+    "parent_id": 143,
+    "name_bn": "সোনারগাঁ",
+    "name_en": "Sonargaon",
+    "aliases": [
+      "Sonargaon",
+      "সোনারগাঁ"
+    ],
+    "search_text": "সোনারগাঁ sonargaon sonargaon সোনারগাঁ"
+  },
+  {
+    "id": 1333,
+    "level": "upazila",
+    "parent_id": 144,
+    "name_bn": "বাসাইল",
+    "name_en": "Basail",
+    "aliases": [
+      "বাসাইল",
+      "Basail"
+    ],
+    "search_text": "বাসাইল basail বাসাইল basail"
+  },
+  {
+    "id": 1334,
+    "level": "upazila",
+    "parent_id": 144,
+    "name_bn": "ভুয়াপুর",
+    "name_en": "Bhuanpur",
+    "aliases": [
+      "ভুয়াপুর",
+      "Bhuanpur"
+    ],
+    "search_text": "ভুজ়াপুর bhuanpur ভুজ়াপুর bhuanpur"
+  },
+  {
+    "id": 1335,
+    "level": "upazila",
+    "parent_id": 144,
+    "name_bn": "দেলদুয়ার",
+    "name_en": "Delduar",
+    "aliases": [
+      "দেলদুয়ার",
+      "Delduar"
+    ],
+    "search_text": "দেলদুজ়ার delduar দেলদুজ়ার delduar"
+  },
+  {
+    "id": 1336,
+    "level": "upazila",
+    "parent_id": 144,
+    "name_bn": "ঘাটাইল",
+    "name_en": "Ghatail",
+    "aliases": [
+      "Ghatail",
+      "ঘাটাইল"
+    ],
+    "search_text": "ঘাটাইল ghatail ghatail ঘাটাইল"
+  },
+  {
+    "id": 1337,
+    "level": "upazila",
+    "parent_id": 144,
+    "name_bn": "গোপালপুর",
+    "name_en": "Gopalpur",
+    "aliases": [
+      "গোপালপুর",
+      "Gopalpur"
+    ],
+    "search_text": "গোপালপুর gopalpur গোপালপুর gopalpur"
+  },
+  {
+    "id": 1338,
+    "level": "upazila",
+    "parent_id": 144,
+    "name_bn": "মধুপুর",
+    "name_en": "Madhupur",
+    "aliases": [
+      "মধুপুর",
+      "Madhupur"
+    ],
+    "search_text": "মধুপুর madhupur মধুপুর madhupur"
+  },
+  {
+    "id": 1339,
+    "level": "upazila",
+    "parent_id": 144,
+    "name_bn": "মির্জাপুর",
+    "name_en": "Mirzapur",
+    "aliases": [
+      "Mirzapur",
+      "মির্জাপুর"
+    ],
+    "search_text": "মির্জাপুর mirzapur mirzapur মির্জাপুর"
+  },
+  {
+    "id": 1340,
+    "level": "upazila",
+    "parent_id": 144,
+    "name_bn": "নাগরপুর",
+    "name_en": "Nagarpur",
+    "aliases": [
+      "Nagarpur",
+      "নাগরপুর"
+    ],
+    "search_text": "নাগরপুর nagarpur nagarpur নাগরপুর"
+  },
+  {
+    "id": 1341,
+    "level": "upazila",
+    "parent_id": 144,
+    "name_bn": "সখিপুর",
+    "name_en": "Sakhipur",
+    "aliases": [
+      "সখিপুর",
+      "Sakhipur"
+    ],
+    "search_text": "সখিপুর sakhipur সখিপুর sakhipur"
+  },
+  {
+    "id": 1342,
+    "level": "upazila",
+    "parent_id": 144,
+    "name_bn": "টাঙ্গাইল সদর",
+    "name_en": "Tangail Sadar",
+    "aliases": [
+      "টাঙ্গাইল সদর",
+      "Tangail Sadar"
+    ],
+    "search_text": "টাঙ্গাইল সদর tangail sadar টাঙ্গাইল সদর tangail sadar"
+  },
+  {
+    "id": 1343,
+    "level": "upazila",
+    "parent_id": 144,
+    "name_bn": "কালিহাতী",
+    "name_en": "Kalihati",
+    "aliases": [
+      "Kalihati",
+      "কালিহাতী"
+    ],
+    "search_text": "কালিহাতি kalihati kalihati কালিহাতি"
+  },
+  {
+    "id": 1344,
+    "level": "upazila",
+    "parent_id": 144,
+    "name_bn": "ধনবাড়ী",
+    "name_en": "Dhanbari",
+    "aliases": [
+      "ধনবাড়ী",
+      "Dhanbari"
+    ],
+    "search_text": "ধনবাড়ি dhanbari ধনবাড়ি dhanbari"
+  },
+  {
+    "id": 1345,
+    "level": "upazila",
+    "parent_id": 145,
+    "name_bn": "ইটনা",
+    "name_en": "Itna",
+    "aliases": [
+      "Itna",
+      "ইটনা"
+    ],
+    "search_text": "ইটনা itna itna ইটনা"
+  },
+  {
+    "id": 1346,
+    "level": "upazila",
+    "parent_id": 145,
+    "name_bn": "কটিয়াদী",
+    "name_en": "Katiadi",
+    "aliases": [
+      "কটিয়াদী",
+      "Katiadi"
+    ],
+    "search_text": "কটিজ়াদি katiadi কটিজ়াদি katiadi"
+  },
+  {
+    "id": 1347,
+    "level": "upazila",
+    "parent_id": 145,
+    "name_bn": "ভৈরব",
+    "name_en": "Bhairab",
+    "aliases": [
+      "Bhairab",
+      "ভৈরব"
+    ],
+    "search_text": "ভৈরব bhairab bhairab ভৈরব"
+  },
+  {
+    "id": 1348,
+    "level": "upazila",
+    "parent_id": 145,
+    "name_bn": "তাড়াইল",
+    "name_en": "Tarail",
+    "aliases": [
+      "তাড়াইল",
+      "Tarail"
+    ],
+    "search_text": "তাড়াইল tarail তাড়াইল tarail"
+  },
+  {
+    "id": 1349,
+    "level": "upazila",
+    "parent_id": 145,
+    "name_bn": "হোসেনপুর",
+    "name_en": "Hossainpur",
+    "aliases": [
+      "Hossainpur",
+      "হোসেনপুর"
+    ],
+    "search_text": "হোসেনপুর hossainpur hossainpur হোসেনপুর"
+  },
+  {
+    "id": 1350,
+    "level": "upazila",
+    "parent_id": 145,
+    "name_bn": "পাকুন্দিয়া",
+    "name_en": "Pakundia",
+    "aliases": [
+      "পাকুন্দিয়া",
+      "Pakundia"
+    ],
+    "search_text": "পাকুন্দিজ়া pakundia পাকুন্দিজ়া pakundia"
+  },
+  {
+    "id": 1351,
+    "level": "upazila",
+    "parent_id": 145,
+    "name_bn": "কুলিয়ারচর",
+    "name_en": "Kuliarchar",
+    "aliases": [
+      "Kuliarchar",
+      "কুলিয়ারচর"
+    ],
+    "search_text": "কুলিজ়ারচর kuliarchar kuliarchar কুলিজ়ারচর"
+  },
+  {
+    "id": 1352,
+    "level": "upazila",
+    "parent_id": 145,
+    "name_bn": "কিশোরগঞ্জ সদর",
+    "name_en": "Kishoreganj Sadar",
+    "aliases": [
+      "Kishoreganj Sadar",
+      "কিশোরগঞ্জ সদর"
+    ],
+    "search_text": "কিসোরগঞ্জ সদর kishoreganj sadar kishoreganj sadar কিসোরগঞ্জ সদর"
+  },
+  {
+    "id": 1353,
+    "level": "upazila",
+    "parent_id": 145,
+    "name_bn": "করিমগঞ্জ",
+    "name_en": "Karimganj",
+    "aliases": [
+      "Karimganj",
+      "করিমগঞ্জ"
+    ],
+    "search_text": "করিমগঞ্জ karimganj karimganj করিমগঞ্জ"
+  },
+  {
+    "id": 1354,
+    "level": "upazila",
+    "parent_id": 145,
+    "name_bn": "বাজিতপুর",
+    "name_en": "Bajitpur",
+    "aliases": [
+      "Bajitpur",
+      "বাজিতপুর"
+    ],
+    "search_text": "বাজিতপুর bajitpur bajitpur বাজিতপুর"
+  },
+  {
+    "id": 1355,
+    "level": "upazila",
+    "parent_id": 145,
+    "name_bn": "অষ্টগ্রাম",
+    "name_en": "Austagram",
+    "aliases": [
+      "Austagram",
+      "অষ্টগ্রাম"
+    ],
+    "search_text": "অস্টগ্রাম austagram austagram অস্টগ্রাম"
+  },
+  {
+    "id": 1356,
+    "level": "upazila",
+    "parent_id": 145,
+    "name_bn": "মিঠামইন",
+    "name_en": "Mithamain",
+    "aliases": [
+      "Mithamain",
+      "মিঠামইন"
+    ],
+    "search_text": "মিঠামইন mithamain mithamain মিঠামইন"
+  },
+  {
+    "id": 1357,
+    "level": "upazila",
+    "parent_id": 145,
+    "name_bn": "নিকলী",
+    "name_en": "Nikli",
+    "aliases": [
+      "নিকলী",
+      "Nikli"
+    ],
+    "search_text": "নিকলি nikli নিকলি nikli"
+  },
+  {
+    "id": 1358,
+    "level": "upazila",
+    "parent_id": 146,
+    "name_bn": "হরিরামপুর",
+    "name_en": "Harirampur",
+    "aliases": [
+      "Harirampur",
+      "হরিরামপুর"
+    ],
+    "search_text": "হরিরামপুর harirampur harirampur হরিরামপুর"
+  },
+  {
+    "id": 1359,
+    "level": "upazila",
+    "parent_id": 146,
+    "name_bn": "সাটুরিয়া",
+    "name_en": "Saturia",
+    "aliases": [
+      "Saturia",
+      "সাটুরিয়া"
+    ],
+    "search_text": "সাটুরিজ়া saturia saturia সাটুরিজ়া"
+  },
+  {
+    "id": 1360,
+    "level": "upazila",
+    "parent_id": 146,
+    "name_bn": "মানিকগঞ্জ সদর",
+    "name_en": "Manikganj Sadar",
+    "aliases": [
+      "মানিকগঞ্জ সদর",
+      "Manikganj Sadar"
+    ],
+    "search_text": "মানিকগঞ্জ সদর manikganj sadar মানিকগঞ্জ সদর manikganj sadar"
+  },
+  {
+    "id": 1361,
+    "level": "upazila",
+    "parent_id": 146,
+    "name_bn": "ঘিওর",
+    "name_en": "Ghior",
+    "aliases": [
+      "ঘিওর",
+      "Ghior"
+    ],
+    "search_text": "ঘিওর ghior ঘিওর ghior"
+  },
+  {
+    "id": 1362,
+    "level": "upazila",
+    "parent_id": 146,
+    "name_bn": "শিবালয়",
+    "name_en": "Shibalay",
+    "aliases": [
+      "শিবালয়",
+      "Shibalay"
+    ],
+    "search_text": "সিবালজ় shibalay সিবালজ় shibalay"
+  },
+  {
+    "id": 1363,
+    "level": "upazila",
+    "parent_id": 146,
+    "name_bn": "দৌলতপুর",
+    "name_en": "Daulatpur",
+    "aliases": [
+      "Daulatpur",
+      "দৌলতপুর"
+    ],
+    "search_text": "দৌলতপুর daulatpur daulatpur দৌলতপুর"
+  },
+  {
+    "id": 1364,
+    "level": "upazila",
+    "parent_id": 146,
+    "name_bn": "সিংগাইর",
+    "name_en": "Singair",
+    "aliases": [
+      "Singair",
+      "সিংগাইর"
+    ],
+    "search_text": "সিংগাইর singair singair সিংগাইর"
+  },
+  {
+    "id": 1365,
+    "level": "upazila",
+    "parent_id": 147,
+    "name_bn": "সাভার",
+    "name_en": "Savar",
+    "aliases": [
+      "সাভার",
+      "Savar"
+    ],
+    "search_text": "সাভার savar সাভার savar"
+  },
+  {
+    "id": 1366,
+    "level": "upazila",
+    "parent_id": 147,
+    "name_bn": "ধামরাই",
+    "name_en": "Dhamrai",
+    "aliases": [
+      "Dhamrai",
+      "ধামরাই"
+    ],
+    "search_text": "ধামরাই dhamrai dhamrai ধামরাই"
+  },
+  {
+    "id": 1367,
+    "level": "upazila",
+    "parent_id": 147,
+    "name_bn": "কেরাণীগঞ্জ",
+    "name_en": "Keraniganj",
+    "aliases": [
+      "কেরাণীগঞ্জ",
+      "Keraniganj"
+    ],
+    "search_text": "কেরানিগঞ্জ keraniganj কেরানিগঞ্জ keraniganj"
+  },
+  {
+    "id": 1368,
+    "level": "upazila",
+    "parent_id": 147,
+    "name_bn": "নবাবগঞ্জ",
+    "name_en": "Nawabganj",
+    "aliases": [
+      "Nawabganj",
+      "নবাবগঞ্জ"
+    ],
+    "search_text": "নবাবগঞ্জ nawabganj nawabganj নবাবগঞ্জ"
+  },
+  {
+    "id": 1369,
+    "level": "upazila",
+    "parent_id": 147,
+    "name_bn": "দোহার",
+    "name_en": "Dohar",
+    "aliases": [
+      "দোহার",
+      "Dohar"
+    ],
+    "search_text": "দোহার dohar দোহার dohar"
+  },
+  {
+    "id": 1370,
+    "level": "upazila",
+    "parent_id": 148,
+    "name_bn": "মুন্সিগঞ্জ সদর",
+    "name_en": "Munshiganj Sadar",
+    "aliases": [
+      "মুন্সিগঞ্জ সদর",
+      "Munshiganj Sadar"
+    ],
+    "search_text": "মুন্সিগঞ্জ সদর munshiganj sadar মুন্সিগঞ্জ সদর munshiganj sadar"
+  },
+  {
+    "id": 1371,
+    "level": "upazila",
+    "parent_id": 148,
+    "name_bn": "শ্রীনগর",
+    "name_en": "Sreenagar",
+    "aliases": [
+      "Sreenagar",
+      "শ্রীনগর"
+    ],
+    "search_text": "স্রিনগর sreenagar sreenagar স্রিনগর"
+  },
+  {
+    "id": 1372,
+    "level": "upazila",
+    "parent_id": 148,
+    "name_bn": "সিরাজদিখান",
+    "name_en": "Sirajdikhan",
+    "aliases": [
+      "সিরাজদিখান",
+      "Sirajdikhan"
+    ],
+    "search_text": "সিরাজদিখান sirajdikhan সিরাজদিখান sirajdikhan"
+  },
+  {
+    "id": 1373,
+    "level": "upazila",
+    "parent_id": 148,
+    "name_bn": "লৌহজং",
+    "name_en": "Louhajang",
+    "aliases": [
+      "লৌহজং",
+      "Louhajang"
+    ],
+    "search_text": "লৌহজং louhajang লৌহজং louhajang"
+  },
+  {
+    "id": 1374,
+    "level": "upazila",
+    "parent_id": 148,
+    "name_bn": "গজারিয়া",
+    "name_en": "Gazaria",
+    "aliases": [
+      "Gazaria",
+      "গজারিয়া"
+    ],
+    "search_text": "গজারিজ়া gazaria gazaria গজারিজ়া"
+  },
+  {
+    "id": 1375,
+    "level": "upazila",
+    "parent_id": 148,
+    "name_bn": "টংগীবাড়ি",
+    "name_en": "Tongibari",
+    "aliases": [
+      "Tongibari",
+      "টংগীবাড়ি"
+    ],
+    "search_text": "টংগিবাড়ি tongibari tongibari টংগিবাড়ি"
+  },
+  {
+    "id": 1376,
+    "level": "upazila",
+    "parent_id": 149,
+    "name_bn": "রাজবাড়ী সদর",
+    "name_en": "Rajbari Sadar",
+    "aliases": [
+      "Rajbari Sadar",
+      "রাজবাড়ী সদর"
+    ],
+    "search_text": "রাজবাড়ি সদর rajbari sadar rajbari sadar রাজবাড়ি সদর"
+  },
+  {
+    "id": 1377,
+    "level": "upazila",
+    "parent_id": 149,
+    "name_bn": "গোয়ালন্দ",
+    "name_en": "Goalanda",
+    "aliases": [
+      "গোয়ালন্দ",
+      "Goalanda"
+    ],
+    "search_text": "গোজ়ালন্দ goalanda গোজ়ালন্দ goalanda"
+  },
+  {
+    "id": 1378,
+    "level": "upazila",
+    "parent_id": 149,
+    "name_bn": "পাংশা",
+    "name_en": "Pangsha",
+    "aliases": [
+      "Pangsha",
+      "পাংশা"
+    ],
+    "search_text": "পাংসা pangsha pangsha পাংসা"
+  },
+  {
+    "id": 1379,
+    "level": "upazila",
+    "parent_id": 149,
+    "name_bn": "বালিয়াকান্দি",
+    "name_en": "Baliakandi",
+    "aliases": [
+      "Baliakandi",
+      "বালিয়াকান্দি"
+    ],
+    "search_text": "বালিজ়াকান্দি baliakandi baliakandi বালিজ়াকান্দি"
+  },
+  {
+    "id": 1380,
+    "level": "upazila",
+    "parent_id": 149,
+    "name_bn": "কালুখালী",
+    "name_en": "Kalukhali",
+    "aliases": [
+      "কালুখালী",
+      "Kalukhali"
+    ],
+    "search_text": "কালুখালি kalukhali কালুখালি kalukhali"
+  },
+  {
+    "id": 1381,
+    "level": "upazila",
+    "parent_id": 150,
+    "name_bn": "মাদারীপুর সদর",
+    "name_en": "Madaripur Sadar",
+    "aliases": [
+      "Madaripur Sadar",
+      "মাদারীপুর সদর"
+    ],
+    "search_text": "মাদারিপুর সদর madaripur sadar madaripur sadar মাদারিপুর সদর"
+  },
+  {
+    "id": 1382,
+    "level": "upazila",
+    "parent_id": 150,
+    "name_bn": "শিবচর",
+    "name_en": "Shibchar",
+    "aliases": [
+      "শিবচর",
+      "Shibchar"
+    ],
+    "search_text": "সিবচর shibchar সিবচর shibchar"
+  },
+  {
+    "id": 1383,
+    "level": "upazila",
+    "parent_id": 150,
+    "name_bn": "কালকিনি",
+    "name_en": "Kalkini",
+    "aliases": [
+      "Kalkini",
+      "কালকিনি"
+    ],
+    "search_text": "কালকিনি kalkini kalkini কালকিনি"
+  },
+  {
+    "id": 1384,
+    "level": "upazila",
+    "parent_id": 150,
+    "name_bn": "রাজৈর",
+    "name_en": "Rajoir",
+    "aliases": [
+      "রাজৈর",
+      "Rajoir"
+    ],
+    "search_text": "রাজৈর rajoir রাজৈর rajoir"
+  },
+  {
+    "id": 1385,
+    "level": "upazila",
+    "parent_id": 151,
+    "name_bn": "গোপালগঞ্জ সদর",
+    "name_en": "Gopalganj Sadar",
+    "aliases": [
+      "Gopalganj Sadar",
+      "গোপালগঞ্জ সদর"
+    ],
+    "search_text": "গোপালগঞ্জ সদর gopalganj sadar gopalganj sadar গোপালগঞ্জ সদর"
+  },
+  {
+    "id": 1386,
+    "level": "upazila",
+    "parent_id": 151,
+    "name_bn": "কাশিয়ানী",
+    "name_en": "Kashiani",
+    "aliases": [
+      "Kashiani",
+      "কাশিয়ানী"
+    ],
+    "search_text": "কাসিজ়ানি kashiani kashiani কাসিজ়ানি"
+  },
+  {
+    "id": 1387,
+    "level": "upazila",
+    "parent_id": 151,
+    "name_bn": "টুংগীপাড়া",
+    "name_en": "Tungipara",
+    "aliases": [
+      "টুংগীপাড়া",
+      "Tungipara"
+    ],
+    "search_text": "টুংগিপাড়া tungipara টুংগিপাড়া tungipara"
+  },
+  {
+    "id": 1388,
+    "level": "upazila",
+    "parent_id": 151,
+    "name_bn": "কোটালীপাড়া",
+    "name_en": "Kotalipara",
+    "aliases": [
+      "কোটালীপাড়া",
+      "Kotalipara"
+    ],
+    "search_text": "কোটালিপাড়া kotalipara কোটালিপাড়া kotalipara"
+  },
+  {
+    "id": 1389,
+    "level": "upazila",
+    "parent_id": 151,
+    "name_bn": "মুকসুদপুর",
+    "name_en": "Muksudpur",
+    "aliases": [
+      "Muksudpur",
+      "মুকসুদপুর"
+    ],
+    "search_text": "মুকসুদপুর muksudpur muksudpur মুকসুদপুর"
+  },
+  {
+    "id": 1390,
+    "level": "upazila",
+    "parent_id": 152,
+    "name_bn": "ফরিদপুর সদর",
+    "name_en": "Faridpur Sadar",
+    "aliases": [
+      "ফরিদপুর সদর",
+      "Faridpur Sadar"
+    ],
+    "search_text": "ফরিদপুর সদর faridpur sadar ফরিদপুর সদর faridpur sadar"
+  },
+  {
+    "id": 1391,
+    "level": "upazila",
+    "parent_id": 152,
+    "name_bn": "আলফাডাঙ্গা",
+    "name_en": "Alfadanga",
+    "aliases": [
+      "Alfadanga",
+      "আলফাডাঙ্গা"
+    ],
+    "search_text": "আলফাডাঙ্গা alfadanga alfadanga আলফাডাঙ্গা"
+  },
+  {
+    "id": 1392,
+    "level": "upazila",
+    "parent_id": 152,
+    "name_bn": "বোয়ালমারী",
+    "name_en": "Boalmari",
+    "aliases": [
+      "Boalmari",
+      "বোয়ালমারী"
+    ],
+    "search_text": "বোজ়ালমারি boalmari boalmari বোজ়ালমারি"
+  },
+  {
+    "id": 1393,
+    "level": "upazila",
+    "parent_id": 152,
+    "name_bn": "সদরপুর",
+    "name_en": "Sadarpur",
+    "aliases": [
+      "সদরপুর",
+      "Sadarpur"
+    ],
+    "search_text": "সদরপুর sadarpur সদরপুর sadarpur"
+  },
+  {
+    "id": 1394,
+    "level": "upazila",
+    "parent_id": 152,
+    "name_bn": "নগরকান্দা",
+    "name_en": "Nagarkanda",
+    "aliases": [
+      "নগরকান্দা",
+      "Nagarkanda"
+    ],
+    "search_text": "নগরকান্দা nagarkanda নগরকান্দা nagarkanda"
+  },
+  {
+    "id": 1395,
+    "level": "upazila",
+    "parent_id": 152,
+    "name_bn": "ভাঙ্গা",
+    "name_en": "Bhanga",
+    "aliases": [
+      "ভাঙ্গা",
+      "Bhanga"
+    ],
+    "search_text": "ভাঙ্গা bhanga ভাঙ্গা bhanga"
+  },
+  {
+    "id": 1396,
+    "level": "upazila",
+    "parent_id": 152,
+    "name_bn": "চরভদ্রাসন",
+    "name_en": "Char Bhadrasan",
+    "aliases": [
+      "Char Bhadrasan",
+      "চরভদ্রাসন"
+    ],
+    "search_text": "চরভদ্রাসন char bhadrasan char bhadrasan চরভদ্রাসন"
+  },
+  {
+    "id": 1397,
+    "level": "upazila",
+    "parent_id": 152,
+    "name_bn": "মধুখালী",
+    "name_en": "Madhukhali",
+    "aliases": [
+      "Madhukhali",
+      "মধুখালী"
+    ],
+    "search_text": "মধুখালি madhukhali madhukhali মধুখালি"
+  },
+  {
+    "id": 1398,
+    "level": "upazila",
+    "parent_id": 152,
+    "name_bn": "সালথা",
+    "name_en": "Saltha",
+    "aliases": [
+      "সালথা",
+      "Saltha"
+    ],
+    "search_text": "সালথা saltha সালথা saltha"
+  },
+  {
+    "id": 1399,
+    "level": "upazila",
+    "parent_id": 153,
+    "name_bn": "পঞ্চগড় সদর",
+    "name_en": "Panchagarh Sadar",
+    "aliases": [
+      "পঞ্চগড় সদর",
+      "Panchagarh Sadar"
+    ],
+    "search_text": "পঞ্চগড় সদর panchagarh sadar পঞ্চগড় সদর panchagarh sadar"
+  },
+  {
+    "id": 1400,
+    "level": "upazila",
+    "parent_id": 153,
+    "name_bn": "দেবীগঞ্জ",
+    "name_en": "Debiganj",
+    "aliases": [
+      "দেবীগঞ্জ",
+      "Debiganj"
+    ],
+    "search_text": "দেবিগঞ্জ debiganj দেবিগঞ্জ debiganj"
+  },
+  {
+    "id": 1401,
+    "level": "upazila",
+    "parent_id": 153,
+    "name_bn": "বোদা",
+    "name_en": "Boda",
+    "aliases": [
+      "Boda",
+      "বোদা"
+    ],
+    "search_text": "বোদা boda boda বোদা"
+  },
+  {
+    "id": 1402,
+    "level": "upazila",
+    "parent_id": 153,
+    "name_bn": "আটোয়ারী",
+    "name_en": "Atowari",
+    "aliases": [
+      "Atowari",
+      "আটোয়ারী"
+    ],
+    "search_text": "আটোজ়ারি atowari atowari আটোজ়ারি"
+  },
+  {
+    "id": 1403,
+    "level": "upazila",
+    "parent_id": 153,
+    "name_bn": "তেতুলিয়া",
+    "name_en": "Tentulia",
+    "aliases": [
+      "Tentulia",
+      "তেতুলিয়া"
+    ],
+    "search_text": "তেতুলিজ়া tentulia tentulia তেতুলিজ়া"
+  },
+  {
+    "id": 1404,
+    "level": "upazila",
+    "parent_id": 154,
+    "name_bn": "নবাবগঞ্জ",
+    "name_en": "Nababganj",
+    "aliases": [
+      "Nababganj",
+      "নবাবগঞ্জ"
+    ],
+    "search_text": "নবাবগঞ্জ nababganj nababganj নবাবগঞ্জ"
+  },
+  {
+    "id": 1405,
+    "level": "upazila",
+    "parent_id": 154,
+    "name_bn": "বীরগঞ্জ",
+    "name_en": "Birganj",
+    "aliases": [
+      "Birganj",
+      "বীরগঞ্জ"
+    ],
+    "search_text": "বিরগঞ্জ birganj birganj বিরগঞ্জ"
+  },
+  {
+    "id": 1406,
+    "level": "upazila",
+    "parent_id": 154,
+    "name_bn": "ঘোড়াঘাট",
+    "name_en": "Ghoraghat",
+    "aliases": [
+      "ঘোড়াঘাট",
+      "Ghoraghat"
+    ],
+    "search_text": "ঘোড়াঘাট ghoraghat ঘোড়াঘাট ghoraghat"
+  },
+  {
+    "id": 1407,
+    "level": "upazila",
+    "parent_id": 154,
+    "name_bn": "বিরামপুর",
+    "name_en": "Birampur",
+    "aliases": [
+      "বিরামপুর",
+      "Birampur"
+    ],
+    "search_text": "বিরামপুর birampur বিরামপুর birampur"
+  },
+  {
+    "id": 1408,
+    "level": "upazila",
+    "parent_id": 154,
+    "name_bn": "পার্বতীপুর",
+    "name_en": "Parbatipur",
+    "aliases": [
+      "Parbatipur",
+      "পার্বতীপুর"
+    ],
+    "search_text": "পার্বতিপুর parbatipur parbatipur পার্বতিপুর"
+  },
+  {
+    "id": 1409,
+    "level": "upazila",
+    "parent_id": 154,
+    "name_bn": "বোচাগঞ্জ",
+    "name_en": "Bochaganj",
+    "aliases": [
+      "Bochaganj",
+      "বোচাগঞ্জ"
+    ],
+    "search_text": "বোচাগঞ্জ bochaganj bochaganj বোচাগঞ্জ"
+  },
+  {
+    "id": 1410,
+    "level": "upazila",
+    "parent_id": 154,
+    "name_bn": "কাহারোল",
+    "name_en": "Kaharole",
+    "aliases": [
+      "কাহারোল",
+      "Kaharole"
+    ],
+    "search_text": "কাহারোল kaharole কাহারোল kaharole"
+  },
+  {
+    "id": 1411,
+    "level": "upazila",
+    "parent_id": 154,
+    "name_bn": "ফুলবাড়ী",
+    "name_en": "Fulbari",
+    "aliases": [
+      "ফুলবাড়ী",
+      "Fulbari"
+    ],
+    "search_text": "ফুলবাড়ি fulbari ফুলবাড়ি fulbari"
+  },
+  {
+    "id": 1412,
+    "level": "upazila",
+    "parent_id": 154,
+    "name_bn": "দিনাজপুর সদর",
+    "name_en": "Dinajpur Sadar",
+    "aliases": [
+      "Dinajpur Sadar",
+      "দিনাজপুর সদর"
+    ],
+    "search_text": "দিনাজপুর সদর dinajpur sadar dinajpur sadar দিনাজপুর সদর"
+  },
+  {
+    "id": 1413,
+    "level": "upazila",
+    "parent_id": 154,
+    "name_bn": "হাকিমপুর",
+    "name_en": "Hakimpur",
+    "aliases": [
+      "Hakimpur",
+      "হাকিমপুর"
+    ],
+    "search_text": "হাকিমপুর hakimpur hakimpur হাকিমপুর"
+  },
+  {
+    "id": 1414,
+    "level": "upazila",
+    "parent_id": 154,
+    "name_bn": "খানসামা",
+    "name_en": "Khansama",
+    "aliases": [
+      "Khansama",
+      "খানসামা"
+    ],
+    "search_text": "খানসামা khansama khansama খানসামা"
+  },
+  {
+    "id": 1415,
+    "level": "upazila",
+    "parent_id": 154,
+    "name_bn": "বিরল",
+    "name_en": "Birol",
+    "aliases": [
+      "বিরল",
+      "Birol"
+    ],
+    "search_text": "বিরল birol বিরল birol"
+  },
+  {
+    "id": 1416,
+    "level": "upazila",
+    "parent_id": 154,
+    "name_bn": "চিরিরবন্দর",
+    "name_en": "Chirirbandar",
+    "aliases": [
+      "চিরিরবন্দর",
+      "Chirirbandar"
+    ],
+    "search_text": "চিরিরবন্দর chirirbandar চিরিরবন্দর chirirbandar"
+  },
+  {
+    "id": 1417,
+    "level": "upazila",
+    "parent_id": 155,
+    "name_bn": "লালমনিরহাট সদর",
+    "name_en": "Lalmonirhat Sadar",
+    "aliases": [
+      "Lalmonirhat Sadar",
+      "লালমনিরহাট সদর"
+    ],
+    "search_text": "লালমনিরহাট সদর lalmonirhat sadar lalmonirhat sadar লালমনিরহাট সদর"
+  },
+  {
+    "id": 1418,
+    "level": "upazila",
+    "parent_id": 155,
+    "name_bn": "কালীগঞ্জ",
+    "name_en": "Kaliganj",
+    "aliases": [
+      "Kaliganj",
+      "কালীগঞ্জ"
+    ],
+    "search_text": "কালিগঞ্জ kaliganj kaliganj কালিগঞ্জ"
+  },
+  {
+    "id": 1419,
+    "level": "upazila",
+    "parent_id": 155,
+    "name_bn": "হাতীবান্ধা",
+    "name_en": "Hatibandha",
+    "aliases": [
+      "হাতীবান্ধা",
+      "Hatibandha"
+    ],
+    "search_text": "হাতিবান্ধা hatibandha হাতিবান্ধা hatibandha"
+  },
+  {
+    "id": 1420,
+    "level": "upazila",
+    "parent_id": 155,
+    "name_bn": "পাটগ্রাম",
+    "name_en": "Patgram",
+    "aliases": [
+      "Patgram",
+      "পাটগ্রাম"
+    ],
+    "search_text": "পাটগ্রাম patgram patgram পাটগ্রাম"
+  },
+  {
+    "id": 1421,
+    "level": "upazila",
+    "parent_id": 155,
+    "name_bn": "আদিতমারী",
+    "name_en": "Aditmari",
+    "aliases": [
+      "আদিতমারী",
+      "Aditmari"
+    ],
+    "search_text": "আদিতমারি aditmari আদিতমারি aditmari"
+  },
+  {
+    "id": 1422,
+    "level": "upazila",
+    "parent_id": 156,
+    "name_bn": "সৈয়দপুর",
+    "name_en": "Saidpur",
+    "aliases": [
+      "সৈয়দপুর",
+      "Saidpur"
+    ],
+    "search_text": "সৈজ়দপুর saidpur সৈজ়দপুর saidpur"
+  },
+  {
+    "id": 1423,
+    "level": "upazila",
+    "parent_id": 156,
+    "name_bn": "ডোমার",
+    "name_en": "Domar",
+    "aliases": [
+      "ডোমার",
+      "Domar"
+    ],
+    "search_text": "ডোমার domar ডোমার domar"
+  },
+  {
+    "id": 1424,
+    "level": "upazila",
+    "parent_id": 156,
+    "name_bn": "ডিমলা",
+    "name_en": "Dimla",
+    "aliases": [
+      "Dimla",
+      "ডিমলা"
+    ],
+    "search_text": "ডিমলা dimla dimla ডিমলা"
+  },
+  {
+    "id": 1425,
+    "level": "upazila",
+    "parent_id": 156,
+    "name_bn": "জলঢাকা",
+    "name_en": "Jaldhaka",
+    "aliases": [
+      "জলঢাকা",
+      "Jaldhaka"
+    ],
+    "search_text": "জলঢাকা jaldhaka জলঢাকা jaldhaka"
+  },
+  {
+    "id": 1426,
+    "level": "upazila",
+    "parent_id": 156,
+    "name_bn": "কিশোরগঞ্জ",
+    "name_en": "Kishoreganj",
+    "aliases": [
+      "কিশোরগঞ্জ",
+      "কিসোরগঞ্জ",
+      "Kishoreganj"
+    ],
+    "search_text": "কিসোরগঞ্জ kishoreganj কিসোরগঞ্জ কিসোরগঞ্জ kishoreganj"
+  },
+  {
+    "id": 1427,
+    "level": "upazila",
+    "parent_id": 156,
+    "name_bn": "নীলফামারী সদর",
+    "name_en": "Nilphamari Sadar",
+    "aliases": [
+      "নীলফামারী সদর",
+      "Nilphamari Sadar"
+    ],
+    "search_text": "নিলফামারি সদর nilphamari sadar নিলফামারি সদর nilphamari sadar"
+  },
+  {
+    "id": 1428,
+    "level": "upazila",
+    "parent_id": 157,
+    "name_bn": "সাদুল্লাপুর",
+    "name_en": "Sadullapur",
+    "aliases": [
+      "সাদুল্লাপুর",
+      "Sadullapur"
+    ],
+    "search_text": "সাদুল্লাপুর sadullapur সাদুল্লাপুর sadullapur"
+  },
+  {
+    "id": 1429,
+    "level": "upazila",
+    "parent_id": 157,
+    "name_bn": "গাইবান্ধা সদর",
+    "name_en": "Gaibandha Sadar",
+    "aliases": [
+      "গাইবান্ধা সদর",
+      "Gaibandha Sadar"
+    ],
+    "search_text": "গাইবান্ধা সদর gaibandha sadar গাইবান্ধা সদর gaibandha sadar"
+  },
+  {
+    "id": 1430,
+    "level": "upazila",
+    "parent_id": 157,
+    "name_bn": "পলাশবাড়ী",
+    "name_en": "Palashbari",
+    "aliases": [
+      "Palashbari",
+      "পলাশবাড়ী"
+    ],
+    "search_text": "পলাসবাড়ি palashbari palashbari পলাসবাড়ি"
+  },
+  {
+    "id": 1431,
+    "level": "upazila",
+    "parent_id": 157,
+    "name_bn": "সাঘাটা",
+    "name_en": "Saghata",
+    "aliases": [
+      "সাঘাটা",
+      "Saghata"
+    ],
+    "search_text": "সাঘাটা saghata সাঘাটা saghata"
+  },
+  {
+    "id": 1432,
+    "level": "upazila",
+    "parent_id": 157,
+    "name_bn": "গোবিন্দগঞ্জ",
+    "name_en": "Gobindaganj",
+    "aliases": [
+      "গোবিন্দগঞ্জ",
+      "Gobindaganj"
+    ],
+    "search_text": "গোবিন্দগঞ্জ gobindaganj গোবিন্দগঞ্জ gobindaganj"
+  },
+  {
+    "id": 1433,
+    "level": "upazila",
+    "parent_id": 157,
+    "name_bn": "সুন্দরগঞ্জ",
+    "name_en": "Sundarganj",
+    "aliases": [
+      "Sundarganj",
+      "সুন্দরগঞ্জ"
+    ],
+    "search_text": "সুন্দরগঞ্জ sundarganj sundarganj সুন্দরগঞ্জ"
+  },
+  {
+    "id": 1434,
+    "level": "upazila",
+    "parent_id": 157,
+    "name_bn": "ফুলছড়ি",
+    "name_en": "Fulchhari",
+    "aliases": [
+      "Fulchhari",
+      "ফুলছড়ি"
+    ],
+    "search_text": "ফুলছড়ি fulchhari fulchhari ফুলছড়ি"
+  },
+  {
+    "id": 1435,
+    "level": "upazila",
+    "parent_id": 158,
+    "name_bn": "ঠাকুরগাঁও সদর",
+    "name_en": "Thakurgaon Sadar",
+    "aliases": [
+      "Thakurgaon Sadar",
+      "ঠাকুরগাঁও সদর"
+    ],
+    "search_text": "ঠাকুরগাঁও সদর thakurgaon sadar thakurgaon sadar ঠাকুরগাঁও সদর"
+  },
+  {
+    "id": 1436,
+    "level": "upazila",
+    "parent_id": 158,
+    "name_bn": "পীরগঞ্জ",
+    "name_en": "Pirganj",
+    "aliases": [
+      "Pirganj",
+      "পীরগঞ্জ"
+    ],
+    "search_text": "পিরগঞ্জ pirganj pirganj পিরগঞ্জ"
+  },
+  {
+    "id": 1437,
+    "level": "upazila",
+    "parent_id": 158,
+    "name_bn": "রাণীশংকৈল",
+    "name_en": "Ranishankail",
+    "aliases": [
+      "রাণীশংকৈল",
+      "Ranishankail"
+    ],
+    "search_text": "রানিসংকৈল ranishankail রানিসংকৈল ranishankail"
+  },
+  {
+    "id": 1438,
+    "level": "upazila",
+    "parent_id": 158,
+    "name_bn": "হরিপুর",
+    "name_en": "Haripur",
+    "aliases": [
+      "হরিপুর",
+      "Haripur"
+    ],
+    "search_text": "হরিপুর haripur হরিপুর haripur"
+  },
+  {
+    "id": 1439,
+    "level": "upazila",
+    "parent_id": 158,
+    "name_bn": "বালিয়াডাঙ্গী",
+    "name_en": "Baliadangi",
+    "aliases": [
+      "বালিয়াডাঙ্গী",
+      "Baliadangi"
+    ],
+    "search_text": "বালিজ়াডাঙ্গি baliadangi বালিজ়াডাঙ্গি baliadangi"
+  },
+  {
+    "id": 1440,
+    "level": "upazila",
+    "parent_id": 159,
+    "name_bn": "রংপুর সদর",
+    "name_en": "Rangpur Sadar",
+    "aliases": [
+      "রংপুর সদর",
+      "Rangpur Sadar"
+    ],
+    "search_text": "রংপুর সদর rangpur sadar রংপুর সদর rangpur sadar"
+  },
+  {
+    "id": 1441,
+    "level": "upazila",
+    "parent_id": 159,
+    "name_bn": "গংগাচড়া",
+    "name_en": "Gangachara",
+    "aliases": [
+      "গংগাচড়া",
+      "Gangachara"
+    ],
+    "search_text": "গংগাচড়া gangachara গংগাচড়া gangachara"
+  },
+  {
+    "id": 1442,
+    "level": "upazila",
+    "parent_id": 159,
+    "name_bn": "তারাগঞ্জ",
+    "name_en": "Taraganj",
+    "aliases": [
+      "Taraganj",
+      "তারাগঞ্জ"
+    ],
+    "search_text": "তারাগঞ্জ taraganj taraganj তারাগঞ্জ"
+  },
+  {
+    "id": 1443,
+    "level": "upazila",
+    "parent_id": 159,
+    "name_bn": "বদরগঞ্জ",
+    "name_en": "Badarganj",
+    "aliases": [
+      "বদরগঞ্জ",
+      "Badarganj"
+    ],
+    "search_text": "বদরগঞ্জ badarganj বদরগঞ্জ badarganj"
+  },
+  {
+    "id": 1444,
+    "level": "upazila",
+    "parent_id": 159,
+    "name_bn": "মিঠাপুকুর",
+    "name_en": "Mithapukur",
+    "aliases": [
+      "মিঠাপুকুর",
+      "Mithapukur"
+    ],
+    "search_text": "মিঠাপুকুর mithapukur মিঠাপুকুর mithapukur"
+  },
+  {
+    "id": 1445,
+    "level": "upazila",
+    "parent_id": 159,
+    "name_bn": "পীরগঞ্জ",
+    "name_en": "Pirganj",
+    "aliases": [
+      "Pirganj",
+      "পীরগঞ্জ"
+    ],
+    "search_text": "পিরগঞ্জ pirganj pirganj পিরগঞ্জ"
+  },
+  {
+    "id": 1446,
+    "level": "upazila",
+    "parent_id": 159,
+    "name_bn": "কাউনিয়া",
+    "name_en": "Kaunia",
+    "aliases": [
+      "Kaunia",
+      "কাউনিয়া"
+    ],
+    "search_text": "কাউনিজ়া kaunia kaunia কাউনিজ়া"
+  },
+  {
+    "id": 1447,
+    "level": "upazila",
+    "parent_id": 159,
+    "name_bn": "পীরগাছা",
+    "name_en": "Pirgachha",
+    "aliases": [
+      "Pirgachha",
+      "পীরগাছা"
+    ],
+    "search_text": "পিরগাছা pirgachha pirgachha পিরগাছা"
+  },
+  {
+    "id": 1448,
+    "level": "upazila",
+    "parent_id": 160,
+    "name_bn": "কুড়িগ্রাম সদর",
+    "name_en": "Kurigram Sadar",
+    "aliases": [
+      "Kurigram Sadar",
+      "কুড়িগ্রাম সদর"
+    ],
+    "search_text": "কুড়িগ্রাম সদর kurigram sadar kurigram sadar কুড়িগ্রাম সদর"
+  },
+  {
+    "id": 1449,
+    "level": "upazila",
+    "parent_id": 160,
+    "name_bn": "নাগেশ্বরী",
+    "name_en": "Nageshwari",
+    "aliases": [
+      "Nageshwari",
+      "নাগেশ্বরী"
+    ],
+    "search_text": "নাগেস্বরি nageshwari nageshwari নাগেস্বরি"
+  },
+  {
+    "id": 1450,
+    "level": "upazila",
+    "parent_id": 160,
+    "name_bn": "ভুরুঙ্গামারী",
+    "name_en": "Bhurungamari",
+    "aliases": [
+      "ভুরুঙ্গামারী",
+      "Bhurungamari"
+    ],
+    "search_text": "ভুরুঙ্গামারি bhurungamari ভুরুঙ্গামারি bhurungamari"
+  },
+  {
+    "id": 1451,
+    "level": "upazila",
+    "parent_id": 160,
+    "name_bn": "ফুলবাড়ী",
+    "name_en": "Phulbari",
+    "aliases": [
+      "ফুলবাড়ী",
+      "Phulbari"
+    ],
+    "search_text": "ফুলবাড়ি phulbari ফুলবাড়ি phulbari"
+  },
+  {
+    "id": 1452,
+    "level": "upazila",
+    "parent_id": 160,
+    "name_bn": "রাজারহাট",
+    "name_en": "Rajarhat",
+    "aliases": [
+      "রাজারহাট",
+      "Rajarhat"
+    ],
+    "search_text": "রাজারহাট rajarhat রাজারহাট rajarhat"
+  },
+  {
+    "id": 1453,
+    "level": "upazila",
+    "parent_id": 160,
+    "name_bn": "উলিপুর",
+    "name_en": "Ulipur",
+    "aliases": [
+      "Ulipur",
+      "উলিপুর"
+    ],
+    "search_text": "উলিপুর ulipur ulipur উলিপুর"
+  },
+  {
+    "id": 1454,
+    "level": "upazila",
+    "parent_id": 160,
+    "name_bn": "চিলমারী",
+    "name_en": "Chilmari",
+    "aliases": [
+      "চিলমারী",
+      "Chilmari"
+    ],
+    "search_text": "চিলমারি chilmari চিলমারি chilmari"
+  },
+  {
+    "id": 1455,
+    "level": "upazila",
+    "parent_id": 160,
+    "name_bn": "রৌমারী",
+    "name_en": "Roumari",
+    "aliases": [
+      "রৌমারী",
+      "Roumari"
+    ],
+    "search_text": "রৌমারি roumari রৌমারি roumari"
+  },
+  {
+    "id": 1456,
+    "level": "upazila",
+    "parent_id": 160,
+    "name_bn": "চর রাজিবপুর",
+    "name_en": "Rajibpur",
+    "aliases": [
+      "Rajibpur",
+      "চর রাজিবপুর"
+    ],
+    "search_text": "চর রাজিবপুর rajibpur rajibpur চর রাজিবপুর"
+  },
+  {
+    "id": 1457,
+    "level": "upazila",
+    "parent_id": 161,
+    "name_bn": "শেরপুর সদর",
+    "name_en": "Sherpur Sadar",
+    "aliases": [
+      "শেরপুর সদর",
+      "Sherpur Sadar"
+    ],
+    "search_text": "সেরপুর সদর sherpur sadar সেরপুর সদর sherpur sadar"
+  },
+  {
+    "id": 1458,
+    "level": "upazila",
+    "parent_id": 161,
+    "name_bn": "নালিতাবাড়ী",
+    "name_en": "Nalitabari",
+    "aliases": [
+      "নালিতাবাড়ী",
+      "Nalitabari"
+    ],
+    "search_text": "নালিতাবাড়ি nalitabari নালিতাবাড়ি nalitabari"
+  },
+  {
+    "id": 1459,
+    "level": "upazila",
+    "parent_id": 161,
+    "name_bn": "শ্রীবরদী",
+    "name_en": "Sreebardi",
+    "aliases": [
+      "Sreebardi",
+      "শ্রীবরদী"
+    ],
+    "search_text": "স্রিবরদি sreebardi sreebardi স্রিবরদি"
+  },
+  {
+    "id": 1460,
+    "level": "upazila",
+    "parent_id": 161,
+    "name_bn": "নকলা",
+    "name_en": "Nakla",
+    "aliases": [
+      "নকলা",
+      "Nakla"
+    ],
+    "search_text": "নকলা nakla নকলা nakla"
+  },
+  {
+    "id": 1461,
+    "level": "upazila",
+    "parent_id": 161,
+    "name_bn": "ঝিনাইগাতী",
+    "name_en": "Jhenaigati",
+    "aliases": [
+      "ঝিনাইগাতী",
+      "Jhenaigati"
+    ],
+    "search_text": "ঝিনাইগাতি jhenaigati ঝিনাইগাতি jhenaigati"
+  },
+  {
+    "id": 1462,
+    "level": "upazila",
+    "parent_id": 162,
+    "name_bn": "ফুলবাড়ীয়া",
+    "name_en": "Fulbaria",
+    "aliases": [
+      "Fulbaria",
+      "ফুলবাড়ীয়া"
+    ],
+    "search_text": "ফুলবাড়িজ়া fulbaria fulbaria ফুলবাড়িজ়া"
+  },
+  {
+    "id": 1463,
+    "level": "upazila",
+    "parent_id": 162,
+    "name_bn": "ত্রিশাল",
+    "name_en": "Trishal",
+    "aliases": [
+      "Trishal",
+      "ত্রিশাল"
+    ],
+    "search_text": "ত্রিসাল trishal trishal ত্রিসাল"
+  },
+  {
+    "id": 1464,
+    "level": "upazila",
+    "parent_id": 162,
+    "name_bn": "ভালুকা",
+    "name_en": "Bhaluka",
+    "aliases": [
+      "Bhaluka",
+      "ভালুকা"
+    ],
+    "search_text": "ভালুকা bhaluka bhaluka ভালুকা"
+  },
+  {
+    "id": 1465,
+    "level": "upazila",
+    "parent_id": 162,
+    "name_bn": "মুক্তাগাছা",
+    "name_en": "Muktagachha",
+    "aliases": [
+      "মুক্তাগাছা",
+      "Muktagachha"
+    ],
+    "search_text": "মুক্তাগাছা muktagachha মুক্তাগাছা muktagachha"
+  },
+  {
+    "id": 1466,
+    "level": "upazila",
+    "parent_id": 162,
+    "name_bn": "ময়মনসিংহ সদর",
+    "name_en": "Mymensingh Sadar",
+    "aliases": [
+      "ময়মনসিংহ সদর",
+      "Mymensingh Sadar"
+    ],
+    "search_text": "মজ়মনসিংহ সদর mymensingh sadar মজ়মনসিংহ সদর mymensingh sadar"
+  },
+  {
+    "id": 1467,
+    "level": "upazila",
+    "parent_id": 162,
+    "name_bn": "ধোবাউড়া",
+    "name_en": "Dhobaura",
+    "aliases": [
+      "Dhobaura",
+      "ধোবাউড়া"
+    ],
+    "search_text": "ধোবাউড়া dhobaura dhobaura ধোবাউড়া"
+  },
+  {
+    "id": 1468,
+    "level": "upazila",
+    "parent_id": 162,
+    "name_bn": "ফুলপুর",
+    "name_en": "Fulpur",
+    "aliases": [
+      "Fulpur",
+      "ফুলপুর"
+    ],
+    "search_text": "ফুলপুর fulpur fulpur ফুলপুর"
+  },
+  {
+    "id": 1469,
+    "level": "upazila",
+    "parent_id": 162,
+    "name_bn": "হালুয়াঘাট",
+    "name_en": "Haluaghat",
+    "aliases": [
+      "হালুয়াঘাট",
+      "Haluaghat"
+    ],
+    "search_text": "হালুজ়াঘাট haluaghat হালুজ়াঘাট haluaghat"
+  },
+  {
+    "id": 1470,
+    "level": "upazila",
+    "parent_id": 162,
+    "name_bn": "গৌরীপুর",
+    "name_en": "Gouripur",
+    "aliases": [
+      "গৌরীপুর",
+      "Gouripur"
+    ],
+    "search_text": "গৌরিপুর gouripur গৌরিপুর gouripur"
+  },
+  {
+    "id": 1471,
+    "level": "upazila",
+    "parent_id": 162,
+    "name_bn": "গফরগাঁও",
+    "name_en": "Gafargaon",
+    "aliases": [
+      "Gafargaon",
+      "গফরগাঁও"
+    ],
+    "search_text": "গফরগাঁও gafargaon gafargaon গফরগাঁও"
+  },
+  {
+    "id": 1472,
+    "level": "upazila",
+    "parent_id": 162,
+    "name_bn": "ঈশ্বরগঞ্জ",
+    "name_en": "Ishwarganj",
+    "aliases": [
+      "Ishwarganj",
+      "ঈশ্বরগঞ্জ"
+    ],
+    "search_text": "ইস্বরগঞ্জ ishwarganj ishwarganj ইস্বরগঞ্জ"
+  },
+  {
+    "id": 1473,
+    "level": "upazila",
+    "parent_id": 162,
+    "name_bn": "নান্দাইল",
+    "name_en": "Nandail",
+    "aliases": [
+      "নান্দাইল",
+      "Nandail"
+    ],
+    "search_text": "নান্দাইল nandail নান্দাইল nandail"
+  },
+  {
+    "id": 1474,
+    "level": "upazila",
+    "parent_id": 162,
+    "name_bn": "তারাকান্দা",
+    "name_en": "Tarakanda",
+    "aliases": [
+      "Tarakanda",
+      "তারাকান্দা"
+    ],
+    "search_text": "তারাকান্দা tarakanda tarakanda তারাকান্দা"
+  },
+  {
+    "id": 1475,
+    "level": "upazila",
+    "parent_id": 163,
+    "name_bn": "জামালপুর সদর",
+    "name_en": "Jamalpur Sadar",
+    "aliases": [
+      "জামালপুর সদর",
+      "Jamalpur Sadar"
+    ],
+    "search_text": "জামালপুর সদর jamalpur sadar জামালপুর সদর jamalpur sadar"
+  },
+  {
+    "id": 1476,
+    "level": "upazila",
+    "parent_id": 163,
+    "name_bn": "মেলান্দহ",
+    "name_en": "Melandaha",
+    "aliases": [
+      "Melandaha",
+      "মেলান্দহ"
+    ],
+    "search_text": "মেলান্দহ melandaha melandaha মেলান্দহ"
+  },
+  {
+    "id": 1477,
+    "level": "upazila",
+    "parent_id": 163,
+    "name_bn": "ইসলামপুর",
+    "name_en": "Islampur",
+    "aliases": [
+      "Islampur",
+      "ইসলামপুর"
+    ],
+    "search_text": "ইসলামপুর islampur islampur ইসলামপুর"
+  },
+  {
+    "id": 1478,
+    "level": "upazila",
+    "parent_id": 163,
+    "name_bn": "দেওয়ানগঞ্জ",
+    "name_en": "Dewanganj",
+    "aliases": [
+      "Dewanganj",
+      "দেওয়ানগঞ্জ"
+    ],
+    "search_text": "দেওজ়ানগঞ্জ dewanganj dewanganj দেওজ়ানগঞ্জ"
+  },
+  {
+    "id": 1479,
+    "level": "upazila",
+    "parent_id": 163,
+    "name_bn": "সরিষাবাড়ী",
+    "name_en": "Sarishabari",
+    "aliases": [
+      "সরিষাবাড়ী",
+      "Sarishabari"
+    ],
+    "search_text": "সরিসাবাড়ি sarishabari সরিসাবাড়ি sarishabari"
+  },
+  {
+    "id": 1480,
+    "level": "upazila",
+    "parent_id": 163,
+    "name_bn": "মাদারগঞ্জ",
+    "name_en": "Madarganj",
+    "aliases": [
+      "মাদারগঞ্জ",
+      "Madarganj"
+    ],
+    "search_text": "মাদারগঞ্জ madarganj মাদারগঞ্জ madarganj"
+  },
+  {
+    "id": 1481,
+    "level": "upazila",
+    "parent_id": 163,
+    "name_bn": "বকশীগঞ্জ",
+    "name_en": "Bakshiganj",
+    "aliases": [
+      "বকশীগঞ্জ",
+      "Bakshiganj"
+    ],
+    "search_text": "বকসিগঞ্জ bakshiganj বকসিগঞ্জ bakshiganj"
+  },
+  {
+    "id": 1482,
+    "level": "upazila",
+    "parent_id": 164,
+    "name_bn": "বারহাট্টা",
+    "name_en": "Barhatta",
+    "aliases": [
+      "বারহাট্টা",
+      "Barhatta"
+    ],
+    "search_text": "বারহাট্টা barhatta বারহাট্টা barhatta"
+  },
+  {
+    "id": 1483,
+    "level": "upazila",
+    "parent_id": 164,
+    "name_bn": "দুর্গাপুর",
+    "name_en": "Durgapur",
+    "aliases": [
+      "Durgapur",
+      "দুর্গাপুর"
+    ],
+    "search_text": "দুর্গাপুর durgapur durgapur দুর্গাপুর"
+  },
+  {
+    "id": 1484,
+    "level": "upazila",
+    "parent_id": 164,
+    "name_bn": "কেন্দুয়া",
+    "name_en": "Kendua",
+    "aliases": [
+      "কেন্দুয়া",
+      "Kendua"
+    ],
+    "search_text": "কেন্দুজ়া kendua কেন্দুজ়া kendua"
+  },
+  {
+    "id": 1485,
+    "level": "upazila",
+    "parent_id": 164,
+    "name_bn": "আটপাড়া",
+    "name_en": "Atpara",
+    "aliases": [
+      "Atpara",
+      "আটপাড়া"
+    ],
+    "search_text": "আটপাড়া atpara atpara আটপাড়া"
+  },
+  {
+    "id": 1486,
+    "level": "upazila",
+    "parent_id": 164,
+    "name_bn": "মদন",
+    "name_en": "Madan",
+    "aliases": [
+      "মদন",
+      "Madan"
+    ],
+    "search_text": "মদন madan মদন madan"
+  },
+  {
+    "id": 1487,
+    "level": "upazila",
+    "parent_id": 164,
+    "name_bn": "খালিয়াজুরী",
+    "name_en": "Khaliajuri",
+    "aliases": [
+      "Khaliajuri",
+      "খালিয়াজুরী"
+    ],
+    "search_text": "খালিজ়াজুরি khaliajuri khaliajuri খালিজ়াজুরি"
+  },
+  {
+    "id": 1488,
+    "level": "upazila",
+    "parent_id": 164,
+    "name_bn": "কলমাকান্দা",
+    "name_en": "Kalmakanda",
+    "aliases": [
+      "কলমাকান্দা",
+      "Kalmakanda"
+    ],
+    "search_text": "কলমাকান্দা kalmakanda কলমাকান্দা kalmakanda"
+  },
+  {
+    "id": 1489,
+    "level": "upazila",
+    "parent_id": 164,
+    "name_bn": "মোহনগঞ্জ",
+    "name_en": "Mohanganj",
+    "aliases": [
+      "মোহনগঞ্জ",
+      "Mohanganj"
+    ],
+    "search_text": "মোহনগঞ্জ mohanganj মোহনগঞ্জ mohanganj"
+  },
+  {
+    "id": 1490,
+    "level": "upazila",
+    "parent_id": 164,
+    "name_bn": "পূর্বধলা",
+    "name_en": "Purbadhala",
+    "aliases": [
+      "পূর্বধলা",
+      "Purbadhala"
+    ],
+    "search_text": "পুর্বধলা purbadhala পুর্বধলা purbadhala"
+  },
+  {
+    "id": 1491,
+    "level": "upazila",
+    "parent_id": 164,
+    "name_bn": "নেত্রকোণা সদর",
+    "name_en": "Netrakona Sadar",
+    "aliases": [
+      "Netrakona Sadar",
+      "নেত্রকোণা সদর"
+    ],
+    "search_text": "নেত্রকোনা সদর netrakona sadar netrakona sadar নেত্রকোনা সদর"
+  },
+  {
+    "id": 1492,
+    "level": "upazila",
+    "parent_id": 109,
+    "name_bn": "ঈদগাঁও",
+    "name_en": "Eidgaon",
+    "aliases": [
+      "Eidgaon",
+      "ঈদগাঁও"
+    ],
+    "search_text": "ইদগাঁও eidgaon eidgaon ইদগাঁও"
+  },
+  {
+    "id": 1493,
+    "level": "upazila",
+    "parent_id": 139,
+    "name_bn": "মধ্যনগর",
+    "name_en": "Madhyanagar",
+    "aliases": [
+      "Madhyanagar",
+      "মধ্যনগর"
+    ],
+    "search_text": "মধ্জনগর madhyanagar madhyanagar মধ্জনগর"
+  },
+  {
+    "id": 1494,
+    "level": "upazila",
+    "parent_id": 150,
+    "name_bn": "ডাসার",
+    "name_en": "Dasar",
+    "aliases": [
+      "Dasar",
+      "ডাসার"
+    ],
+    "search_text": "ডাসার dasar dasar ডাসার"
+  },
+  {
+    "id": 1495,
+    "level": "upazila",
+    "parent_id": 138,
+    "name_bn": "শায়েস্তাগঞ্জ",
+    "name_en": "Shayestaganj",
+    "aliases": [
+      "শায়েস্তাগঞ্জ",
+      "Shayestaganj"
+    ],
+    "search_text": "সাজ়েস্তাগঞ্জ shayestaganj সাজ়েস্তাগঞ্জ shayestaganj"
+  }
+]

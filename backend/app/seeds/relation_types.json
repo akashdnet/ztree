@@ -1,0 +1,322 @@
+[
+  {
+    "code": "parent",
+    "category": "family",
+    "label_bn": "পিতা/মাতা",
+    "label_en": "Parent",
+    "inverse_code": "child",
+    "is_symmetric": false,
+    "family_kind": "blood",
+    "sign": 1
+  },
+  {
+    "code": "child",
+    "category": "family",
+    "label_bn": "সন্তান",
+    "label_en": "Child",
+    "inverse_code": "parent",
+    "is_symmetric": false,
+    "family_kind": "blood",
+    "sign": 1
+  },
+  {
+    "code": "spouse",
+    "category": "family",
+    "label_bn": "স্বামী/স্ত্রী",
+    "label_en": "Spouse",
+    "inverse_code": "spouse",
+    "is_symmetric": true,
+    "family_kind": "marital",
+    "sign": 1
+  },
+  {
+    "code": "sibling",
+    "category": "family",
+    "label_bn": "ভাই/বোন",
+    "label_en": "Sibling",
+    "inverse_code": "sibling",
+    "is_symmetric": true,
+    "family_kind": "blood",
+    "sign": 1
+  },
+  {
+    "code": "grandparent",
+    "category": "family",
+    "label_bn": "দাদা/দাদি/নানা/নানি",
+    "label_en": "Grandparent",
+    "inverse_code": "grandchild",
+    "is_symmetric": false,
+    "family_kind": "blood",
+    "sign": 1
+  },
+  {
+    "code": "grandchild",
+    "category": "family",
+    "label_bn": "নাতি/নাতনি",
+    "label_en": "Grandchild",
+    "inverse_code": "grandparent",
+    "is_symmetric": false,
+    "family_kind": "blood",
+    "sign": 1
+  },
+  {
+    "code": "uncle_aunt",
+    "category": "family",
+    "label_bn": "চাচা/ফুফু/মামা/খালা",
+    "label_en": "Uncle/Aunt",
+    "inverse_code": "nephew_niece",
+    "is_symmetric": false,
+    "family_kind": "blood",
+    "sign": 1
+  },
+  {
+    "code": "nephew_niece",
+    "category": "family",
+    "label_bn": "ভাতিজা/ভাগনে/ভাতিজি/ভাগনি",
+    "label_en": "Nephew/Niece",
+    "inverse_code": "uncle_aunt",
+    "is_symmetric": false,
+    "family_kind": "blood",
+    "sign": 1
+  },
+  {
+    "code": "cousin",
+    "category": "family",
+    "label_bn": "চাচাতো/মামাতো/ফুফাতো/খালাতো ভাই-বোন",
+    "label_en": "Cousin",
+    "inverse_code": "cousin",
+    "is_symmetric": true,
+    "family_kind": "blood",
+    "sign": 1
+  },
+  {
+    "code": "parent_in_law",
+    "category": "family",
+    "label_bn": "শ্বশুর/শাশুড়ি",
+    "label_en": "Parent-in-law",
+    "inverse_code": "child_in_law",
+    "is_symmetric": false,
+    "family_kind": "marital",
+    "sign": 1
+  },
+  {
+    "code": "child_in_law",
+    "category": "family",
+    "label_bn": "জামাই/পুত্রবধূ",
+    "label_en": "Child-in-law",
+    "inverse_code": "parent_in_law",
+    "is_symmetric": false,
+    "family_kind": "marital",
+    "sign": 1
+  },
+  {
+    "code": "sibling_in_law",
+    "category": "family",
+    "label_bn": "ভায়রা/শ্যালক/ননদ/দেবর…",
+    "label_en": "Sibling-in-law",
+    "inverse_code": "sibling_in_law",
+    "is_symmetric": true,
+    "family_kind": "marital",
+    "sign": 1
+  },
+  {
+    "code": "other_relative",
+    "category": "family",
+    "label_bn": "অন্যান্য আত্মীয়",
+    "label_en": "Other relative",
+    "inverse_code": "other_relative",
+    "is_symmetric": true,
+    "family_kind": null,
+    "sign": 1
+  },
+  {
+    "code": "friend",
+    "category": "social",
+    "label_bn": "বন্ধু",
+    "label_en": "Friend",
+    "inverse_code": "friend",
+    "is_symmetric": true,
+    "family_kind": null,
+    "sign": 1
+  },
+  {
+    "code": "classmate",
+    "category": "social",
+    "label_bn": "সহপাঠী/ব্যাচমেট",
+    "label_en": "Classmate/Batchmate",
+    "inverse_code": "classmate",
+    "is_symmetric": true,
+    "family_kind": null,
+    "sign": 1
+  },
+  {
+    "code": "neighbor",
+    "category": "social",
+    "label_bn": "প্রতিবেশী",
+    "label_en": "Neighbor",
+    "inverse_code": "neighbor",
+    "is_symmetric": true,
+    "family_kind": null,
+    "sign": 1
+  },
+  {
+    "code": "acquaintance",
+    "category": "social",
+    "label_bn": "পরিচিত",
+    "label_en": "Acquaintance",
+    "inverse_code": "acquaintance",
+    "is_symmetric": true,
+    "family_kind": null,
+    "sign": 1
+  },
+  {
+    "code": "leader",
+    "category": "power",
+    "label_bn": "নেতা",
+    "label_en": "Leader",
+    "inverse_code": "follower",
+    "is_symmetric": false,
+    "family_kind": null,
+    "sign": 1
+  },
+  {
+    "code": "follower",
+    "category": "power",
+    "label_bn": "কর্মী/অনুসারী",
+    "label_en": "Follower",
+    "inverse_code": "leader",
+    "is_symmetric": false,
+    "family_kind": null,
+    "sign": 1
+  },
+  {
+    "code": "patron",
+    "category": "power",
+    "label_bn": "আশ্রয়দাতা",
+    "label_en": "Patron",
+    "inverse_code": "dependent",
+    "is_symmetric": false,
+    "family_kind": null,
+    "sign": 1
+  },
+  {
+    "code": "dependent",
+    "category": "power",
+    "label_bn": "আশ্রিত",
+    "label_en": "Dependent",
+    "inverse_code": "patron",
+    "is_symmetric": false,
+    "family_kind": null,
+    "sign": 1
+  },
+  {
+    "code": "boss",
+    "category": "power",
+    "label_bn": "বস",
+    "label_en": "Boss",
+    "inverse_code": "subordinate",
+    "is_symmetric": false,
+    "family_kind": null,
+    "sign": 1
+  },
+  {
+    "code": "subordinate",
+    "category": "power",
+    "label_bn": "অধস্তন/ডান হাত",
+    "label_en": "Subordinate",
+    "inverse_code": "boss",
+    "is_symmetric": false,
+    "family_kind": null,
+    "sign": 1
+  },
+  {
+    "code": "partner",
+    "category": "business",
+    "label_bn": "পার্টনার",
+    "label_en": "Partner",
+    "inverse_code": "partner",
+    "is_symmetric": true,
+    "family_kind": null,
+    "sign": 1
+  },
+  {
+    "code": "colleague",
+    "category": "business",
+    "label_bn": "সহকর্মী",
+    "label_en": "Colleague",
+    "inverse_code": "colleague",
+    "is_symmetric": true,
+    "family_kind": null,
+    "sign": 1
+  },
+  {
+    "code": "broker",
+    "category": "business",
+    "label_bn": "দালাল/ব্রোকার",
+    "label_en": "Broker",
+    "inverse_code": "client",
+    "is_symmetric": false,
+    "family_kind": null,
+    "sign": 1
+  },
+  {
+    "code": "client",
+    "category": "business",
+    "label_bn": "ক্লায়েন্ট",
+    "label_en": "Client",
+    "inverse_code": "broker",
+    "is_symmetric": false,
+    "family_kind": null,
+    "sign": 1
+  },
+  {
+    "code": "creditor",
+    "category": "business",
+    "label_bn": "পাওনাদার",
+    "label_en": "Creditor",
+    "inverse_code": "debtor",
+    "is_symmetric": false,
+    "family_kind": null,
+    "sign": 1
+  },
+  {
+    "code": "debtor",
+    "category": "business",
+    "label_bn": "দেনাদার",
+    "label_en": "Debtor",
+    "inverse_code": "creditor",
+    "is_symmetric": false,
+    "family_kind": null,
+    "sign": 1
+  },
+  {
+    "code": "rival",
+    "category": "conflict",
+    "label_bn": "প্রতিপক্ষ",
+    "label_en": "Rival",
+    "inverse_code": "rival",
+    "is_symmetric": true,
+    "family_kind": null,
+    "sign": -1
+  },
+  {
+    "code": "enemy",
+    "category": "conflict",
+    "label_bn": "শত্রু",
+    "label_en": "Enemy",
+    "inverse_code": "enemy",
+    "is_symmetric": true,
+    "family_kind": null,
+    "sign": -1
+  },
+  {
+    "code": "dispute",
+    "category": "conflict",
+    "label_bn": "দ্বন্দ্ব",
+    "label_en": "Dispute",
+    "inverse_code": "dispute",
+    "is_symmetric": true,
+    "family_kind": null,
+    "sign": -1
+  }
+]

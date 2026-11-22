@@ -6,6 +6,7 @@ from app.core.constants import PASSWORD_MIN_LENGTH
 from app.core.db import SessionLocal
 from app.core.security import hash_password
 from app.models.user import User
+from app.seeds.load import load_all_seeds
 
 
 def create_owner(username: str, password: str | None = None) -> None:
@@ -74,8 +75,9 @@ def reset_lockout(username: str | None = None) -> None:
 
 
 def seed_data() -> None:
-    """Placeholder for seeding reference data (populated in Phase 2)."""
-    print("Seed command executed (reference locations and relation catalog will be seeded in Phase 2).")
+    """Seed reference locations and relation catalog idempotently (§6.2)."""
+    counts = load_all_seeds()
+    print(f"Seeding completed successfully: {counts['locations']} locations, {counts['relation_types']} relation types.")
 
 
 def main() -> None:
