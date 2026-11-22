@@ -14,6 +14,8 @@ from app.core.deps import limiter
 from app.core.errors import register_error_handlers
 from app.routers import (
     auth,
+    group_links,
+    groups,
     institutions,
     locations,
     persons,
@@ -52,6 +54,10 @@ app.include_router(institutions.router)
 app.include_router(institutions.router, prefix="/api/v1")
 app.include_router(relationships.router)
 app.include_router(relationships.router, prefix="/api/v1")
+app.include_router(groups.router)
+app.include_router(groups.router, prefix="/api/v1")
+app.include_router(group_links.router)
+app.include_router(group_links.router, prefix="/api/v1")
 
 # Mount local media directory for avatars/photos (§3.6)
 local_media_dir = Path(settings.LOCAL_STORAGE_DIR).resolve()

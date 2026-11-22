@@ -1,3 +1,19 @@
+from app.schemas.group import (
+    GroupCreate,
+    GroupMemberCreate,
+    GroupMemberMoveRequest,
+    GroupMemberResponse,
+    GroupResponse,
+    GroupTreeResponse,
+    GroupUpdate,
+)
+from app.schemas.group_link import (
+    LINK_TYPE_LABELS,
+    GroupLinkCreate,
+    GroupLinkResponse,
+    GroupLinkType,
+    GroupLinkUpdate,
+)
 from app.schemas.institution import (
     InstitutionCreate,
     InstitutionPeopleResponse,
@@ -20,4 +36,16 @@ __all__ = [
     "PersonInstitutionResponse",
     "InstitutionPersonItem",
     "InstitutionPeopleResponse",
+    "GroupLinkType",
+    "LINK_TYPE_LABELS",
+    "GroupLinkCreate",
+    "GroupLinkUpdate",
+    "GroupLinkResponse",
+    "GroupCreate",
+    "GroupUpdate",
+    "GroupResponse",
+    "GroupTreeResponse",
+    "GroupMemberCreate",
+    "GroupMemberMoveRequest",
+    "GroupMemberResponse",
 ]
