@@ -1,7 +1,6 @@
 import React, { useState } from 'react';
 import { useInfiniteQuery } from '@tanstack/react-query';
 import { useTranslation } from 'react-i18next';
-import { useNavigate } from 'react-router-dom';
 import {
   UserPlus,
   Search,
@@ -14,13 +13,13 @@ import {
 import { apiFetch, type PersonResponse, type Schemas } from '../api/client';
 import { PersonCard } from '../components/persons/PersonCard';
 import { PersonFormModal } from '../components/persons/PersonFormModal';
+import { BulkImportWizard } from '../components/persons/BulkImportWizard';
 import { LocationPicker } from '../components/common/LocationPicker';
 
 type PersonListResponse = Schemas['PaginatedResponse_PersonResponse_'];
 
 export function PeoplePage(): React.ReactElement {
   const { t } = useTranslation();
-  const navigate = useNavigate();
 
   const [searchQuery, setSearchQuery] = useState('');
   const [debouncedQuery, setDebouncedQuery] = useState('');
@@ -30,6 +29,7 @@ export function PeoplePage(): React.ReactElement {
   const [upazilaId, setUpazilaId] = useState<number | null>(null);
 
   const [isNewModalOpen, setIsNewModalOpen] = useState(false);
+  const [isBulkImportOpen, setIsBulkImportOpen] = useState(false);
 
   // Debounce search query
   React.useEffect(() => {
@@ -98,7 +98,7 @@ export function PeoplePage(): React.ReactElement {
         <div className="flex items-center gap-2.5">
           <button
             type="button"
-            onClick={() => navigate('/search')}
+            onClick={() => setIsBulkImportOpen(true)}
             className="flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-xs font-semibold text-slate-700 shadow-sm hover:bg-slate-50 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-300 dark:hover:bg-slate-800 transition"
           >
             <FileSpreadsheet className="h-4 w-4 text-emerald-500" />
@@ -248,6 +248,13 @@ export function PeoplePage(): React.ReactElement {
         isOpen={isNewModalOpen}
         onClose={() => setIsNewModalOpen(false)}
         onSuccess={handlePersonCreated}
+      />
+
+      {/* Bulk Import Wizard */}
+      <BulkImportWizard
+        isOpen={isBulkImportOpen}
+        onClose={() => setIsBulkImportOpen(false)}
+        onSuccess={() => refetch()}
       />
     </div>
   );

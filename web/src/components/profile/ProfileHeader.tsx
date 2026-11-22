@@ -1,4 +1,4 @@
-import React, { useRef, useState } from 'react';
+import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import {
   MapPin,
@@ -12,6 +12,7 @@ import {
   Briefcase,
 } from 'lucide-react';
 import { apiFetch, type PersonResponse } from '../../api/client';
+import { PhotoUploadModal } from '../persons/PhotoUploadModal';
 
 interface ProfileHeaderProps {
   person: PersonResponse;
@@ -25,35 +26,10 @@ export function ProfileHeader({
   onReload,
 }: ProfileHeaderProps): React.ReactElement {
   const { t } = useTranslation();
-  const fileInputRef = useRef<HTMLInputElement>(null);
 
-  const [isUploadingPhoto, setIsUploadingPhoto] = useState(false);
+  const [isPhotoModalOpen, setIsPhotoModalOpen] = useState(false);
   const [isSettingSelf, setIsSettingSelf] = useState(false);
   const [headerError, setHeaderError] = useState<string | null>(null);
-
-  const handlePhotoUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
-    const file = e.target.files?.[0];
-    if (!file) return;
-
-    setHeaderError(null);
-    setIsUploadingPhoto(true);
-
-    const formData = new FormData();
-    formData.append('file', file);
-
-    try {
-      await apiFetch(`/api/v1/persons/${person.id}/photo`, {
-        method: 'POST',
-        body: formData,
-      });
-      onReload();
-    } catch (err: any) {
-      setHeaderError(err.message || 'ছবি আপলোড করতে ব্যর্থ হয়েছে');
-    } finally {
-      setIsUploadingPhoto(false);
-      if (fileInputRef.current) fileInputRef.current.value = '';
-    }
-  };
 
   const handleSetSelf = async () => {
     if (!confirm('আপনি কি এই ব্যক্তিকে আপনার নিজের নোড (Ego) হিসেবে নির্ধারণ করতে চান?')) {
@@ -109,27 +85,13 @@ export function ProfileHeader({
               </div>
             )}
 
-            {/* Hidden file input for photo */}
-            <input
-              type="file"
-              ref={fileInputRef}
-              accept="image/jpeg,image/png,image/webp"
-              onChange={handlePhotoUpload}
-              className="hidden"
-            />
-
             <button
               type="button"
-              onClick={() => fileInputRef.current?.click()}
-              disabled={isUploadingPhoto}
+              onClick={() => setIsPhotoModalOpen(true)}
               title={t('persons.upload_photo')}
               className="absolute -bottom-2 -right-2 flex h-8 w-8 items-center justify-center rounded-xl bg-white text-slate-700 shadow-md ring-1 ring-slate-200 hover:bg-slate-50 dark:bg-slate-900 dark:text-slate-200 dark:ring-slate-700 transition"
             >
-              {isUploadingPhoto ? (
-                <Loader2 className="h-4 w-4 animate-spin text-blue-600" />
-              ) : (
-                <Camera className="h-4 w-4" />
-              )}
+              <Camera className="h-4 w-4" />
             </button>
           </div>
 
@@ -219,6 +181,16 @@ export function ProfileHeader({
           </button>
         </div>
       </div>
+
+      {/* Photo Upload Modal */}
+      <PhotoUploadModal
+        isOpen={isPhotoModalOpen}
+        personId={person.id}
+        personName={person.full_name}
+        currentPhotoUrl={person.photo_url || person.photo_thumb_url}
+        onClose={() => setIsPhotoModalOpen(false)}
+        onSuccess={() => onReload()}
+      />
     </div>
   );
 }
