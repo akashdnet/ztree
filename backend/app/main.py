@@ -10,7 +10,7 @@ from starlette.responses import Response
 from app.core.config import get_settings
 from app.core.deps import limiter
 from app.core.errors import register_error_handlers
-from app.routers import auth, locations, relation_types
+from app.routers import auth, locations, relation_types, search
 
 settings = get_settings()
 
@@ -34,6 +34,8 @@ app.include_router(locations.router)
 app.include_router(locations.router, prefix="/api/v1")
 app.include_router(relation_types.router)
 app.include_router(relation_types.router, prefix="/api/v1")
+app.include_router(search.router)
+app.include_router(search.router, prefix="/api/v1")
 
 # CORS setup
 app.add_middleware(
