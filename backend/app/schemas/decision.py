@@ -70,3 +70,41 @@ class ConflictSimulationResponse(DecisionBaseResponse):
     silver_lining: list[SilverLiningOpponent]
     summary_en: str
     summary_bn: str
+
+
+class AllianceSimulationRequest(BaseModel):
+    target_id: uuid.UUID
+
+
+class AllianceGainItem(BaseModel):
+    person: DecisionPersonInfo
+    tie_to_target: float
+    closeness_to_owner: float
+    influence_score: float
+    has_business_power_edge: bool
+    gain_score: float
+    reason: str
+
+
+class AllianceLossItem(BaseModel):
+    person: DecisionPersonInfo
+    target_conflict_person: DecisionPersonInfo
+    is_direct_target_conflict: bool
+    conflict_strength: int
+    closeness_to_owner: float
+    loss_score: float
+    reason: str
+
+
+class AllianceSimulationResponse(DecisionBaseResponse):
+    target: DecisionPersonInfo
+    gains: list[AllianceGainItem]
+    gain_sum: float
+    losses: list[AllianceLossItem]
+    loss_sum: float
+    net: float
+    net_normalized: float
+    net_label: str = "indicative only"
+    summary_en: str
+    summary_bn: str
+
