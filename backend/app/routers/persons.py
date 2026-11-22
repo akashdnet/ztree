@@ -10,9 +10,11 @@ from app.core.db import get_db
 from app.core.deps import get_current_user
 from app.core.errors import AppException, BadRequestError, NotFoundError, ValidationError
 from app.core.pagination import PaginatedResponse, decode_cursor, encode_cursor
+from app.graph.store import GraphStore, get_graph
 from app.models.person import Person
 from app.models.relation_type import RelationType
 from app.models.user import User
+from app.schemas.intel import MergeRequest, MergeResponse
 from app.schemas.person import (
     BulkImportCommitRequest,
     BulkImportCommitResponse,
@@ -43,6 +45,7 @@ from app.services.persons import (
     soft_delete_person,
     update_person,
 )
+from app.services.intel.duplicates import merge_persons
 from app.services.relationships import create_relationship
 from app.utils.bn_text import search_key
 from app.utils.phone import normalize_phone
@@ -336,3 +339,20 @@ def delete_photo_endpoint(
     person = get_person_by_id(person_id, db)
     delete_person_photo(person, db)
     return Response(status_code=status.HTTP_204_NO_CONTENT)
+
+
+@router.post("/{person_id}/merge", response_model=MergeResponse)
+def merge_persons_endpoint(
+    person_id: uuid.UUID,
+    payload: MergeRequest,
+    db: Session = Depends(get_db),
+    graph: GraphStore = Depends(get_graph),
+    current_user: User = Depends(get_current_user),
+) -> MergeResponse:
+    """Merge secondary person into primary person (§12.2.4, T11.3)."""
+    return merge_persons(
+        primary_id=person_id,
+        secondary_id=payload.secondary_id,
+        db=db,
+        store=graph,
+    )

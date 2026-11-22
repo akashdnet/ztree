@@ -7,9 +7,14 @@ from app.core.db import get_db
 from app.core.deps import get_current_user, limiter
 from app.graph.store import GraphStore, get_graph
 from app.models.user import User
-from app.schemas.intel import AlertsResponse, StressClusterResponse
+from app.schemas.intel import (
+    AlertsResponse,
+    DuplicateCandidatesResponse,
+    StressClusterResponse,
+)
 from app.services.intel.alerts import compute_alerts
 from app.services.intel.clusters import compute_stress_clusters
+from app.services.intel.duplicates import find_duplicate_candidates
 
 router = APIRouter(prefix="/intel", tags=["intel"])
 
@@ -36,3 +41,15 @@ def get_stress_clusters_endpoint(
 ) -> StressClusterResponse:
     """Retrieve stress clusters over strained and conflict edges with severity scoring (§12.3.7)."""
     return compute_stress_clusters(store=graph, db=db)
+
+
+@router.get("/duplicates", response_model=DuplicateCandidatesResponse)
+@limiter.limit("30/minute")
+def get_duplicate_candidates_endpoint(
+    request: Request,
+    db: Session = Depends(get_db),
+    graph: GraphStore = Depends(get_graph),
+    current_user: User = Depends(get_current_user),
+) -> DuplicateCandidatesResponse:
+    """Retrieve potential duplicate profile candidates for merging (§12.2.4)."""
+    return find_duplicate_candidates(db=db, store=graph)

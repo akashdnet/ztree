@@ -1,5 +1,6 @@
 """Pydantic schemas for Intel, Alerts, Behavioral Metrics, and Dossier (§12)."""
 
+import uuid
 from typing import Any
 from pydantic import BaseModel, Field
 
@@ -71,6 +72,36 @@ class StressClusterItem(BaseModel):
 class StressClusterResponse(BaseModel):
     clusters: list[StressClusterItem]
     total_clusters: int
+
+
+class DuplicatePairReason(BaseModel):
+    code: str
+    label: str
+    detail: str | None = None
+
+
+class DuplicateCandidatePair(BaseModel):
+    key: str
+    person_a: AlertPersonInfo
+    person_b: AlertPersonInfo
+    score: float
+    reasons: list[DuplicatePairReason]
+
+
+class DuplicateCandidatesResponse(BaseModel):
+    items: list[DuplicateCandidatePair]
+    total: int
+
+
+class MergeRequest(BaseModel):
+    secondary_id: uuid.UUID
+
+
+class MergeResponse(BaseModel):
+    primary_id: uuid.UUID
+    secondary_id: uuid.UUID
+    status: str = "merged"
+    message: str
 
 
 class AlertsResponse(BaseModel):
