@@ -1,5 +1,6 @@
 import json
 from pathlib import Path
+
 from sqlalchemy.dialects.postgresql import insert
 from sqlalchemy.orm import Session
 

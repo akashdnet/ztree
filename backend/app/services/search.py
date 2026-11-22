@@ -1,5 +1,5 @@
 from typing import Any
-from sqlalchemy import text
+
 from sqlalchemy.orm import Session
 
 from app.core.constants import (
