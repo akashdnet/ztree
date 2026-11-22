@@ -1,5 +1,7 @@
 """Intel, Alerts, and Decision Support router (§12)."""
 
+import uuid
+
 from fastapi import APIRouter, Depends, Request
 from sqlalchemy.orm import Session
 
@@ -10,9 +12,11 @@ from app.models.user import User
 from app.schemas.intel import (
     AlertsResponse,
     DuplicateCandidatesResponse,
+    PersonBehavioralMetricsResponse,
     StressClusterResponse,
 )
 from app.services.intel.alerts import compute_alerts
+from app.services.intel.behavioral import compute_person_metrics
 from app.services.intel.clusters import compute_stress_clusters
 from app.services.intel.duplicates import find_duplicate_candidates
 
@@ -53,3 +57,16 @@ def get_duplicate_candidates_endpoint(
 ) -> DuplicateCandidatesResponse:
     """Retrieve potential duplicate profile candidates for merging (§12.2.4)."""
     return find_duplicate_candidates(db=db, store=graph)
+
+
+@router.get("/person/{person_id}/metrics", response_model=PersonBehavioralMetricsResponse)
+@limiter.limit("30/minute")
+def get_person_metrics_endpoint(
+    person_id: uuid.UUID,
+    request: Request,
+    db: Session = Depends(get_db),
+    graph: GraphStore = Depends(get_graph),
+    current_user: User = Depends(get_current_user),
+) -> PersonBehavioralMetricsResponse:
+    """Retrieve behavioral metrics for a person (§12.3)."""
+    return compute_person_metrics(person_id=person_id, db=db, store=graph)

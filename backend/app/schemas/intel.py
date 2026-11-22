@@ -104,6 +104,25 @@ class MergeResponse(BaseModel):
     message: str
 
 
+class MetricItem(BaseModel):
+    value: float | None = None
+    label: str | None = None
+    n: int
+    confidence: str  # "low" | "medium" | "high"
+    explanation: str
+    evidence: list[dict[str, Any]] = Field(default_factory=list)
+
+
+class PersonBehavioralMetricsResponse(BaseModel):
+    person_id: uuid.UUID
+    reliability: MetricItem
+    loyalty_volatility: MetricItem
+    conflict_proneness: MetricItem
+    unstable_triangles: MetricItem
+    defection_signal: MetricItem
+    influence_velocity: MetricItem
+
+
 class AlertsResponse(BaseModel):
     double_agents: list[DoubleAgentAlert]
     opponent_risks: list[OpponentCircleRiskAlert]
