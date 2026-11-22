@@ -324,6 +324,17 @@ def soft_delete_person(person_id: uuid.UUID, db: Session) -> Person:
         synchronize_session="fetch",
     )
 
+    # Cascade soft-delete to notes targeting this person (§8.4)
+    from app.models.note import Note
+
+    db.query(Note).filter(
+        Note.person_id == person_id,
+        Note.deleted_at.is_(None),
+    ).update(
+        {"deleted_at": now, "updated_at": now},
+        synchronize_session="fetch",
+    )
+
     db.commit()
     return person
 
@@ -410,6 +421,17 @@ def restore_person(person_id: uuid.UUID, db: Session) -> Person:
         if group:
             gm.deleted_at = None
             gm.updated_at = now
+
+    # Reverse cascade for notes targeting this person deleted at the same timestamp (§8.4)
+    from app.models.note import Note
+
+    db.query(Note).filter(
+        Note.person_id == person_id,
+        Note.deleted_at == deleted_timestamp,
+    ).update(
+        {"deleted_at": None, "updated_at": now},
+        synchronize_session="fetch",
+    )
 
     db.commit()
     db.refresh(person)
