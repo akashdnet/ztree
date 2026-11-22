@@ -159,3 +159,34 @@ class SyncActivityPair(BaseModel):
 class TimePatternsResponse(BaseModel):
     person_patterns: list[PersonTimePattern] = Field(default_factory=list)
     sync_activity_pairs: list[SyncActivityPair] = Field(default_factory=list)
+
+
+class DossierEvidence(BaseModel):
+    kind: str  # "relationship" | "note" | "metric" | "person" | "institution" | "alert" | "group"
+    id: str | None = None
+    snippet: str | None = None
+    metadata: dict[str, Any] = Field(default_factory=dict)
+
+
+class DossierStatement(BaseModel):
+    key: str
+    text_en: str
+    text_bn: str
+    evidence: list[DossierEvidence] = Field(default_factory=list)
+
+
+class DossierSection(BaseModel):
+    key: str
+    title_en: str
+    title_bn: str
+    statements: list[DossierStatement] = Field(default_factory=list)
+
+
+class DossierResponse(BaseModel):
+    person_id: uuid.UUID
+    person_name: str
+    algo_version: int
+    input_hash: str
+    generated_at: str
+    from_cache: bool = False
+    sections: list[DossierSection] = Field(default_factory=list)

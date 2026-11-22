@@ -1,3 +1,4 @@
+from app.models.dossier import DossierCache
 from app.models.group import FamilyGroup, GroupLink, GroupMember
 from app.models.institution import Institution, PersonInstitution
 from app.models.location import Location
@@ -27,4 +28,5 @@ __all__ = [
     "Note",
     "NoteMention",
     "SuggestionDismissal",
+    "DossierCache",
 ]

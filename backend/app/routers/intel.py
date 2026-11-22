@@ -11,6 +11,7 @@ from app.graph.store import GraphStore, get_graph
 from app.models.user import User
 from app.schemas.intel import (
     AlertsResponse,
+    DossierResponse,
     DuplicateCandidatesResponse,
     PersonBehavioralMetricsResponse,
     StressClusterResponse,
@@ -19,6 +20,7 @@ from app.schemas.intel import (
 from app.services.intel.alerts import compute_alerts
 from app.services.intel.behavioral import compute_person_metrics
 from app.services.intel.clusters import compute_stress_clusters
+from app.services.intel.dossier import get_or_generate_dossier
 from app.services.intel.duplicates import find_duplicate_candidates
 from app.services.intel.time_patterns import compute_time_patterns
 
@@ -85,3 +87,29 @@ def get_time_patterns_endpoint(
 ) -> TimePatternsResponse:
     """Retrieve time patterns and synchronous activity detection (§12.4)."""
     return compute_time_patterns(db=db, store=graph, person_id=person_id)
+
+
+@router.get("/dossier/{person_id}", response_model=DossierResponse)
+@limiter.limit("30/minute")
+def get_dossier_endpoint(
+    person_id: uuid.UUID,
+    request: Request,
+    db: Session = Depends(get_db),
+    graph: GraphStore = Depends(get_graph),
+    current_user: User = Depends(get_current_user),
+) -> DossierResponse:
+    """Retrieve or generate evidence-backed dossier for a person (§12.5)."""
+    return get_or_generate_dossier(person_id=person_id, db=db, store=graph, force_regenerate=False)
+
+
+@router.post("/dossier/{person_id}/regenerate", response_model=DossierResponse)
+@limiter.limit("10/minute")
+def regenerate_dossier_endpoint(
+    person_id: uuid.UUID,
+    request: Request,
+    db: Session = Depends(get_db),
+    graph: GraphStore = Depends(get_graph),
+    current_user: User = Depends(get_current_user),
+) -> DossierResponse:
+    """Force re-generate and update dossier cache for a person (§12.5)."""
+    return get_or_generate_dossier(person_id=person_id, db=db, store=graph, force_regenerate=True)
