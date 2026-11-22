@@ -1,0 +1,21 @@
+{
+  "app": {
+    "title": "Personal Graph",
+    "subtitle": "Personal Intelligence & Decision Graph",
+    "system_status": "System Status",
+    "api_connected": "API Connected",
+    "api_error": "API Connection Failed",
+    "db_status": "Database Status",
+    "version": "Version",
+    "checking": "Checking..."
+  },
+  "nav": {
+    "feed": "Feed",
+    "people": "People",
+    "graph": "Graph",
+    "groups": "Groups",
+    "institutions": "Institutions",
+    "decision": "Decision Lab",
+    "settings": "Settings"
+  }
+}
