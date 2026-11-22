@@ -26,6 +26,11 @@ class NotFoundError(AppException):
         super().__init__(status.HTTP_404_NOT_FOUND, code, message, details)
 
 
+class BadRequestError(AppException):
+    def __init__(self, message: str = "Bad request", code: str = "bad_request", details: dict[str, Any] | None = None) -> None:
+        super().__init__(status.HTTP_400_BAD_REQUEST, code, message, details)
+
+
 class ConflictError(AppException):
     def __init__(self, message: str = "Conflict occurred", code: str = "conflict", details: dict[str, Any] | None = None) -> None:
         super().__init__(status.HTTP_409_CONFLICT, code, message, details)
@@ -33,7 +38,7 @@ class ConflictError(AppException):
 
 class ValidationError(AppException):
     def __init__(self, message: str = "Validation error", code: str = "validation_error", details: dict[str, Any] | None = None) -> None:
-        super().__init__(status.HTTP_422_UNPROCESSABLE_ENTITY, code, message, details)
+        super().__init__(status.HTTP_422_UNPROCESSABLE_CONTENT, code, message, details)
 
 
 class AuthenticationError(AppException):
@@ -77,7 +82,7 @@ def register_error_handlers(app: FastAPI) -> None:
     @app.exception_handler(RequestValidationError)
     async def validation_exception_handler(_: Request, exc: RequestValidationError) -> JSONResponse:
         return format_error_response(
-            status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
+            status_code=status.HTTP_422_UNPROCESSABLE_CONTENT,
             code="validation_error",
             message="Invalid request data",
             details={"errors": exc.errors()},

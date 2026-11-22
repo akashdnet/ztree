@@ -1,4 +1,5 @@
 import uuid
+
 from sqlalchemy import (
     Boolean,
     CheckConstraint,
@@ -102,3 +103,15 @@ class Person(Base, SyncMixin):
     division = relationship("Location", foreign_keys=[division_id])
     district = relationship("Location", foreign_keys=[district_id])
     upazila = relationship("Location", foreign_keys=[upazila_id])
+
+    @property
+    def division_name(self) -> str | None:
+        return self.division.name_bn if self.division else None
+
+    @property
+    def district_name(self) -> str | None:
+        return self.district.name_bn if self.district else None
+
+    @property
+    def upazila_name(self) -> str | None:
+        return self.upazila.name_bn if self.upazila else None

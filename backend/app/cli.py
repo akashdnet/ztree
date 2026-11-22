@@ -5,8 +5,11 @@ import sys
 from app.core.constants import PASSWORD_MIN_LENGTH
 from app.core.db import SessionLocal
 from app.core.security import hash_password
+from app.models.person import Person
 from app.models.user import User
+from app.schemas.person import PersonCreate
 from app.seeds.load import load_all_seeds
+from app.services.persons import create_person
 
 
 def create_owner(username: str, password: str | None = None) -> None:
@@ -46,6 +49,13 @@ def create_owner(username: str, password: str | None = None) -> None:
         db.add(user)
         db.commit()
         db.refresh(user)
+
+        # First run: create Ego person (is_self=True, name = username by default) (§8.1, T3.3)
+        ego = db.query(Person).filter(Person.is_self.is_(True), Person.deleted_at.is_(None)).first()
+        if not ego:
+            ego = create_person(PersonCreate(full_name=username, is_self=True), db)
+            print(f"Created Ego node (person) for owner: {ego.id}")
+
         print(f"Owner account '{username}' successfully created with ID: {user.id}")
 
     finally:
