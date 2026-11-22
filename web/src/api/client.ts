@@ -29,6 +29,68 @@ export interface RelationTypeItem {
   description_bn?: string;
 }
 
+export interface GraphNode {
+  id: string;
+  label: string;
+  category: string | null;
+  is_ego: boolean;
+  photo_thumb_key: string | null;
+  photo_thumb_url: string | null;
+  occupation: string | null;
+}
+
+export interface GraphEdge {
+  source: string;
+  target: string;
+  weight: number;
+  category: string;
+  status: string;
+  strength: number;
+  type_code: string;
+  label: string | null;
+  rel_id: string | null;
+}
+
+export interface EgoGraphResponse {
+  nodes: GraphNode[];
+  edges: GraphEdge[];
+  truncated: boolean;
+  center_id: string;
+}
+
+export interface ExpandResponse {
+  nodes: GraphNode[];
+  edges: GraphEdge[];
+}
+
+export interface PathResponse {
+  path_nodes: GraphNode[];
+  path_edges: GraphEdge[];
+  total_weight: number;
+  found: boolean;
+  mode: string;
+}
+
+export interface FamilyMember {
+  id: string;
+  full_name: string;
+  role_label: string | null;
+  photo_thumb_key: string | null;
+  photo_thumb_url: string | null;
+}
+
+export interface FamilyGroupNode {
+  id: string;
+  name: string;
+  kind: string;
+  members: FamilyMember[];
+  children: FamilyGroupNode[];
+}
+
+export interface FamilyGraphResponse {
+  root: FamilyGroupNode;
+}
+
 const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || '';
 
 let accessToken: string | null = null;
