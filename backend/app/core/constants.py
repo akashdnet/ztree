@@ -14,6 +14,13 @@ ACCESS_TOKEN_EXPIRE_MINUTES = 15
 REFRESH_TOKEN_EXPIRE_DAYS = 30
 PRESIGNED_URL_EXPIRY_HOURS = 6
 
+# Photo Upload Limits & Encoding (§8.1, §17.1)
+PHOTO_MAX_BYTES = 5 * 1024 * 1024  # 5 MB
+PHOTO_ALLOWED_TYPES = {"image/jpeg", "image/png", "image/webp"}
+PHOTO_MAX_SIZE_PX = 512
+PHOTO_THUMB_SIZE_PX = 128
+PHOTO_WEBP_QUALITY = 75
+
 # ==============================================================================
 # 2. Pagination & Bulk Limits (§3.3, §15)
 # ==============================================================================
@@ -28,6 +35,7 @@ DUP_WEIGHT_NAME = 0.60
 DUP_WEIGHT_UPAZILA = 0.20
 DUP_WEIGHT_VILLAGE = 0.15
 DUP_WEIGHT_BIRTH_YEAR = 0.05
+DUP_WEIGHT_AGE = 0.05
 DUP_BIRTH_YEAR_MAX_DIFF = 3
 DUP_NAME_SIM_THRESHOLD = 0.50
 DUP_OVERALL_SCORE_THRESHOLD = 0.55
