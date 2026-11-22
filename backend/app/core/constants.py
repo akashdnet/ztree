@@ -168,6 +168,12 @@ DEFECTION_THRESHOLD_SCORE = 5.0
 INFLUENCE_VELOCITY_RISING_THRESHOLD = 0.15
 INFLUENCE_VELOCITY_FALLING_THRESHOLD = -0.15
 
+# Time-Pattern Analysis (§12.4)
+TIME_PATTERN_MIN_NOTES = 8
+SYNC_ACTIVITY_MIN_DAYS = 4
+SYNC_ACTIVITY_JACCARD_THRESHOLD = 0.5
+SYNC_ACTIVITY_MIN_SHARED = 3
+
 # ==============================================================================
 # 9. Decision Engine (§13.1 - §13.4)
 # ==============================================================================

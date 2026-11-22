@@ -128,3 +128,34 @@ class AlertsResponse(BaseModel):
     opponent_risks: list[OpponentCircleRiskAlert]
     auto_clusters: list[AutoClusterAlert] = Field(default_factory=list)
     total_alerts: int
+
+
+class PersonTimePattern(BaseModel):
+    person_id: uuid.UUID
+    person_name: str
+    total_notes: int
+    peak_month: int | None = None
+    peak_month_name: str | None = None
+    peak_month_name_bn: str | None = None
+    peak_weekday: int | None = None
+    peak_weekday_name: str | None = None
+    peak_weekday_name_bn: str | None = None
+    notes_by_month: dict[int, int] = Field(default_factory=dict)
+    notes_by_weekday: dict[int, int] = Field(default_factory=dict)
+    has_sufficient_data: bool = False
+
+
+class SyncActivityPair(BaseModel):
+    person_a: AlertPersonInfo
+    person_b: AlertPersonInfo
+    days_a_count: int
+    days_b_count: int
+    shared_days_count: int
+    jaccard: float
+    score: float
+    shared_dates: list[str] = Field(default_factory=list)
+
+
+class TimePatternsResponse(BaseModel):
+    person_patterns: list[PersonTimePattern] = Field(default_factory=list)
+    sync_activity_pairs: list[SyncActivityPair] = Field(default_factory=list)
