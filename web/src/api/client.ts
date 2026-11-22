@@ -700,3 +700,47 @@ export async function apiFetch<T>(
 
   return response.json();
 }
+
+export interface BackupRestoreResponse {
+  status: string;
+  mode: string;
+  rows_restored: number;
+  tables: Record<string, number>;
+  restored_at: string;
+}
+
+export const backupApi = {
+  exportBackup: async (password: string): Promise<Blob> => {
+    const url = `${API_BASE_URL}/api/v1/backup/export`;
+    const token = authStorage.getAccessToken();
+    const headers: Record<string, string> = {
+      'Content-Type': 'application/json',
+    };
+    if (token) {
+      headers['Authorization'] = `Bearer ${token}`;
+    }
+    const res = await fetch(url, {
+      method: 'POST',
+      headers,
+      body: JSON.stringify({ password }),
+    });
+    if (!res.ok) {
+      let errorMsg = 'Failed to export backup';
+      try {
+        const errJson = await res.json();
+        errorMsg = errJson.detail || errJson.message || errorMsg;
+      } catch {
+        // default
+      }
+      throw new Error(errorMsg);
+    }
+    return res.blob();
+  },
+  restoreBackup: async (formData: FormData): Promise<BackupRestoreResponse> => {
+    return apiFetch<BackupRestoreResponse>('/api/v1/backup/restore', {
+      method: 'POST',
+      body: formData,
+    });
+  },
+};
+

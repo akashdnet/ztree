@@ -17,8 +17,13 @@ import {
   Lock,
   RefreshCw,
   UserCheck,
+  Database,
+  Download,
+  Upload,
+  AlertTriangle,
+  FileArchive,
 } from 'lucide-react';
-import { apiFetch, type UserResponse } from '../api/client';
+import { apiFetch, backupApi, type BackupRestoreResponse, type UserResponse } from '../api/client';
 import { useAuthStore } from '../stores/authStore';
 import { useThemeStore } from '../stores/themeStore';
 
@@ -60,6 +65,132 @@ export function SettingsPage(): React.ReactElement {
   const [disablePassword, setDisablePassword] = useState('');
   const [disableLoading, setDisableLoading] = useState(false);
   const [disableError, setDisableError] = useState<string | null>(null);
+
+  // Backup & Restore state
+  const [backupTab, setBackupTab] = useState<'export' | 'restore'>('export');
+
+  // Export state
+  const [exportPassword, setExportPassword] = useState('');
+  const [exportPasswordConfirm, setExportPasswordConfirm] = useState('');
+  const [exportLoading, setExportLoading] = useState(false);
+  const [exportError, setExportError] = useState<string | null>(null);
+  const [exportSuccess, setExportSuccess] = useState<string | null>(null);
+
+  // Restore state
+  const [restoreFile, setRestoreFile] = useState<File | null>(null);
+  const [restorePassword, setRestorePassword] = useState('');
+  const [restoreOwnerPassword, setRestoreOwnerPassword] = useState('');
+  const [restoreMode, setRestoreMode] = useState<'merge' | 'replace'>('merge');
+  const [showReplaceModal, setShowReplaceModal] = useState(false);
+  const [restoreLoading, setRestoreLoading] = useState(false);
+  const [restoreError, setRestoreError] = useState<string | null>(null);
+  const [restoreResult, setRestoreResult] = useState<BackupRestoreResponse | null>(null);
+
+  const handleExportBackup = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setExportError(null);
+    setExportSuccess(null);
+
+    if (exportPassword.length < 12) {
+      setExportError(t('settings.backup_password_min_length'));
+      return;
+    }
+
+    if (exportPassword !== exportPasswordConfirm) {
+      setExportError(t('settings.password_mismatch'));
+      return;
+    }
+
+    setExportLoading(true);
+    try {
+      const blob = await backupApi.exportBackup(exportPassword);
+      const url = window.URL.createObjectURL(blob);
+      const now = new Date();
+      const pad = (n: number) => n.toString().padStart(2, '0');
+      const ts = `${now.getFullYear()}${pad(now.getMonth() + 1)}${pad(now.getDate())}-${pad(now.getHours())}${pad(now.getMinutes())}`;
+      const filename = `personal-graph-${ts}.pgb`;
+
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      window.URL.revokeObjectURL(url);
+
+      setExportSuccess(t('settings.export_success'));
+      setExportPassword('');
+      setExportPasswordConfirm('');
+    } catch (err: unknown) {
+      const msg = err instanceof Error ? err.message : t('common.error');
+      setExportError(msg);
+    } finally {
+      setExportLoading(false);
+    }
+  };
+
+  const executeRestore = async () => {
+    if (!restoreFile) {
+      setRestoreError(t('settings.select_backup_file'));
+      return;
+    }
+    if (!restorePassword) {
+      setRestoreError(t('settings.backup_decrypt_password'));
+      return;
+    }
+    if (!restoreOwnerPassword) {
+      setRestoreError(t('settings.owner_confirm_password'));
+      return;
+    }
+
+    setRestoreLoading(true);
+    setRestoreError(null);
+    setRestoreResult(null);
+
+    try {
+      const formData = new FormData();
+      formData.append('file', restoreFile);
+      formData.append('password', restorePassword);
+      formData.append('owner_password', restoreOwnerPassword);
+      formData.append('mode', restoreMode);
+
+      const res = await backupApi.restoreBackup(formData);
+      setRestoreResult(res);
+      setRestorePassword('');
+      setRestoreOwnerPassword('');
+      setShowReplaceModal(false);
+    } catch (err: unknown) {
+      const msg = err instanceof Error ? err.message : t('common.error');
+      setRestoreError(msg);
+    } finally {
+      setRestoreLoading(false);
+    }
+  };
+
+  const handleRestoreSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    setRestoreError(null);
+
+    if (!restoreFile) {
+      setRestoreError(t('settings.select_backup_file'));
+      return;
+    }
+    if (restorePassword.length < 1) {
+      setRestoreError(t('settings.backup_decrypt_password'));
+      return;
+    }
+    if (restoreOwnerPassword.length < 1) {
+      setRestoreError(t('settings.owner_confirm_password'));
+      return;
+    }
+
+    if (restoreMode === 'replace') {
+      setShowReplaceModal(true);
+      return;
+    }
+
+    executeRestore();
+  };
 
   // Health status query
   const {
@@ -611,6 +742,320 @@ export function SettingsPage(): React.ReactElement {
             {passwordLoading ? t('common.loading') : t('settings.change_password')}
           </button>
         </form>
+      </div>
+
+      {/* Backup & Restore (§14.2) */}
+      <div className="bg-white dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700 p-6 shadow-sm">
+        <div className="flex items-center gap-3 mb-6">
+          <div className="p-2 bg-emerald-50 dark:bg-emerald-950/60 rounded-lg text-emerald-600 dark:text-emerald-400">
+            <Database className="w-5 h-5" />
+          </div>
+          <div>
+            <h2 className="text-lg font-semibold text-slate-900 dark:text-white">
+              {t('settings.backup_restore_title')}
+            </h2>
+            <p className="text-xs text-slate-500 dark:text-slate-400">
+              {t('settings.backup_restore_desc')}
+            </p>
+          </div>
+        </div>
+
+        {/* Tab switch */}
+        <div className="flex border-b border-slate-200 dark:border-slate-700 mb-6">
+          <button
+            type="button"
+            onClick={() => setBackupTab('export')}
+            className={`flex items-center gap-2 px-4 py-2 text-sm font-medium border-b-2 transition-colors ${
+              backupTab === 'export'
+                ? 'border-emerald-600 text-emerald-600 dark:text-emerald-400 dark:border-emerald-400'
+                : 'border-transparent text-slate-500 hover:text-slate-700 dark:text-slate-400 dark:hover:text-slate-200'
+            }`}
+          >
+            <Download className="w-4 h-4" />
+            {t('settings.export_title')}
+          </button>
+          <button
+            type="button"
+            onClick={() => setBackupTab('restore')}
+            className={`flex items-center gap-2 px-4 py-2 text-sm font-medium border-b-2 transition-colors ${
+              backupTab === 'restore'
+                ? 'border-emerald-600 text-emerald-600 dark:text-emerald-400 dark:border-emerald-400'
+                : 'border-transparent text-slate-500 hover:text-slate-700 dark:text-slate-400 dark:hover:text-slate-200'
+            }`}
+          >
+            <Upload className="w-4 h-4" />
+            {t('settings.restore_title')}
+          </button>
+        </div>
+
+        {/* Export Tab */}
+        {backupTab === 'export' && (
+          <div>
+            <p className="text-sm text-slate-600 dark:text-slate-300 mb-4">
+              {t('settings.export_desc')}
+            </p>
+
+            {exportSuccess && (
+              <div className="mb-4 p-3 bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 rounded-lg flex items-center gap-2 text-sm text-emerald-800 dark:text-emerald-300">
+                <CheckCircle2 className="w-4 h-4 flex-shrink-0" />
+                <span>{exportSuccess}</span>
+              </div>
+            )}
+
+            {exportError && (
+              <div className="mb-4 p-3 bg-red-50 dark:bg-red-950/40 border border-red-200 dark:border-red-800 rounded-lg flex items-center gap-2 text-sm text-red-800 dark:text-red-300">
+                <AlertCircle className="w-4 h-4 flex-shrink-0" />
+                <span>{exportError}</span>
+              </div>
+            )}
+
+            <form onSubmit={handleExportBackup} className="space-y-4 max-w-md">
+              <div>
+                <label className="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1">
+                  {t('settings.backup_password')}
+                </label>
+                <input
+                  type="password"
+                  data-testid="export-password-input"
+                  placeholder="••••••••••••"
+                  value={exportPassword}
+                  onChange={(e) => setExportPassword(e.target.value)}
+                  className="w-full px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-emerald-500 text-sm"
+                  required
+                />
+              </div>
+
+              <div>
+                <label className="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1">
+                  {t('settings.backup_password_confirm')}
+                </label>
+                <input
+                  type="password"
+                  data-testid="export-password-confirm-input"
+                  placeholder="••••••••••••"
+                  value={exportPasswordConfirm}
+                  onChange={(e) => setExportPasswordConfirm(e.target.value)}
+                  className="w-full px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-emerald-500 text-sm"
+                  required
+                />
+              </div>
+
+              <button
+                type="submit"
+                disabled={exportLoading}
+                className="flex items-center gap-2 px-4 py-2 text-sm font-medium text-white bg-emerald-600 hover:bg-emerald-700 rounded-lg shadow-sm transition-colors disabled:opacity-50"
+              >
+                <Download className="w-4 h-4" />
+                {exportLoading ? t('settings.exporting') : t('settings.export_btn')}
+              </button>
+            </form>
+          </div>
+        )}
+
+        {/* Restore Tab */}
+        {backupTab === 'restore' && (
+          <div>
+            <p className="text-sm text-slate-600 dark:text-slate-300 mb-4">
+              {t('settings.restore_desc')}
+            </p>
+
+            {restoreResult && (
+              <div className="mb-6 p-4 bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 rounded-lg space-y-2 text-sm text-emerald-800 dark:text-emerald-300">
+                <div className="flex items-center gap-2 font-medium">
+                  <CheckCircle2 className="w-5 h-5 flex-shrink-0" />
+                  <span>{t('settings.restore_success')}</span>
+                </div>
+                <div className="text-xs space-y-1 pl-7">
+                  <p>
+                    <span className="font-semibold">{t('settings.restore_result_rows')}:</span>{' '}
+                    {restoreResult.rows_restored}
+                  </p>
+                  <p>
+                    <span className="font-semibold">{t('settings.restore_result_mode')}:</span>{' '}
+                    {restoreResult.mode}
+                  </p>
+                  <div className="mt-2">
+                    <span className="font-semibold">{t('settings.restore_table_breakdown')}</span>
+                    <ul className="list-disc pl-4 mt-1 grid grid-cols-2 gap-x-4 gap-y-0.5">
+                      {Object.entries(restoreResult.tables).map(([tbl, count]) => (
+                        <li key={tbl}>
+                          {tbl}: {count}
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                </div>
+              </div>
+            )}
+
+            {restoreError && (
+              <div className="mb-4 p-3 bg-red-50 dark:bg-red-950/40 border border-red-200 dark:border-red-800 rounded-lg flex items-center gap-2 text-sm text-red-800 dark:text-red-300">
+                <AlertCircle className="w-4 h-4 flex-shrink-0" />
+                <span>{restoreError}</span>
+              </div>
+            )}
+
+            <form onSubmit={handleRestoreSubmit} className="space-y-4 max-w-lg">
+              {/* File picker */}
+              <div>
+                <label className="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1">
+                  {t('settings.select_backup_file')}
+                </label>
+                <div className="flex items-center gap-3">
+                  <input
+                    type="file"
+                    accept=".pgb"
+                    id="backup-file-input"
+                    data-testid="backup-file-input"
+                    onChange={(e) => setRestoreFile(e.target.files?.[0] || null)}
+                    className="block w-full text-xs text-slate-500 file:mr-4 file:py-2 file:px-4 file:rounded-lg file:border-0 file:text-xs file:font-medium file:bg-slate-100 dark:file:bg-slate-700 file:text-slate-700 dark:file:text-slate-200 hover:file:bg-slate-200 cursor-pointer"
+                    required
+                  />
+                </div>
+                {restoreFile && (
+                  <p className="text-xs text-slate-500 mt-1 flex items-center gap-1">
+                    <FileArchive className="w-3.5 h-3.5" />
+                    {restoreFile.name} ({(restoreFile.size / 1024).toFixed(1)} KB)
+                  </p>
+                )}
+              </div>
+
+              {/* Decrypt password */}
+              <div>
+                <label className="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1">
+                  {t('settings.backup_decrypt_password')}
+                </label>
+                <input
+                  type="password"
+                  data-testid="restore-decrypt-password-input"
+                  placeholder="••••••••••••"
+                  value={restorePassword}
+                  onChange={(e) => setRestorePassword(e.target.value)}
+                  className="w-full px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-emerald-500 text-sm"
+                  required
+                />
+              </div>
+
+              {/* Owner account password */}
+              <div>
+                <label className="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1">
+                  {t('settings.owner_confirm_password')}
+                </label>
+                <input
+                  type="password"
+                  data-testid="restore-owner-password-input"
+                  placeholder="••••••••••••"
+                  value={restoreOwnerPassword}
+                  onChange={(e) => setRestoreOwnerPassword(e.target.value)}
+                  className="w-full px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-emerald-500 text-sm"
+                  required
+                />
+              </div>
+
+              {/* Mode Selection */}
+              <div>
+                <label className="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-2">
+                  {t('settings.restore_mode')}
+                </label>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <label
+                    className={`flex flex-col p-3 rounded-lg border cursor-pointer transition-colors ${
+                      restoreMode === 'merge'
+                        ? 'border-emerald-500 bg-emerald-50/50 dark:bg-emerald-950/20'
+                        : 'border-slate-200 dark:border-slate-700 hover:border-slate-300'
+                    }`}
+                  >
+                    <div className="flex items-center gap-2">
+                      <input
+                        type="radio"
+                        name="restoreMode"
+                        value="merge"
+                        checked={restoreMode === 'merge'}
+                        onChange={() => setRestoreMode('merge')}
+                        className="text-emerald-600 focus:ring-emerald-500"
+                      />
+                      <span className="text-xs font-semibold text-slate-900 dark:text-white">
+                        {t('settings.mode_merge')}
+                      </span>
+                    </div>
+                    <span className="text-2xs text-slate-500 dark:text-slate-400 mt-1 pl-5">
+                      {t('settings.mode_merge_desc')}
+                    </span>
+                  </label>
+
+                  <label
+                    className={`flex flex-col p-3 rounded-lg border cursor-pointer transition-colors ${
+                      restoreMode === 'replace'
+                        ? 'border-red-500 bg-red-50/50 dark:bg-red-950/20'
+                        : 'border-slate-200 dark:border-slate-700 hover:border-slate-300'
+                    }`}
+                  >
+                    <div className="flex items-center gap-2">
+                      <input
+                        type="radio"
+                        name="restoreMode"
+                        value="replace"
+                        checked={restoreMode === 'replace'}
+                        onChange={() => setRestoreMode('replace')}
+                        className="text-red-600 focus:ring-red-500"
+                      />
+                      <span className="text-xs font-semibold text-red-600 dark:text-red-400">
+                        {t('settings.mode_replace')}
+                      </span>
+                    </div>
+                    <span className="text-2xs text-slate-500 dark:text-slate-400 mt-1 pl-5">
+                      {t('settings.mode_replace_desc')}
+                    </span>
+                  </label>
+                </div>
+              </div>
+
+              <button
+                type="submit"
+                disabled={restoreLoading}
+                className="flex items-center gap-2 px-4 py-2 text-sm font-medium text-white bg-emerald-600 hover:bg-emerald-700 rounded-lg shadow-sm transition-colors disabled:opacity-50"
+              >
+                <Upload className="w-4 h-4" />
+                {restoreLoading ? t('settings.restoring') : t('settings.restore_btn')}
+              </button>
+            </form>
+          </div>
+        )}
+
+        {/* Replace Mode Safety Confirmation Modal */}
+        {showReplaceModal && (
+          <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm">
+            <div className="bg-white dark:bg-slate-800 rounded-xl max-w-md w-full p-6 shadow-xl border border-red-200 dark:border-red-800">
+              <div className="flex items-center gap-3 text-red-600 dark:text-red-400 mb-3">
+                <AlertTriangle className="w-6 h-6 flex-shrink-0" />
+                <h3 className="text-base font-bold text-slate-900 dark:text-white">
+                  {t('settings.replace_warning_title')}
+                </h3>
+              </div>
+              <p className="text-xs text-slate-600 dark:text-slate-300 mb-6 leading-relaxed">
+                {t('settings.replace_warning_text')}
+              </p>
+              <div className="flex items-center justify-end gap-3">
+                <button
+                  type="button"
+                  onClick={() => setShowReplaceModal(false)}
+                  disabled={restoreLoading}
+                  className="px-4 py-2 text-xs font-medium text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-700 rounded-lg border border-slate-200 dark:border-slate-700 transition-colors"
+                >
+                  {t('common.cancel')}
+                </button>
+                <button
+                  type="button"
+                  onClick={executeRestore}
+                  disabled={restoreLoading}
+                  className="px-4 py-2 text-xs font-semibold text-white bg-red-600 hover:bg-red-700 rounded-lg shadow-sm transition-colors disabled:opacity-50"
+                >
+                  {restoreLoading ? t('settings.restoring') : t('common.confirm')}
+                </button>
+              </div>
+            </div>
+          </div>
+        )}
       </div>
 
       {/* System Status & Health */}

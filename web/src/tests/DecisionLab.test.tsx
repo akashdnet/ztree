@@ -213,6 +213,9 @@ describe('DecisionLabPage UI', () => {
   });
 
   it('switches to Mediator Finder tab and toggles request vs mediate modes', async () => {
+    vi.spyOn(decisionApi, 'simulateAlliance').mockResolvedValue(mockAllianceResponse);
+    vi.spyOn(decisionApi, 'findMediators').mockResolvedValue(mockMediatorResponse);
+
     renderWithProviders(<DecisionLabPage />);
 
     const mediatorTabBtn = screen.getByText(/Mediator Finder|মধ্যস্থতাকারী অনুসন্ধান/i);
