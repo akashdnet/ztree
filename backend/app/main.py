@@ -1,4 +1,5 @@
 import os
+from pathlib import Path
 from typing import Any
 
 from fastapi import FastAPI
@@ -6,11 +7,12 @@ from fastapi.middleware.cors import CORSMiddleware
 from starlette.middleware.base import BaseHTTPMiddleware
 from starlette.requests import Request
 from starlette.responses import Response
+from starlette.staticfiles import StaticFiles
 
 from app.core.config import get_settings
 from app.core.deps import limiter
 from app.core.errors import register_error_handlers
-from app.routers import auth, locations, relation_types, search
+from app.routers import auth, locations, persons, relation_types, search
 
 settings = get_settings()
 
@@ -36,6 +38,13 @@ app.include_router(relation_types.router)
 app.include_router(relation_types.router, prefix="/api/v1")
 app.include_router(search.router)
 app.include_router(search.router, prefix="/api/v1")
+app.include_router(persons.router)
+app.include_router(persons.router, prefix="/api/v1")
+
+# Mount local media directory for avatars/photos (§3.6)
+local_media_dir = Path(settings.LOCAL_STORAGE_DIR).resolve()
+local_media_dir.mkdir(parents=True, exist_ok=True)
+app.mount("/media", StaticFiles(directory=str(local_media_dir)), name="media")
 
 # CORS setup
 app.add_middleware(
