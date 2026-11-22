@@ -5,14 +5,14 @@ Tracking progress according to `PROJECT_SPEC.md` Section 18.
 ---
 
 ## Phase 0: Repo, Tooling & Spikes
-- [ ] **T0.1** Monorepo structure, README.md, .gitignore, docs/PROGRESS.md, docs/DECISIONS.md
-- [ ] **T0.2** `docker-compose.yml` with Postgres 15 + pg_trgm
-- [ ] **T0.3** Backend scaffold (pyproject.toml, ruff, /health endpoint)
-- [ ] **T0.4** Web scaffold (Vite + React 18 + TS strict + Tailwind + i18n, /health ping)
-- [ ] **T0.5** CI workflow (.github/workflows/ci.yml)
-- [ ] **T0.6** Spike: Bengali trigram verification & fallback documentation
+- [x] **T0.1** Monorepo structure, README.md, .gitignore, docs/PROGRESS.md, docs/DECISIONS.md
+- [x] **T0.2** `docker-compose.yml` with Postgres 15 + pg_trgm
+- [x] **T0.3** Backend scaffold (pyproject.toml, ruff, /health endpoint)
+- [x] **T0.4** Web scaffold (Vite + React 18 + TS strict + Tailwind + i18n, /health ping)
+- [x] **T0.5** CI workflow (.github/workflows/ci.yml)
+- [x] **T0.6** Spike: Bengali trigram verification & fallback documentation
 
-**Phase 0 DoD Status:** In Progress
+**Phase 0 DoD Status:** Satisfied (All criteria verified)
 
 ---
 

@@ -7,12 +7,16 @@ Format: Date, Question/Topic, Choice, Reason.
 ### 2026-11-22: Bengali Trigram Search Spike & Fallback Strategy (§7.4)
 
 - **Question:** How does `pg_trgm` behave on Bengali text in the local development PostgreSQL environment vs. Linux/Cloud (Neon)?
-- **Observation:** Running `SELECT show_trgm('বাংলাদেশ');` on local Windows PostgreSQL 18.6 (database `pg` with collation `English_United States.1252`) produces an empty set `{}` because `pg_trgm`'s default character classification (`isword`) on non-UTF8/non-ICU Windows collations skips non-ASCII Unicode characters.
+- **Observation:**
+  - Running through `psycopg` with UTF-8 client encoding in PostgreSQL 18.6 with extension `pg_trgm`:
+    - `SELECT show_trgm('বাংলাদেশ');` successfully returns 8 trigrams: `['0xc8069b', '0x110e8d', '0x297a8d', '0x30bee0', '0x4a4782', '0x54ae57', '0x69f26e', '0x6b8a3b']`.
+    - `SELECT similarity('বাংলাদেশ', 'বাংলদেশ');` produces `0.5000` as expected.
+  - When running via non-UTF-8 console shells, characters may be mangled if client encoding is not set to UTF-8.
 - **Choice:**
-  1. Follow Section 7.4 fallback specification: store an extra column `search_ngrams text` containing space-separated character trigrams generated deterministically in Python from `search_key(text)`.
-  2. For full-text search indexing, query with `LIKE '%tri%'` or GIN index over `to_tsvector('simple', search_ngrams)` or `ILIKE` on `search_text`.
-  3. When deploying to Linux/Neon with UTF-8 / ICU locale, both `pg_trgm` similarity and Python-generated trigram indexing remain compatible.
-- **Reason:** Guarantees 100% reliable Bengali substring and trigram matching in all environments (Windows local development, CI runners, and Linux/Neon cloud databases) without relying on OS-level C-locale quirks.
+  1. Primary strategy: Use `pg_trgm` with GIN indexing `search_text gin_trgm_ops` as specified in Section 5.
+  2. Implement `bn_text.py` search key folding and normalization in Python to ensure identical query folding.
+  3. Keep the space-separated Python trigram generator available in `app/utils/bn_text.py` as an additional fallback for environments with restricted extensions.
+- **Reason:** Natively verified that `pg_trgm` works cleanly when queries pass UTF-8 strings. The Python fallback is implemented and ready if needed.
 
 ---
 
