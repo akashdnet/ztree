@@ -313,6 +313,17 @@ def soft_delete_person(person_id: uuid.UUID, db: Session) -> Person:
         synchronize_session="fetch",
     )
 
+    # Cascade soft-delete to group_members (§5.2, §8.1)
+    from app.models.group import GroupMember
+
+    db.query(GroupMember).filter(
+        GroupMember.person_id == person_id,
+        GroupMember.deleted_at.is_(None),
+    ).update(
+        {"deleted_at": now, "updated_at": now},
+        synchronize_session="fetch",
+    )
+
     db.commit()
     return person
 
@@ -377,6 +388,28 @@ def restore_person(person_id: uuid.UUID, db: Session) -> Person:
         if inst:
             pi.deleted_at = None
             pi.updated_at = now
+
+    # Reverse cascade for group_members deleted at the same timestamp (§5.2, §8.1)
+    from app.models.group import FamilyGroup, GroupMember
+
+    cascaded_gms = (
+        db.query(GroupMember)
+        .filter(
+            GroupMember.person_id == person_id,
+            GroupMember.deleted_at == deleted_timestamp,
+        )
+        .all()
+    )
+
+    for gm in cascaded_gms:
+        group = (
+            db.query(FamilyGroup)
+            .filter(FamilyGroup.id == gm.group_id, FamilyGroup.deleted_at.is_(None))
+            .first()
+        )
+        if group:
+            gm.deleted_at = None
+            gm.updated_at = now
 
     db.commit()
     db.refresh(person)
