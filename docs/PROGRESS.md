@@ -1,0 +1,163 @@
+# Implementation Progress & DoD Tracker
+
+Tracking progress according to `PROJECT_SPEC.md` Section 18.
+
+---
+
+## Phase 0: Repo, Tooling & Spikes
+- [ ] **T0.1** Monorepo structure, README.md, .gitignore, docs/PROGRESS.md, docs/DECISIONS.md
+- [ ] **T0.2** `docker-compose.yml` with Postgres 15 + pg_trgm
+- [ ] **T0.3** Backend scaffold (pyproject.toml, ruff, /health endpoint)
+- [ ] **T0.4** Web scaffold (Vite + React 18 + TS strict + Tailwind + i18n, /health ping)
+- [ ] **T0.5** CI workflow (.github/workflows/ci.yml)
+- [ ] **T0.6** Spike: Bengali trigram verification & fallback documentation
+
+**Phase 0 DoD Status:** In Progress
+
+---
+
+## Phase 1: Backend Foundation
+- [ ] **T1.1** Core modules (`config.py`, `db.py`, `errors.py`, `pagination.py`, `constants.py`)
+- [ ] **T1.2** SyncMixin & baseline migration (`sync_seq_global` + trigger)
+- [ ] **T1.3** Models for `users`, `refresh_tokens`, `locations`, `relation_types`
+- [ ] **T1.4** `utils/uuid7.py` and `utils/mentions.py` skeletons
+- [ ] **T1.5** Auth service (`security.py`, `/auth/*` routers, Argon2id, JWT, SlowAPI)
+- [ ] **T1.6** CLI (`create-owner`, `seed`, `reset-lockout`)
+- [ ] **T1.7** Auth test suite
+
+---
+
+## Phase 2: Locations & Bengali Text
+- [ ] **T2.1** `utils/bn_text.py` (normalize, fold, fold_latin, search_key, tests)
+- [ ] **T2.2** `utils/phone.py` + tests
+- [ ] **T2.3** Seed data (`bd_locations.json`, `relation_types.json`, idempotent loader)
+- [ ] **T2.4** Location & relation-types endpoints (`/locations`, `/relation-types`)
+- [ ] **T2.5** Location resolver & `GET /search/location`
+- [ ] **T2.6** Location resolver tests
+
+---
+
+## Phase 3: Persons
+- [ ] **T3.1** `persons` model, indexes, migration
+- [ ] **T3.2** Person CRUD, validation, cascade soft delete & restore
+- [ ] **T3.3** Ego node (`is_self`) enforcement & `/set-self`
+- [ ] **T3.4** `GET /persons` listing with cursor pagination
+- [ ] **T3.5** Duplicate detection endpoint (`/persons/duplicate-check`)
+- [ ] **T3.6** Photo upload/delete with Pillow & StorageBackend
+- [ ] **T3.7** Bulk import preview & commit
+- [ ] **T3.8** Quick-add endpoint
+
+---
+
+## Phase 4: Relationships & Institutions
+- [ ] **T4.1** Models & migrations (`relationships`, `relationship_history`, `institutions`, `person_institutions`)
+- [ ] **T4.2** Relationship canonical ordering & inverse roles service
+- [ ] **T4.3** Person relationships list & history
+- [ ] **T4.4** Institutions CRUD & person-institution links
+- [ ] **T4.5** Wire quick-add with relationships
+- [ ] **T4.6** Extend `/search/location` for institutions & persons
+- [ ] **T4.7** Relationship & cascade tests
+
+---
+
+## Phase 5: Family Groups
+- [ ] **T5.1** Models & migrations (`family_groups`, `group_members`, `group_links`)
+- [ ] **T5.2** Group hierarchy, sub-groups (depth ≤ 3), root denormalization
+- [ ] **T5.3** Membership with family validation & atomic move
+- [ ] **T5.4** Group links CRUD
+- [ ] **T5.5** Political circles & friend gangs
+- [ ] **T5.6** Person groups & group tree endpoints
+- [ ] **T5.7** Group hierarchy & validation tests
+
+---
+
+## Phase 6: Notes & Feed
+- [ ] **T6.1** Models & migrations (`notes`, `note_mentions`)
+- [ ] **T6.2** Complete `utils/mentions.py`
+- [ ] **T6.3** Notes CRUD, money notes rules, pin/resolve
+- [ ] **T6.4** Profile notes sorting & pagination
+- [ ] **T6.5** `/feed` with tabs (Smart, Important, Latest) & rank_ts boost
+- [ ] **T6.6** Notes ranking & feed pagination tests
+
+---
+
+## Phase 7: Search
+- [ ] **T7.1** Omni search algorithm (`/search/omni`)
+- [ ] **T7.2** Snippet & highlight builder (offset-safe)
+- [ ] **T7.3** Router `/search/omni`
+- [ ] **T7.4** Complete `/search/location`
+- [ ] **T7.5** Query performance & indexing pass
+- [ ] **T7.6** Omni search test suite
+
+---
+
+## Phase 8: Web App Core
+- [ ] **T8.1** Shell, auth flow, layout, i18n (bn/en), API client
+- [ ] **T8.2** People list & form with live duplicate check
+- [ ] **T8.3** Person profile tabs (Notes, Relations, Institutions, Groups)
+- [ ] **T8.4** Feed page with composer, tabs & infinite scroll
+- [ ] **T8.5** Omni search UI & location search UI
+- [ ] **T8.6** Institutions & Groups pages (tree view, move member)
+- [ ] **T8.7** Bulk import wizard & photo upload
+- [ ] **T8.8** Settings page
+- [ ] **T8.9** Frontend component & flow tests
+
+---
+
+## Phase 9: Graph Engine & Visualization
+- [ ] **T9.1** `GraphStore` with version check
+- [ ] **T9.2** Pure graph algorithms (Dijkstra, BFS, AA, Closeness, Communities)
+- [ ] **T9.3** Graph endpoints (`/graph/ego`, `/graph/expand`, `/graph/path`, `/graph/family`)
+- [ ] **T9.4** React Flow Ego Radial View & Inspector Drawer
+- [ ] **T9.5** Family Sub-group nested view
+- [ ] **T9.6** Path Finder UI with Spotlight Dimming
+- [ ] **T9.7** Category & strength layer filter
+- [ ] **T9.8** Graph performance targets check
+
+---
+
+## Phase 10: Suggestions & Link Prediction
+- [ ] **T10.1** `constants.py` parameters
+- [ ] **T10.2** Profile auto-suggestion
+- [ ] **T10.3** Group member & person-group suggestions
+- [ ] **T10.4** Family inference rule engine
+- [ ] **T10.5** Secret link prediction
+- [ ] **T10.6** Dismiss mechanism
+- [ ] **T10.7** Frontend Suggestions tab & quick actions
+
+---
+
+## Phase 11: Signed Graph, Behavior & Dossier
+- [ ] **T11.1** Signed-graph alerts (Double agent, Opponent circle)
+- [ ] **T11.2** Auto-clustering suggestions & stress clusters
+- [ ] **T11.3** Duplicate finder & transactional profile merge
+- [ ] **T11.4** Behavioral metrics (Reliability, Volatility, Defection, etc.)
+- [ ] **T11.5** Time-pattern analysis
+- [ ] **T11.6** Rule-based Dossier with evidence links & cache
+- [ ] **T11.7** Frontend Insights tab, Alerts page, Dossier view
+
+---
+
+## Phase 12: Decision Engine
+- [ ] **T12.1** Shared decision context builder
+- [ ] **T12.2** Conflict Ripple simulator
+- [ ] **T12.3** Alliance & Deal Ripple simulator
+- [ ] **T12.4** Financial Risk Radar & default chain
+- [ ] **T12.5** Leverage & Mediator Finder
+- [ ] **T12.6** Decision Lab frontend with Spotlight Dimming
+
+---
+
+## Phase 13: Backup, Sync API & Hardening
+- [ ] **T13.1** Encrypted streaming backup/restore (AES-256-GCM, Argon2id)
+- [ ] **T13.2** Backup/restore web UI
+- [ ] **T13.3** Delta sync engine (`/sync/pull`, `/sync/push`, LWW)
+- [ ] **T13.4** Security audit & headers pass
+- [ ] **T13.5** Benchmark pass (`bench.py`) on 10k/50k/100k demo data
+- [ ] **T13.6** Production deployment guide & scripts
+- [ ] **T13.7** Final regression & fresh clone verification
+
+---
+
+## Deviations & Notes
+*No deviations recorded yet.*

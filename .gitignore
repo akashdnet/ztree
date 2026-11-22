@@ -1,0 +1,57 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+backend/.venv/
+.venv/
+venv/
+ENV/
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+*.log
+
+# Node
+web/node_modules/
+node_modules/
+web/dist/
+dist/
+.vite/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+coverage/
+
+# Environment and secrets
+.env
+.env.local
+*.env
+!.env.example
+
+# Local storage and backup files
+local_storage/
+*.pgb
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
