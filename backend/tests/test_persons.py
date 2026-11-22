@@ -1,4 +1,5 @@
 import io
+import uuid
 
 import pytest
 from fastapi.testclient import TestClient
@@ -64,7 +65,11 @@ def test_person_crud_and_location_validation(auth_headers):
     db = SessionLocal()
     try:
         # Find Mirpur upazila
-        mirpur = db.query(Location).filter(Location.level == "upazila", Location.name_en == "Mirpur").first()
+        mirpur = (
+            db.query(Location)
+            .filter(Location.level == "upazila", Location.name_en == "Mirpur")
+            .first()
+        )
         assert mirpur is not None
         expected_dist = mirpur.parent_id
         dist = db.query(Location).filter(Location.id == expected_dist).first()
@@ -93,7 +98,11 @@ def test_person_crud_and_location_validation(auth_headers):
 
         # 2. Inconsistent location combination rejected (422)
         # Pass Mirpur upazila with Chittagong district
-        ctg_dist = db.query(Location).filter(Location.level == "district", Location.name_en == "Chattogram").first()
+        ctg_dist = (
+            db.query(Location)
+            .filter(Location.level == "district", Location.name_en == "Chattogram")
+            .first()
+        )
         assert ctg_dist is not None
         bad_payload = {
             "full_name": "ভুল ঠিকানা",
@@ -231,14 +240,18 @@ def test_persons_list_cursor_filters_and_gin_explain(auth_headers):
 
         # 4. Verify EXPLAIN on GIN trigram index
         # We test EXPLAIN query execution plan in postgres
-        explain_res = db.execute(
-            text("EXPLAIN SELECT id FROM persons WHERE search_text ILIKE '%ডাক্তার%';")
-        ).scalars().all()
+        explain_res = (
+            db.execute(text("EXPLAIN SELECT id FROM persons WHERE search_text ILIKE '%ডাক্তার%';"))
+            .scalars()
+            .all()
+        )
         "\n".join(explain_res)
         # Note: In Postgres, sequential scan or bitmap index scan using idx_persons_search_text_trgm occurs.
         # On small tables postgres may choose Seq Scan or Bitmap Index Scan; we check the index exists and works.
         idx_check = db.execute(
-            text("SELECT indexname FROM pg_indexes WHERE tablename='persons' AND indexname='idx_persons_search_text_trgm';")
+            text(
+                "SELECT indexname FROM pg_indexes WHERE tablename='persons' AND indexname='idx_persons_search_text_trgm';"
+            )
         ).scalar()
         assert idx_check == "idx_persons_search_text_trgm"
     finally:
@@ -249,7 +262,11 @@ def test_duplicate_detection(auth_headers):
     headers, user, ego = auth_headers
     db = SessionLocal()
     try:
-        mirpur = db.query(Location).filter(Location.level == "upazila", Location.name_en == "Mirpur").first()
+        mirpur = (
+            db.query(Location)
+            .filter(Location.level == "upazila", Location.name_en == "Mirpur")
+            .first()
+        )
         assert mirpur is not None
 
         # Existing person
@@ -412,12 +429,27 @@ def test_quick_add_endpoint(auth_headers):
     assert res.json()["full_name"] == "কুইক এড ব্যক্তি"
     assert "+8801912345678" in res.json()["phones"]
 
-    # 2. Quick-add with relationship stub returns 501
+    # 2. Quick-add with relationship wired in Phase 4 (T4.5)
     rel_payload = {
         "full_name": "সম্পর্কিত ব্যক্তি",
         "rel_target_id": str(ego.id),
         "rel_type_code": "friend",
     }
     res_rel = client.post("/persons/quick-add", json=rel_payload, headers=headers)
-    assert res_rel.status_code == 501
-    assert res_rel.json()["error"]["code"] == "feature_deferred"
+    assert res_rel.status_code == 201
+    rel_person_id = res_rel.json()["id"]
+
+    # Verify relationship was created
+    res_list = client.get(f"/persons/{ego.id}/relationships", headers=headers)
+    assert res_list.status_code == 200
+    rels = res_list.json()
+    assert any(r["other_person"]["id"] == rel_person_id for r in rels)
+
+    # 3. Quick-add with group_id placeholder still returns 501
+    group_payload = {
+        "full_name": "গ্রুপ ব্যক্তি",
+        "group_id": str(uuid.uuid4()),
+    }
+    res_group = client.post("/persons/quick-add", json=group_payload, headers=headers)
+    assert res_group.status_code == 501
+    assert res_group.json()["error"]["code"] == "feature_deferred"

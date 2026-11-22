@@ -104,7 +104,9 @@ def login(request: Request, body: LoginRequest, db: Session = Depends(get_db)) -
 
 
 @router.post("/refresh", response_model=TokenResponse)
-def refresh_token(request: Request, body: RefreshRequest, db: Session = Depends(get_db)) -> TokenResponse:
+def refresh_token(
+    request: Request, body: RefreshRequest, db: Session = Depends(get_db)
+) -> TokenResponse:
     raw_token = body.refresh_token
     token_hashed = hash_token(raw_token)
     now = datetime.now(UTC)
@@ -121,7 +123,9 @@ def refresh_token(request: Request, body: RefreshRequest, db: Session = Depends(
             {"revoked_at": now}
         )
         db.commit()
-        raise AuthenticationError("Refresh token has already been used. All sessions revoked.", code="token_revoked")
+        raise AuthenticationError(
+            "Refresh token has already been used. All sessions revoked.", code="token_revoked"
+        )
 
     if token_record.expires_at < now:
         token_record.revoked_at = now

@@ -21,14 +21,18 @@ def create_owner(username: str, password: str | None = None) -> None:
     try:
         existing_count = db.query(User).count()
         if existing_count > 0:
-            print("Error: An owner account already exists. Personal Graph only allows a single owner.")
+            print(
+                "Error: An owner account already exists. Personal Graph only allows a single owner."
+            )
             sys.exit(1)
 
         if not password:
             while True:
                 pwd = getpass.getpass("Enter owner password (min 12 characters): ")
                 if len(pwd) < PASSWORD_MIN_LENGTH:
-                    print(f"Error: Password must be at least {PASSWORD_MIN_LENGTH} characters long.")
+                    print(
+                        f"Error: Password must be at least {PASSWORD_MIN_LENGTH} characters long."
+                    )
                     continue
                 pwd_confirm = getpass.getpass("Confirm password: ")
                 if pwd != pwd_confirm:
@@ -87,7 +91,9 @@ def reset_lockout(username: str | None = None) -> None:
 def seed_data() -> None:
     """Seed reference locations and relation catalog idempotently (§6.2)."""
     counts = load_all_seeds()
-    print(f"Seeding completed successfully: {counts['locations']} locations, {counts['relation_types']} relation types.")
+    print(
+        f"Seeding completed successfully: {counts['locations']} locations, {counts['relation_types']} relation types."
+    )
 
 
 def main() -> None:

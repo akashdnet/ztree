@@ -51,7 +51,9 @@ def test_login_success_and_failure():
     create_owner("akash", "SecurePassword123!")
 
     # 1. Invalid username
-    res = client.post("/auth/login", json={"username": "wronguser", "password": "SecurePassword123!"})
+    res = client.post(
+        "/auth/login", json={"username": "wronguser", "password": "SecurePassword123!"}
+    )
     assert res.status_code == 401
     assert res.json()["error"]["code"] == "invalid_credentials"
 
@@ -98,7 +100,9 @@ def test_refresh_token_rotation_and_reuse_detection():
     create_owner("akash", "SecurePassword123!")
 
     # Login to get initial tokens
-    login_res = client.post("/auth/login", json={"username": "akash", "password": "SecurePassword123!"})
+    login_res = client.post(
+        "/auth/login", json={"username": "akash", "password": "SecurePassword123!"}
+    )
     assert login_res.status_code == 200
     r1 = login_res.json()["refresh_token"]
 
@@ -133,7 +137,9 @@ def test_auth_me_and_protected_route():
     assert res.json()["error"]["code"] == "invalid_token"
 
     # Valid token
-    login_res = client.post("/auth/login", json={"username": "akash", "password": "SecurePassword123!"})
+    login_res = client.post(
+        "/auth/login", json={"username": "akash", "password": "SecurePassword123!"}
+    )
     token = login_res.json()["access_token"]
 
     res = client.get("/auth/me", headers={"Authorization": f"Bearer {token}"})
@@ -145,7 +151,9 @@ def test_auth_me_and_protected_route():
 
 def test_totp_and_change_password_flow():
     create_owner("akash", "SecurePassword123!")
-    login_res = client.post("/auth/login", json={"username": "akash", "password": "SecurePassword123!"})
+    login_res = client.post(
+        "/auth/login", json={"username": "akash", "password": "SecurePassword123!"}
+    )
     token = login_res.json()["access_token"]
     auth_header = {"Authorization": f"Bearer {token}"}
 
@@ -163,7 +171,9 @@ def test_totp_and_change_password_flow():
     assert enable_res.status_code == 200
 
     # 3. Login now requires TOTP
-    res_no_totp = client.post("/auth/login", json={"username": "akash", "password": "SecurePassword123!"})
+    res_no_totp = client.post(
+        "/auth/login", json={"username": "akash", "password": "SecurePassword123!"}
+    )
     assert res_no_totp.status_code == 401
     assert res_no_totp.json()["error"]["code"] == "totp_required"
 

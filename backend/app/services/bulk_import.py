@@ -38,7 +38,9 @@ EXPECTED_HEADERS = {
 }
 
 
-def _resolve_location_name(name: str, level: str, db: Session, parent_id: int | None = None) -> Location | None:
+def _resolve_location_name(
+    name: str, level: str, db: Session, parent_id: int | None = None
+) -> Location | None:
     """Resolve location by name and level (exact/folded matching)."""
     if not name or not name.strip():
         return None
@@ -84,7 +86,9 @@ def preview_bulk_import(csv_content: str, db: Session) -> BulkImportPreviewRespo
     for raw_row in reader:
         row_index += 1
         if row_index > BULK_IMPORT_MAX_ROWS:
-            raise BadRequestError(f"Exceeded maximum limit of {BULK_IMPORT_MAX_ROWS} rows per import")
+            raise BadRequestError(
+                f"Exceeded maximum limit of {BULK_IMPORT_MAX_ROWS} rows per import"
+            )
 
         errors: list[str] = []
         warnings: list[str] = []
@@ -117,7 +121,9 @@ def preview_bulk_import(csv_content: str, db: Session) -> BulkImportPreviewRespo
             if norm_phone:
                 phones.append(norm_phone)
                 if not is_valid_bd_mobile(norm_phone):
-                    warnings.append(f"Phone '{phone_raw}' is not a standard Bangladesh mobile number")
+                    warnings.append(
+                        f"Phone '{phone_raw}' is not a standard Bangladesh mobile number"
+                    )
             else:
                 warnings.append(f"Could not normalize phone '{phone_raw}'")
         parsed["phones"] = phones
@@ -234,8 +240,14 @@ def commit_bulk_import(items: list[BulkImportCommitItem], db: Session) -> BulkIm
 
         if item.action == "merge":
             if not item.merge_target_id:
-                raise ValidationError(f"Merge action on row {item.row_index} requires merge_target_id")
-            target = db.query(Person).filter(Person.id == item.merge_target_id, Person.deleted_at.is_(None)).first()
+                raise ValidationError(
+                    f"Merge action on row {item.row_index} requires merge_target_id"
+                )
+            target = (
+                db.query(Person)
+                .filter(Person.id == item.merge_target_id, Person.deleted_at.is_(None))
+                .first()
+            )
             if not target:
                 raise ValidationError(f"Merge target person {item.merge_target_id} not found")
 

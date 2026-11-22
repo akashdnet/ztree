@@ -36,4 +36,3 @@ def test_mentions_rewrite():
 
     rewritten = rewrite_mentions(body, {old_id: new_id})
     assert rewritten == f"আলোচনা হলো @[করিম](p:{new_id}) এর সাথে।"
-

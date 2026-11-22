@@ -54,8 +54,12 @@ def run_benchmark():
     print("==================================================")
     print("         BENCHMARK RESULTS (10,000 Persons)       ")
     print("==================================================")
-    print(f"Person List (50 items):   p50 = {p50_list:.2f} ms | p95 = {p95_list:.2f} ms (Target < 200ms)")
-    print(f"Person Autocomplete/Search: p50 = {p50_search:.2f} ms | p95 = {p95_search:.2f} ms (Target < 200ms)")
+    print(
+        f"Person List (50 items):   p50 = {p50_list:.2f} ms | p95 = {p95_list:.2f} ms (Target < 200ms)"
+    )
+    print(
+        f"Person Autocomplete/Search: p50 = {p50_search:.2f} ms | p95 = {p95_search:.2f} ms (Target < 200ms)"
+    )
     print("==================================================")
 
 

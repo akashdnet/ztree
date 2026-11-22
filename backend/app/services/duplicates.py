@@ -50,11 +50,13 @@ def check_duplicates(
         common_phones = normalized_input_phones & p_phones
         if common_phones:
             score = 1.0
-            reasons.append({
-                "code": "phone",
-                "label": "একই ফোন নম্বর",
-                "evidence": list(common_phones),
-            })
+            reasons.append(
+                {
+                    "code": "phone",
+                    "label": "একই ফোন নম্বর",
+                    "evidence": list(common_phones),
+                }
+            )
             candidates.append((score, reasons, p))
             continue
 
@@ -66,39 +68,47 @@ def check_duplicates(
         if name_sim < DUP_NAME_SIM_THRESHOLD:
             continue
 
-        reasons.append({
-            "code": "name_similarity",
-            "label": "নামের মিল",
-            "weight": round(name_sim, 2),
-        })
+        reasons.append(
+            {
+                "code": "name_similarity",
+                "label": "নামের মিল",
+                "weight": round(name_sim, 2),
+            }
+        )
         score += DUP_WEIGHT_NAME * name_sim
 
         # 3. Location (same upazila)
         if data.upazila_id and p.upazila_id and data.upazila_id == p.upazila_id:
             score += DUP_WEIGHT_UPAZILA
-            reasons.append({
-                "code": "same_upazila",
-                "label": "একই উপজেলা",
-            })
+            reasons.append(
+                {
+                    "code": "same_upazila",
+                    "label": "একই উপজেলা",
+                }
+            )
 
         # 4. Same para/village folded
         if folded_input_village and p.para_village:
             p_village_folded = fold(p.para_village)
             if folded_input_village == p_village_folded or folded_input_village in p_village_folded:
                 score += DUP_WEIGHT_VILLAGE
-                reasons.append({
-                    "code": "same_para_village",
-                    "label": "একই পাড়া/গ্রাম",
-                })
+                reasons.append(
+                    {
+                        "code": "same_para_village",
+                        "label": "একই পাড়া/গ্রাম",
+                    }
+                )
 
         # 5. Birth year diff <= 3
         if data.birth_year and p.birth_year:
             if abs(data.birth_year - p.birth_year) <= DUP_BIRTH_YEAR_MAX_DIFF:
                 score += DUP_WEIGHT_AGE
-                reasons.append({
-                    "code": "same_age_cohort",
-                    "label": "বয়সের ব্যবধান ≤ ৩ বছর",
-                })
+                reasons.append(
+                    {
+                        "code": "same_age_cohort",
+                        "label": "বয়সের ব্যবধান ≤ ৩ বছর",
+                    }
+                )
 
         if score >= DUP_OVERALL_SCORE_THRESHOLD:
             candidates.append((round(score, 3), reasons, p))

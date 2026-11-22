@@ -1,6 +1,7 @@
 from typing import Any
 
 from fastapi import FastAPI, HTTPException, Request, status
+from fastapi.encoders import jsonable_encoder
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
 from slowapi.errors import RateLimitExceeded
@@ -22,41 +23,78 @@ class AppException(Exception):
 
 
 class NotFoundError(AppException):
-    def __init__(self, message: str = "Resource not found", code: str = "not_found", details: dict[str, Any] | None = None) -> None:
+    def __init__(
+        self,
+        message: str = "Resource not found",
+        code: str = "not_found",
+        details: dict[str, Any] | None = None,
+    ) -> None:
         super().__init__(status.HTTP_404_NOT_FOUND, code, message, details)
 
 
 class BadRequestError(AppException):
-    def __init__(self, message: str = "Bad request", code: str = "bad_request", details: dict[str, Any] | None = None) -> None:
+    def __init__(
+        self,
+        message: str = "Bad request",
+        code: str = "bad_request",
+        details: dict[str, Any] | None = None,
+    ) -> None:
         super().__init__(status.HTTP_400_BAD_REQUEST, code, message, details)
 
 
 class ConflictError(AppException):
-    def __init__(self, message: str = "Conflict occurred", code: str = "conflict", details: dict[str, Any] | None = None) -> None:
+    def __init__(
+        self,
+        message: str = "Conflict occurred",
+        code: str = "conflict",
+        details: dict[str, Any] | None = None,
+    ) -> None:
         super().__init__(status.HTTP_409_CONFLICT, code, message, details)
 
 
 class ValidationError(AppException):
-    def __init__(self, message: str = "Validation error", code: str = "validation_error", details: dict[str, Any] | None = None) -> None:
+    def __init__(
+        self,
+        message: str = "Validation error",
+        code: str = "validation_error",
+        details: dict[str, Any] | None = None,
+    ) -> None:
         super().__init__(status.HTTP_422_UNPROCESSABLE_CONTENT, code, message, details)
 
 
 class AuthenticationError(AppException):
-    def __init__(self, message: str = "Authentication required", code: str = "unauthenticated", details: dict[str, Any] | None = None) -> None:
+    def __init__(
+        self,
+        message: str = "Authentication required",
+        code: str = "unauthenticated",
+        details: dict[str, Any] | None = None,
+    ) -> None:
         super().__init__(status.HTTP_401_UNAUTHORIZED, code, message, details)
 
 
 class ForbiddenError(AppException):
-    def __init__(self, message: str = "Permission denied", code: str = "forbidden", details: dict[str, Any] | None = None) -> None:
+    def __init__(
+        self,
+        message: str = "Permission denied",
+        code: str = "forbidden",
+        details: dict[str, Any] | None = None,
+    ) -> None:
         super().__init__(status.HTTP_403_FORBIDDEN, code, message, details)
 
 
 class RateLimitError(AppException):
-    def __init__(self, message: str = "Too many requests", code: str = "rate_limit_exceeded", details: dict[str, Any] | None = None) -> None:
+    def __init__(
+        self,
+        message: str = "Too many requests",
+        code: str = "rate_limit_exceeded",
+        details: dict[str, Any] | None = None,
+    ) -> None:
         super().__init__(status.HTTP_429_TOO_MANY_REQUESTS, code, message, details)
 
 
-def format_error_response(status_code: int, code: str, message: str, details: dict[str, Any] | None = None) -> JSONResponse:
+def format_error_response(
+    status_code: int, code: str, message: str, details: dict[str, Any] | None = None
+) -> JSONResponse:
     return JSONResponse(
         status_code=status_code,
         content={
@@ -85,7 +123,7 @@ def register_error_handlers(app: FastAPI) -> None:
             status_code=status.HTTP_422_UNPROCESSABLE_CONTENT,
             code="validation_error",
             message="Invalid request data",
-            details={"errors": exc.errors()},
+            details={"errors": jsonable_encoder(exc.errors())},
         )
 
     @app.exception_handler(HTTPException)

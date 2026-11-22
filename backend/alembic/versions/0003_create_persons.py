@@ -5,6 +5,7 @@ Revises: 0002_foundation
 Create Date: 2026-11-22 14:00:00.000000
 
 """
+
 import sqlalchemy as sa
 from sqlalchemy.dialects import postgresql
 
@@ -22,11 +23,25 @@ def upgrade() -> None:
         "persons",
         # SyncMixin columns (§3.2)
         sa.Column("id", postgresql.UUID(as_uuid=True), primary_key=True),
-        sa.Column("created_at", sa.DateTime(timezone=True), nullable=False, server_default=sa.text("now()")),
-        sa.Column("updated_at", sa.DateTime(timezone=True), nullable=False, server_default=sa.text("now()")),
+        sa.Column(
+            "created_at",
+            sa.DateTime(timezone=True),
+            nullable=False,
+            server_default=sa.text("now()"),
+        ),
+        sa.Column(
+            "updated_at",
+            sa.DateTime(timezone=True),
+            nullable=False,
+            server_default=sa.text("now()"),
+        ),
         sa.Column("deleted_at", sa.DateTime(timezone=True), nullable=True),
-        sa.Column("sync_seq", sa.BigInteger(), nullable=False, server_default=sa.text("nextval('sync_seq_global')")),
-
+        sa.Column(
+            "sync_seq",
+            sa.BigInteger(),
+            nullable=False,
+            server_default=sa.text("nextval('sync_seq_global')"),
+        ),
         # Core attributes
         sa.Column("full_name", sa.Text(), nullable=False),
         sa.Column("surname", sa.Text(), nullable=True),
@@ -38,21 +53,43 @@ def upgrade() -> None:
         sa.Column("occupation", sa.Text(), nullable=True),
         sa.Column("birth_year", sa.SmallInteger(), nullable=True),
         sa.Column("address_detail", sa.Text(), nullable=True),
-
         # Location hierarchy
-        sa.Column("division_id", sa.Integer(), sa.ForeignKey("locations.id", ondelete="SET NULL"), nullable=True),
-        sa.Column("district_id", sa.Integer(), sa.ForeignKey("locations.id", ondelete="SET NULL"), nullable=True),
-        sa.Column("upazila_id", sa.Integer(), sa.ForeignKey("locations.id", ondelete="SET NULL"), nullable=True),
+        sa.Column(
+            "division_id",
+            sa.Integer(),
+            sa.ForeignKey("locations.id", ondelete="SET NULL"),
+            nullable=True,
+        ),
+        sa.Column(
+            "district_id",
+            sa.Integer(),
+            sa.ForeignKey("locations.id", ondelete="SET NULL"),
+            nullable=True,
+        ),
+        sa.Column(
+            "upazila_id",
+            sa.Integer(),
+            sa.ForeignKey("locations.id", ondelete="SET NULL"),
+            nullable=True,
+        ),
         sa.Column("para_village", sa.Text(), nullable=True),
-
         # Ego node and merge tracking
         sa.Column("is_self", sa.Boolean(), nullable=False, server_default=sa.text("false")),
-        sa.Column("merged_into_id", postgresql.UUID(as_uuid=True), sa.ForeignKey("persons.id", ondelete="SET NULL"), nullable=True),
+        sa.Column(
+            "merged_into_id",
+            postgresql.UUID(as_uuid=True),
+            sa.ForeignKey("persons.id", ondelete="SET NULL"),
+            nullable=True,
+        ),
         sa.Column("search_text", sa.Text(), nullable=False, server_default=""),
-
         # Check constraints
-        sa.CheckConstraint("gender IN ('male', 'female', 'other', 'unknown')", name="check_person_gender"),
-        sa.CheckConstraint("birth_year IS NULL OR (birth_year >= 1900 AND birth_year <= 2100)", name="check_person_birth_year"),
+        sa.CheckConstraint(
+            "gender IN ('male', 'female', 'other', 'unknown')", name="check_person_gender"
+        ),
+        sa.CheckConstraint(
+            "birth_year IS NULL OR (birth_year >= 1900 AND birth_year <= 2100)",
+            name="check_person_birth_year",
+        ),
     )
 
     # Indexes
@@ -68,7 +105,9 @@ def upgrade() -> None:
     )
 
     # GIN indexes
-    op.execute("CREATE INDEX idx_persons_search_text_trgm ON persons USING gin (search_text gin_trgm_ops);")
+    op.execute(
+        "CREATE INDEX idx_persons_search_text_trgm ON persons USING gin (search_text gin_trgm_ops);"
+    )
     op.execute("CREATE INDEX idx_persons_phones_gin ON persons USING gin (phones);")
 
     # Sync trigger (§5.3)

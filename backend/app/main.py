@@ -12,7 +12,15 @@ from starlette.staticfiles import StaticFiles
 from app.core.config import get_settings
 from app.core.deps import limiter
 from app.core.errors import register_error_handlers
-from app.routers import auth, locations, persons, relation_types, search
+from app.routers import (
+    auth,
+    institutions,
+    locations,
+    persons,
+    relation_types,
+    relationships,
+    search,
+)
 
 settings = get_settings()
 
@@ -40,6 +48,10 @@ app.include_router(search.router)
 app.include_router(search.router, prefix="/api/v1")
 app.include_router(persons.router)
 app.include_router(persons.router, prefix="/api/v1")
+app.include_router(institutions.router)
+app.include_router(institutions.router, prefix="/api/v1")
+app.include_router(relationships.router)
+app.include_router(relationships.router, prefix="/api/v1")
 
 # Mount local media directory for avatars/photos (§3.6)
 local_media_dir = Path(settings.LOCAL_STORAGE_DIR).resolve()

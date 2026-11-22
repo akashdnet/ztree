@@ -4,9 +4,15 @@ from pathlib import Path
 
 from app.utils.bn_text import search_key
 
-DIVISIONS_URL = "https://raw.githubusercontent.com/nuhil/bangladesh-geocode/master/divisions/divisions.json"
-DISTRICTS_URL = "https://raw.githubusercontent.com/nuhil/bangladesh-geocode/master/districts/districts.json"
-UPAZILAS_URL = "https://raw.githubusercontent.com/nuhil/bangladesh-geocode/master/upazilas/upazilas.json"
+DIVISIONS_URL = (
+    "https://raw.githubusercontent.com/nuhil/bangladesh-geocode/master/divisions/divisions.json"
+)
+DISTRICTS_URL = (
+    "https://raw.githubusercontent.com/nuhil/bangladesh-geocode/master/districts/districts.json"
+)
+UPAZILAS_URL = (
+    "https://raw.githubusercontent.com/nuhil/bangladesh-geocode/master/upazilas/upazilas.json"
+)
 
 CUSTOM_ALIASES = {
     # Divisions & Major Districts
@@ -85,15 +91,17 @@ def build_locations():
         st = search_key(search_str)
 
         div_id_map[orig_id] = i
-        locations.append({
-            "id": i,
-            "level": "division",
-            "parent_id": None,
-            "name_bn": name_bn,
-            "name_en": name_en,
-            "aliases": aliases,
-            "search_text": st,
-        })
+        locations.append(
+            {
+                "id": i,
+                "level": "division",
+                "parent_id": None,
+                "name_bn": name_bn,
+                "name_en": name_en,
+                "aliases": aliases,
+                "search_text": st,
+            }
+        )
 
     # 2. Districts
     for j, dist in enumerate(dists_raw, start=101):
@@ -108,15 +116,17 @@ def build_locations():
         st = search_key(search_str)
 
         dist_id_map[orig_id] = j
-        locations.append({
-            "id": j,
-            "level": "district",
-            "parent_id": parent_id,
-            "name_bn": name_bn,
-            "name_en": name_en,
-            "aliases": aliases,
-            "search_text": st,
-        })
+        locations.append(
+            {
+                "id": j,
+                "level": "district",
+                "parent_id": parent_id,
+                "name_bn": name_bn,
+                "name_en": name_en,
+                "aliases": aliases,
+                "search_text": st,
+            }
+        )
 
     # 3. Upazilas
     for k, upz in enumerate(upz_raw, start=1001):
@@ -129,15 +139,17 @@ def build_locations():
         search_str = " ".join([name_bn, name_en] + aliases)
         st = search_key(search_str)
 
-        locations.append({
-            "id": k,
-            "level": "upazila",
-            "parent_id": parent_id,
-            "name_bn": name_bn,
-            "name_en": name_en,
-            "aliases": aliases,
-            "search_text": st,
-        })
+        locations.append(
+            {
+                "id": k,
+                "level": "upazila",
+                "parent_id": parent_id,
+                "name_bn": name_bn,
+                "name_en": name_en,
+                "aliases": aliases,
+                "search_text": st,
+            }
+        )
 
     print(f"Generated {len(locations)} locations:")
     div_count = sum(1 for loc in locations if loc["level"] == "division")

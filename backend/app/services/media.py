@@ -23,17 +23,13 @@ from app.models.person import Person
 class StorageBackend(Protocol):
     """Abstract storage backend protocol (§1697, T3.6)."""
 
-    def save(self, key: str, data: bytes, content_type: str = "image/webp") -> str:
-        ...
+    def save(self, key: str, data: bytes, content_type: str = "image/webp") -> str: ...
 
-    def delete(self, key: str) -> bool:
-        ...
+    def delete(self, key: str) -> bool: ...
 
-    def get_url(self, key: str, expires_in_hours: int = PRESIGNED_URL_EXPIRY_HOURS) -> str:
-        ...
+    def get_url(self, key: str, expires_in_hours: int = PRESIGNED_URL_EXPIRY_HOURS) -> str: ...
 
-    def read(self, key: str) -> bytes | None:
-        ...
+    def read(self, key: str) -> bytes | None: ...
 
 
 class LocalStorageBackend:
@@ -184,7 +180,9 @@ def process_image_to_webp(
 def process_person_photo(image_bytes: bytes) -> tuple[bytes, bytes]:
     """Process uploaded photo into main (512px) and thumb (128px) WebP images."""
     if len(image_bytes) > PHOTO_MAX_BYTES:
-        raise BadRequestError(f"Image size exceeds maximum limit of {PHOTO_MAX_BYTES // (1024 * 1024)} MB")
+        raise BadRequestError(
+            f"Image size exceeds maximum limit of {PHOTO_MAX_BYTES // (1024 * 1024)} MB"
+        )
 
     main_webp = process_image_to_webp(image_bytes, max_size=PHOTO_MAX_SIZE_PX)
     thumb_webp = process_image_to_webp(image_bytes, max_size=PHOTO_THUMB_SIZE_PX)
