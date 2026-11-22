@@ -1,12 +1,13 @@
-from datetime import datetime, timedelta, timezone
 import hashlib
 import secrets
-from typing import Any
 import uuid
-from argon2 import PasswordHasher
-from argon2.exceptions import VerifyMismatchError
+from datetime import UTC, datetime, timedelta
+from typing import Any
+
 import jwt
 import pyotp
+from argon2 import PasswordHasher
+from argon2.exceptions import VerifyMismatchError
 
 from app.core.config import get_settings
 from app.core.constants import ACCESS_TOKEN_EXPIRE_MINUTES, REFRESH_TOKEN_EXPIRE_DAYS
@@ -43,7 +44,7 @@ def generate_refresh_token() -> str:
 
 def create_access_token(user_id: uuid.UUID, username: str) -> str:
     """Create short-lived JWT access token (15 minutes)."""
-    now = datetime.now(timezone.utc)
+    now = datetime.now(UTC)
     expires_delta = timedelta(minutes=ACCESS_TOKEN_EXPIRE_MINUTES)
     expire = now + expires_delta
 
@@ -76,7 +77,7 @@ def decode_access_token(token: str) -> dict[str, Any]:
 
 def calculate_refresh_token_expiry() -> datetime:
     """Calculate refresh token expiration datetime (30 days)."""
-    return datetime.now(timezone.utc) + timedelta(days=REFRESH_TOKEN_EXPIRE_DAYS)
+    return datetime.now(UTC) + timedelta(days=REFRESH_TOKEN_EXPIRE_DAYS)
 
 
 def generate_totp_secret() -> str:

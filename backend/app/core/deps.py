@@ -1,6 +1,6 @@
-from collections.abc import Generator
-from datetime import datetime, timezone
 import uuid
+from datetime import UTC, datetime
+
 from fastapi import Depends
 from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
 from slowapi import Limiter
@@ -43,7 +43,7 @@ def get_current_user(
         raise AuthenticationError("User does not exist", code="user_not_found")
 
     # Check lockout
-    now = datetime.now(timezone.utc)
+    now = datetime.now(UTC)
     if user.locked_until and user.locked_until > now:
         raise ForbiddenError("Account is temporarily locked", code="account_locked")
 

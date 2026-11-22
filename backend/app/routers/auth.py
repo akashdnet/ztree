@@ -1,4 +1,5 @@
-from datetime import datetime, timedelta, timezone
+from datetime import UTC, datetime, timedelta
+
 from fastapi import APIRouter, Depends, Request
 from sqlalchemy.orm import Session
 
@@ -48,7 +49,7 @@ router = APIRouter(prefix="/auth", tags=["Auth"])
 @limiter.limit(LOGIN_RATE_LIMIT)
 def login(request: Request, body: LoginRequest, db: Session = Depends(get_db)) -> TokenResponse:
     user = db.query(User).filter(User.username == body.username).first()
-    now = datetime.now(timezone.utc)
+    now = datetime.now(UTC)
 
     if not user:
         raise AuthenticationError("Invalid username or password", code="invalid_credentials")
@@ -106,7 +107,7 @@ def login(request: Request, body: LoginRequest, db: Session = Depends(get_db)) -
 def refresh_token(request: Request, body: RefreshRequest, db: Session = Depends(get_db)) -> TokenResponse:
     raw_token = body.refresh_token
     token_hashed = hash_token(raw_token)
-    now = datetime.now(timezone.utc)
+    now = datetime.now(UTC)
 
     token_record = db.query(RefreshToken).filter(RefreshToken.token_hash == token_hashed).first()
 
@@ -162,7 +163,7 @@ def logout(body: LogoutRequest, db: Session = Depends(get_db)) -> dict[str, str]
         token_hashed = hash_token(body.refresh_token)
         record = db.query(RefreshToken).filter(RefreshToken.token_hash == token_hashed).first()
         if record:
-            record.revoked_at = datetime.now(timezone.utc)
+            record.revoked_at = datetime.now(UTC)
             db.commit()
     return {"status": "logged_out"}
 
@@ -189,7 +190,7 @@ def change_password(
 
     current_user.password_hash = hash_password(body.new_password)
     # Revoke existing refresh tokens
-    now = datetime.now(timezone.utc)
+    now = datetime.now(UTC)
     db.query(RefreshToken).filter(RefreshToken.user_id == current_user.id).update(
         {"revoked_at": now}
     )

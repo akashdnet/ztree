@@ -1,6 +1,7 @@
-from datetime import datetime
 import uuid
-from pydantic import BaseModel, Field
+from datetime import datetime
+
+from pydantic import BaseModel, ConfigDict, Field
 
 from app.core.constants import PASSWORD_MIN_LENGTH
 
@@ -31,8 +32,7 @@ class UserResponse(BaseModel):
     totp_enabled: bool
     created_at: datetime
 
-    class Config:
-        from_attributes = True
+    model_config = ConfigDict(from_attributes=True)
 
 
 class ChangePasswordRequest(BaseModel):
