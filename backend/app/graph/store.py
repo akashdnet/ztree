@@ -205,10 +205,10 @@ class GraphStore:
             self._version = self.get_max_sync_seq(db)
             self._last_check = time.monotonic()
 
-    def ensure_fresh(self, db: Session) -> None:
+    def ensure_fresh(self, db: Session, force: bool = False) -> None:
         """Check if graph is fresh within TTL, otherwise re-check version and rebuild if needed."""
         now = time.monotonic()
-        if (now - self._last_check) < GRAPH_CACHE_TTL_SECONDS and self._version >= 0:
+        if not force and (now - self._last_check) < GRAPH_CACHE_TTL_SECONDS and self._version >= 0:
             return
 
         self._last_check = now

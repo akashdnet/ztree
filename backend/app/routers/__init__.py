@@ -1,6 +1,7 @@
 from app.routers import (
     auth,
     feed,
+    graph,
     group_links,
     groups,
     institutions,
@@ -15,6 +16,7 @@ from app.routers import (
 __all__ = [
     "auth",
     "feed",
+    "graph",
     "group_links",
     "groups",
     "institutions",

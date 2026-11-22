@@ -51,7 +51,6 @@ def test_graph_store_rebuild_and_ensure_fresh():
                 label_bn="বন্ধু",
                 label_en="Friend",
                 is_symmetric=True,
-                default_strength=3,
             )
             db.add(rt)
             db.commit()
