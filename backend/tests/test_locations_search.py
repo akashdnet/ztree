@@ -2,10 +2,13 @@ from fastapi.testclient import TestClient
 
 from app.core.db import SessionLocal
 from app.main import app
+from app.models.institution import Institution
 from app.models.location import Location
+from app.models.person import Person
 from app.models.relation_type import RelationType
 from app.seeds.load import load_all_seeds
 from app.services.search import get_location_descendant_ids
+from app.utils.uuid7 import uuid7
 
 client = TestClient(app)
 
@@ -132,7 +135,11 @@ def test_division_descendant_ids_query():
     db = SessionLocal()
     try:
         # Find Sylhet division ID
-        sylhet = db.query(Location).filter(Location.level == "division", Location.name_en == "Sylhet").first()
+        sylhet = (
+            db.query(Location)
+            .filter(Location.level == "division", Location.name_en == "Sylhet")
+            .first()
+        )
         assert sylhet is not None
 
         descendants = get_location_descendant_ids([sylhet.id], db)
@@ -141,5 +148,91 @@ def test_division_descendant_ids_query():
         assert len(descendants["districts"]) == 4
         # Sylhet division has > 35 upazilas
         assert len(descendants["upazilas"]) >= 35
+    finally:
+        db.close()
+
+
+def test_search_location_entities_and_para_village():
+    db = SessionLocal()
+    try:
+        # Find Sylhet division
+        sylhet = (
+            db.query(Location)
+            .filter(Location.level == "division", Location.name_en == "Sylhet")
+            .first()
+        )
+        assert sylhet is not None
+
+        # Create persons and institutions
+        p1 = Person(
+            id=uuid7(),
+            full_name="Sylhet Person",
+            division_id=sylhet.id,
+            para_village="কাজীপাড়া",
+        )
+        p2 = Person(
+            id=uuid7(),
+            full_name="Baghbari Person",
+            para_village="বাঘবাড়ি",
+        )
+        inst1 = Institution(
+            id=uuid7(),
+            name="Sylhet College",
+            type="school",
+            division_id=sylhet.id,
+            para_village="কাজীপাড়া",
+        )
+        inst2 = Institution(
+            id=uuid7(),
+            name="Village NGO",
+            type="ngo",
+            para_village="বাঘবাড়ি",
+        )
+        db.add_all([p1, p2, inst1, inst2])
+        db.commit()
+
+        # 1. Search by location query: "Sylhet"
+        res = client.get("/search/location", params={"q": "Sylhet"})
+        assert res.status_code == 200
+        data = res.json()
+        assert len(data["matched_locations"]) > 0
+        assert data["counts"]["persons"] >= 1
+        assert data["counts"]["institutions"] >= 1
+        person_ids = [p["id"] for p in data["persons"]]
+        inst_ids = [i["id"] for i in data["institutions"]]
+        assert str(p1.id) in person_ids
+        assert str(inst1.id) in inst_ids
+
+        # 2. Search by para_village: "কাজীপাড়া"
+        res_para = client.get("/search/location", params={"q": "কাজিপাড়া"})
+        assert res_para.status_code == 200
+        data_para = res_para.json()
+        para_person_ids = [p["id"] for p in data_para["persons"]]
+        para_inst_ids = [i["id"] for i in data_para["institutions"]]
+        assert str(p1.id) in para_person_ids
+        assert str(inst1.id) in para_inst_ids
+
+        # 3. Search by unique village: "বাঘবাড়ি"
+        res_v = client.get("/search/location", params={"q": "বাঘবাড়ি"})
+        assert res_v.status_code == 200
+        data_v = res_v.json()
+        v_person_ids = [p["id"] for p in data_v["persons"]]
+        v_inst_ids = [i["id"] for i in data_v["institutions"]]
+        assert str(p2.id) in v_person_ids
+        assert str(inst2.id) in v_inst_ids
+
+        # 4. Pagination limit
+        res_limit = client.get("/search/location", params={"q": "Sylhet", "limit": 1})
+        assert res_limit.status_code == 200
+        data_limit = res_limit.json()
+        assert len(data_limit["persons"]) <= 1
+        assert len(data_limit["institutions"]) <= 1
+
+        # Cleanup
+        db.delete(p1)
+        db.delete(p2)
+        db.delete(inst1)
+        db.delete(inst2)
+        db.commit()
     finally:
         db.close()

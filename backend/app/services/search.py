@@ -1,5 +1,8 @@
+import uuid
+from datetime import datetime
 from typing import Any
 
+from sqlalchemy import and_, func, or_
 from sqlalchemy.orm import Session
 
 from app.core.constants import (
@@ -7,7 +10,14 @@ from app.core.constants import (
     LOCATION_BEST_MATCH_MIN_SIM,
     LOCATION_TRIGRAM_THRESHOLD,
 )
+from app.core.errors import BadRequestError
+from app.core.pagination import decode_cursor
+from app.models.institution import Institution
 from app.models.location import Location
+from app.models.person import Person
+from app.schemas.institution import InstitutionResponse
+from app.schemas.person import PersonResponse
+from app.services.media import StorageBackend, get_person_photo_urls, get_storage_backend
 from app.utils.bn_text import fold_latin, generate_char_trigrams, search_key
 
 
@@ -83,15 +93,17 @@ def resolve_locations(q: str, db: Session) -> list[dict[str, Any]]:
             sim = best_sim
 
         if sim >= LOCATION_TRIGRAM_THRESHOLD:
-            candidates.append({
-                "id": loc.id,
-                "level": loc.level,
-                "parent_id": loc.parent_id,
-                "name_bn": loc.name_bn,
-                "name_en": loc.name_en,
-                "similarity": round(sim, 4),
-                "match_type": match_type,
-            })
+            candidates.append(
+                {
+                    "id": loc.id,
+                    "level": loc.level,
+                    "parent_id": loc.parent_id,
+                    "name_bn": loc.name_bn,
+                    "name_en": loc.name_en,
+                    "similarity": round(sim, 4),
+                    "match_type": match_type,
+                }
+            )
 
     # Sort descending by similarity
     candidates.sort(key=lambda x: x["similarity"], reverse=True)
@@ -105,7 +117,10 @@ def resolve_locations(q: str, db: Session) -> list[dict[str, Any]]:
     if len(top_candidates) > 1:
         best_sim = top_candidates[0]["similarity"]
         second_sim = top_candidates[1]["similarity"]
-        if best_sim >= LOCATION_BEST_MATCH_MIN_SIM and (best_sim - second_sim) >= LOCATION_BEST_MATCH_LEAD:
+        if (
+            best_sim >= LOCATION_BEST_MATCH_MIN_SIM
+            and (best_sim - second_sim) >= LOCATION_BEST_MATCH_LEAD
+        ):
             top_candidates = [top_candidates[0]]
 
     return top_candidates
@@ -124,19 +139,27 @@ def get_location_descendant_ids(location_ids: list[int], db: Session) -> dict[st
 
     # If division, fetch all child districts and grandchild upazilas
     if divisions:
-        child_districts = db.query(Location.id).filter(
-            Location.level == "district",
-            Location.parent_id.in_(divisions),
-        ).all()
+        child_districts = (
+            db.query(Location.id)
+            .filter(
+                Location.level == "district",
+                Location.parent_id.in_(divisions),
+            )
+            .all()
+        )
         for (d_id,) in child_districts:
             districts.add(d_id)
 
     # If district, fetch all child upazilas
     if districts:
-        child_upazilas = db.query(Location.id).filter(
-            Location.level == "upazila",
-            Location.parent_id.in_(districts),
-        ).all()
+        child_upazilas = (
+            db.query(Location.id)
+            .filter(
+                Location.level == "upazila",
+                Location.parent_id.in_(districts),
+            )
+            .all()
+        )
         for (u_id,) in child_upazilas:
             upazilas.add(u_id)
 
@@ -144,4 +167,181 @@ def get_location_descendant_ids(location_ids: list[int], db: Session) -> dict[st
         "divisions": divisions,
         "districts": districts,
         "upazilas": upazilas,
+    }
+
+
+def serialize_person(person: Person, storage: StorageBackend | None = None) -> PersonResponse:
+    """Serialize Person model instance to PersonResponse with photo presigned URLs."""
+    storage = storage or get_storage_backend()
+    p_url, p_thumb = get_person_photo_urls(person, storage)
+    resp = PersonResponse.model_validate(person)
+    resp.photo_url = p_url
+    resp.photo_thumb_url = p_thumb
+    return resp
+
+
+def serialize_institution(inst: Institution) -> InstitutionResponse:
+    """Serialize Institution model instance to InstitutionResponse."""
+    return InstitutionResponse.model_validate(inst)
+
+
+def search_location_entities(
+    q: str,
+    db: Session,
+    limit: int = 50,
+    cursor: str | None = None,
+    offset: int = 0,
+) -> dict[str, Any]:
+    """Search for locations, persons, and institutions by location query (§9.1).
+
+    1. Resolves query text to matching divisions/districts/upazilas.
+    2. Collects persons where division_id, district_id, or upazila_id matches,
+       or para_village matches (ILIKE or trigram similarity >= 0.45).
+    3. Collects institutions where division_id, district_id, or upazila_id matches,
+       or para_village matches.
+    4. Returns matched_locations, persons, institutions, groups, and counts.
+    """
+    if not q or not q.strip():
+        return {
+            "matched_locations": [],
+            "persons": [],
+            "institutions": [],
+            "groups": [],
+            "counts": {
+                "locations": 0,
+                "persons": 0,
+                "institutions": 0,
+                "groups": 0,
+            },
+        }
+
+    query_str = q.strip()
+    k = search_key(query_str)
+    kl = fold_latin(query_str)
+
+    # 1. Resolve locations
+    matched_locations = resolve_locations(query_str, db)
+    matched_ids = [m["id"] for m in matched_locations]
+
+    # Get descendant IDs for comprehensive location matching
+    descendants = get_location_descendant_ids(matched_ids, db)
+    all_loc_ids = (
+        descendants["divisions"]
+        | descendants["districts"]
+        | descendants["upazilas"]
+        | set(matched_ids)
+    )
+
+    # 2. Build para_village conditions
+    # Check ILIKE with search_key, query_str, or fold_latin, plus trigram similarity >= 0.45
+    person_para_conds = [
+        Person.para_village.ilike(f"%{k}%"),
+        Person.para_village.ilike(f"%{query_str}%"),
+        func.similarity(Person.para_village, query_str) >= 0.45,
+        func.similarity(Person.para_village, k) >= 0.45,
+    ]
+    if kl:
+        person_para_conds.append(Person.para_village.ilike(f"%{kl}%"))
+
+    inst_para_conds = [
+        Institution.para_village.ilike(f"%{k}%"),
+        Institution.para_village.ilike(f"%{query_str}%"),
+        func.similarity(Institution.para_village, query_str) >= 0.45,
+        func.similarity(Institution.para_village, k) >= 0.45,
+    ]
+    if kl:
+        inst_para_conds.append(Institution.para_village.ilike(f"%{kl}%"))
+
+    # 3. Build persons query
+    if all_loc_ids:
+        person_loc_conds = [
+            Person.division_id.in_(all_loc_ids),
+            Person.district_id.in_(all_loc_ids),
+            Person.upazila_id.in_(all_loc_ids),
+        ]
+        person_filter = or_(*person_loc_conds, *person_para_conds)
+    else:
+        person_filter = or_(*person_para_conds)
+
+    person_base = db.query(Person).filter(
+        Person.deleted_at.is_(None),
+        person_filter,
+    )
+    total_persons = person_base.count()
+
+    person_query = person_base
+    if cursor:
+        try:
+            cursor_k, cursor_id = decode_cursor(cursor)
+            cursor_dt = datetime.fromisoformat(cursor_k)
+            cursor_uuid = uuid.UUID(cursor_id)
+            person_query = person_query.filter(
+                or_(
+                    Person.created_at < cursor_dt,
+                    and_(Person.created_at == cursor_dt, Person.id < cursor_uuid),
+                )
+            )
+        except Exception as exc:
+            raise BadRequestError(f"Invalid cursor: {exc}") from exc
+    elif offset > 0:
+        person_query = person_query.offset(offset)
+
+    person_items = (
+        person_query.order_by(Person.created_at.desc(), Person.id.desc()).limit(limit).all()
+    )
+
+    # 4. Build institutions query
+    if all_loc_ids:
+        inst_loc_conds = [
+            Institution.division_id.in_(all_loc_ids),
+            Institution.district_id.in_(all_loc_ids),
+            Institution.upazila_id.in_(all_loc_ids),
+        ]
+        inst_filter = or_(*inst_loc_conds, *inst_para_conds)
+    else:
+        inst_filter = or_(*inst_para_conds)
+
+    inst_base = db.query(Institution).filter(
+        Institution.deleted_at.is_(None),
+        inst_filter,
+    )
+    total_institutions = inst_base.count()
+
+    inst_query = inst_base
+    if cursor:
+        try:
+            cursor_k, cursor_id = decode_cursor(cursor)
+            cursor_dt = datetime.fromisoformat(cursor_k)
+            cursor_uuid = uuid.UUID(cursor_id)
+            inst_query = inst_query.filter(
+                or_(
+                    Institution.created_at < cursor_dt,
+                    and_(Institution.created_at == cursor_dt, Institution.id < cursor_uuid),
+                )
+            )
+        except Exception as exc:
+            raise BadRequestError(f"Invalid cursor: {exc}") from exc
+    elif offset > 0:
+        inst_query = inst_query.offset(offset)
+
+    inst_items = (
+        inst_query.order_by(Institution.created_at.desc(), Institution.id.desc()).limit(limit).all()
+    )
+
+    # 5. Serialize entities
+    storage = get_storage_backend()
+    serialized_persons = [serialize_person(p, storage) for p in person_items]
+    serialized_institutions = [serialize_institution(inst) for inst in inst_items]
+
+    return {
+        "matched_locations": matched_locations,
+        "persons": serialized_persons,
+        "institutions": serialized_institutions,
+        "groups": [],
+        "counts": {
+            "locations": len(matched_locations),
+            "persons": total_persons,
+            "institutions": total_institutions,
+            "groups": 0,
+        },
     }
