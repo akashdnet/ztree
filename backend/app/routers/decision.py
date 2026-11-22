@@ -13,11 +13,14 @@ from app.schemas.decision import (
     ConflictSimulationRequest,
     ConflictSimulationResponse,
     FinancialRiskRadarResponse,
+    MediatorRequest,
+    MediatorResponse,
 )
 from app.services.decision.alliance import simulate_alliance_ripple
 from app.services.decision.conflict import simulate_conflict_ripple
 from app.services.decision.context import DecisionContext
 from app.services.decision.financial import get_financial_risk_radar
+from app.services.decision.mediators import find_mediators
 
 router = APIRouter(prefix="/decision", tags=["decision"])
 
@@ -61,5 +64,20 @@ def get_financial_risk_radar_endpoint(
     """Get Financial Risk Radar with chain default modeling (§13.3)."""
     ctx = DecisionContext(db=db, store=graph)
     return get_financial_risk_radar(ctx=ctx)
+
+
+@router.post("/mediators", response_model=MediatorResponse)
+@limiter.limit("20/minute")
+def post_mediators_endpoint(
+    payload: MediatorRequest,
+    request: Request,
+    db: Session = Depends(get_db),
+    graph: GraphStore = Depends(get_graph),
+    current_user: User = Depends(get_current_user),
+) -> MediatorResponse:
+    """Find and rank mediators or leverage intermediaries (§13.4)."""
+    ctx = DecisionContext(db=db, store=graph)
+    return find_mediators(payload=payload, ctx=ctx)
+
 
 

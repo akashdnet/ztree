@@ -147,3 +147,34 @@ class FinancialRiskRadarResponse(DecisionBaseResponse):
     summary_bn: str
 
 
+class MediatorRequest(BaseModel):
+    mode: str = "request"  # "request" | "mediate"
+    target_id: uuid.UUID
+    other_id: uuid.UUID | None = None
+
+
+class MediatorCandidate(BaseModel):
+    rank: int
+    person: DecisionPersonInfo
+    score: float
+    closeness_to_owner: float
+    tie_to_target: float
+    tie_to_other: float | None = None
+    influence_score: float
+    reliability_score: float
+    path_description: str
+    recommended_approach: str
+    reason: str
+
+
+class MediatorResponse(DecisionBaseResponse):
+    mode: str
+    target: DecisionPersonInfo
+    other: DecisionPersonInfo | None = None
+    candidates: list[MediatorCandidate]
+    excluded_count: int
+    summary_en: str
+    summary_bn: str
+
+
+
