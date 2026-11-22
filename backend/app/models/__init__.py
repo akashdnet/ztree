@@ -1,3 +1,4 @@
+from app.models.group import FamilyGroup, GroupLink, GroupMember
 from app.models.institution import Institution, PersonInstitution
 from app.models.location import Location
 from app.models.mixins import SyncMixin
@@ -18,4 +19,7 @@ __all__ = [
     "RelationshipHistory",
     "Institution",
     "PersonInstitution",
+    "FamilyGroup",
+    "GroupMember",
+    "GroupLink",
 ]
