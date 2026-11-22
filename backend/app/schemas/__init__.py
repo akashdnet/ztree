@@ -1,3 +1,10 @@
+from app.schemas.feed import (
+    FeedItemResponse,
+    FeedResponse,
+    FeedTab,
+    MentionSummary,
+    TargetSummary,
+)
 from app.schemas.group import (
     GroupCreate,
     GroupMemberCreate,
@@ -25,6 +32,15 @@ from app.schemas.institution import (
     PersonInstitutionResponse,
     PersonInstitutionUpdate,
 )
+from app.schemas.note import (
+    NoteCreate,
+    NoteMentionItem,
+    NotePinRequest,
+    NoteProfileResponse,
+    NoteResolveRequest,
+    NoteResponse,
+    NoteUpdate,
+)
 
 __all__ = [
     "InstitutionType",
@@ -48,4 +64,16 @@ __all__ = [
     "GroupMemberCreate",
     "GroupMemberMoveRequest",
     "GroupMemberResponse",
+    "FeedItemResponse",
+    "FeedResponse",
+    "FeedTab",
+    "TargetSummary",
+    "MentionSummary",
+    "NoteCreate",
+    "NoteMentionItem",
+    "NotePinRequest",
+    "NoteProfileResponse",
+    "NoteResolveRequest",
+    "NoteResponse",
+    "NoteUpdate",
 ]
