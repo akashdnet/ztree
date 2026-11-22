@@ -12,10 +12,12 @@ from app.schemas.decision import (
     AllianceSimulationResponse,
     ConflictSimulationRequest,
     ConflictSimulationResponse,
+    FinancialRiskRadarResponse,
 )
 from app.services.decision.alliance import simulate_alliance_ripple
 from app.services.decision.conflict import simulate_conflict_ripple
 from app.services.decision.context import DecisionContext
+from app.services.decision.financial import get_financial_risk_radar
 
 router = APIRouter(prefix="/decision", tags=["decision"])
 
@@ -46,4 +48,18 @@ def post_alliance_ripple_endpoint(
     """Run Alliance & Deal Ripple simulation for target person (§13.2)."""
     ctx = DecisionContext(db=db, store=graph)
     return simulate_alliance_ripple(target_id=payload.target_id, ctx=ctx)
+
+
+@router.get("/financial-radar", response_model=FinancialRiskRadarResponse)
+@limiter.limit("20/minute")
+def get_financial_risk_radar_endpoint(
+    request: Request,
+    db: Session = Depends(get_db),
+    graph: GraphStore = Depends(get_graph),
+    current_user: User = Depends(get_current_user),
+) -> FinancialRiskRadarResponse:
+    """Get Financial Risk Radar with chain default modeling (§13.3)."""
+    ctx = DecisionContext(db=db, store=graph)
+    return get_financial_risk_radar(ctx=ctx)
+
 

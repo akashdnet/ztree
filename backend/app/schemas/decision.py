@@ -108,3 +108,42 @@ class AllianceSimulationResponse(DecisionBaseResponse):
     summary_en: str
     summary_bn: str
 
+
+class DebtorRiskItem(BaseModel):
+    person: DecisionPersonInfo
+    amount_owed: float
+    overdue_amount: float
+    overdue_ratio: float
+    debts_owed_count: int
+    reliability_score: float
+    p_default: float
+    p_chain: float
+    chain_debtors: list[DecisionPersonInfo] = Field(default_factory=list)
+    expected_loss: float
+    risk_label: str  # "low" | "medium" | "high"
+    reason: str
+
+
+class PayableItem(BaseModel):
+    note_id: str
+    person: DecisionPersonInfo | None = None
+    institution_name: str | None = None
+    amount: float
+    due_date: str | None = None
+    days_left: int | None = None
+    is_overdue: bool
+    priority: str
+    body_snippet: str
+
+
+class FinancialRiskRadarResponse(DecisionBaseResponse):
+    receivable_total: float
+    payable_total: float
+    overdue_receivable: float
+    total_expected_loss: float
+    debtors: list[DebtorRiskItem]
+    payables_due_soon: list[PayableItem]
+    summary_en: str
+    summary_bn: str
+
+
