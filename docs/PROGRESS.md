@@ -30,12 +30,14 @@ Tracking progress according to `PROJECT_SPEC.md` Section 18.
 ---
 
 ## Phase 2: Locations & Bengali Text
-- [ ] **T2.1** `utils/bn_text.py` (normalize, fold, fold_latin, search_key, tests)
-- [ ] **T2.2** `utils/phone.py` + tests
-- [ ] **T2.3** Seed data (`bd_locations.json`, `relation_types.json`, idempotent loader)
-- [ ] **T2.4** Location & relation-types endpoints (`/locations`, `/relation-types`)
-- [ ] **T2.5** Location resolver & `GET /search/location`
-- [ ] **T2.6** Location resolver tests
+- [x] **T2.1** `utils/bn_text.py` (normalize, fold, fold_latin, search_key, tests)
+- [x] **T2.2** `utils/phone.py` + tests
+- [x] **T2.3** Seed data (`bd_locations.json`, `relation_types.json`, idempotent loader)
+- [x] **T2.4** Location & relation-types endpoints (`/locations`, `/relation-types`)
+- [x] **T2.5** Location resolver & `GET /search/location`
+- [x] **T2.6** Location resolver tests
+
+**Phase 2 DoD Status:** Satisfied (All criteria verified)
 
 ---
 
