@@ -344,5 +344,52 @@
       "confidence": "Confidence",
       "sample_size": "Sample Size"
     }
+  },
+  "decision": {
+    "title": "Decision Engine Lab",
+    "subtitle": "Interactive network simulation, deal impact, and strategic risk intelligence",
+    "disclaimer": "All simulation results are mathematical model estimates (is_estimate: true). Treat them as strategic decision-support suggestions, not definitive facts.",
+    "estimate_badge": "Estimate / Simulation",
+    "tabs": {
+      "conflict": "Conflict Ripple",
+      "alliance": "Alliance & Deals",
+      "financial": "Financial Radar",
+      "mediators": "Mediator Finder"
+    },
+    "conflict": {
+      "select_target": "Select Target Person",
+      "simulate_btn": "Simulate Conflict Ripple",
+      "crossfire_title": "Crossfire List (Contacts in the Middle)",
+      "exposure_title": "Institutional Exposure",
+      "retaliation_title": "Retaliation Risk",
+      "silver_lining_title": "Silver Lining (Enemy-of-Enemy Allies)",
+      "spotlight_btn": "Simulate in Spotlight"
+    },
+    "alliance": {
+      "select_target": "Select Deal / Alliance Partner",
+      "simulate_btn": "Simulate Alliance Ripple",
+      "gains_title": "Gains (New Access & Opportunities)",
+      "losses_title": "Hidden Losses (Internal Friction Points)",
+      "net_title": "Net Indicator",
+      "indicative_only": "indicative only"
+    },
+    "financial": {
+      "receivables": "Total Receivables",
+      "payables": "Total Payables",
+      "overdue": "Overdue Receivables",
+      "expected_loss": "Total Expected Loss",
+      "debtors_title": "Ranked Debtors",
+      "payables_title": "Payables Due Soon (Within 14 Days)",
+      "chain_risk": "Chain Default Risk"
+    },
+    "mediators": {
+      "mode_request": "Request / Get Work Done",
+      "mode_mediate": "Resolve Conflict",
+      "target_label": "Target Person",
+      "other_label": "Conflicting Party (Other)",
+      "find_btn": "Find Mediators",
+      "top_mediators": "Top Ranked Mediators",
+      "excluded_badge": "conflicted persons excluded"
+    }
   }
 }

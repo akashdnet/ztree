@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useMemo, useCallback } from 'react';
+import { useSearchParams } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
 import { useTranslation } from 'react-i18next';
 import {
@@ -56,6 +57,22 @@ export function GraphPage(): React.ReactElement {
 
   // Path spotlight state
   const [highlightedPath, setHighlightedPath] = useState<PathResponse | null>(null);
+
+  // URL search params for Spotlight navigation from Decision Lab
+  const [searchParams] = useSearchParams();
+  const paramCenter = searchParams.get('center');
+  const paramHighlight = searchParams.get('highlight');
+  const [decisionHighlights, setDecisionHighlights] = useState<Set<string> | null>(null);
+
+  useEffect(() => {
+    if (paramCenter) {
+      setCenterPersonId(paramCenter);
+      setFilters((prev) => ({ ...prev, depth: 2 }));
+    }
+    if (paramHighlight) {
+      setDecisionHighlights(new Set(paramHighlight.split(',').filter(Boolean)));
+    }
+  }, [paramCenter, paramHighlight]);
 
   // Filter state
   const [filters, setFilters] = useState<GraphFilterState>({
@@ -155,12 +172,23 @@ export function GraphPage(): React.ReactElement {
       const centerX = 500;
       const centerY = 400;
 
-      const pathNodeIds = spotlight?.found ? new Set(spotlight.path_nodes.map((n) => n.id)) : null;
+      const pathNodeIds = spotlight?.found
+        ? new Set(spotlight.path_nodes.map((n) => n.id))
+        : decisionHighlights;
       const pathEdgeKeys = spotlight?.found
         ? new Set(
             spotlight.path_edges.map(
               (e) => `${min(e.source, e.target)}:${max(e.source, e.target)}`
             )
+          )
+        : decisionHighlights
+        ? new Set(
+            rawEdges
+              .filter(
+                (e) =>
+                  decisionHighlights.has(e.source) && decisionHighlights.has(e.target)
+              )
+              .map((e) => `${min(e.source, e.target)}:${max(e.source, e.target)}`)
           )
         : null;
 
@@ -287,7 +315,7 @@ export function GraphPage(): React.ReactElement {
       setNodes(layoutNodes);
       setEdges(layoutEdges);
     },
-    [setNodes, setEdges]
+    [setNodes, setEdges, decisionHighlights]
   );
 
   // Update layout when graphData or spotlight changes
@@ -302,7 +330,7 @@ export function GraphPage(): React.ReactElement {
         highlightedPath
       );
     }
-  }, [graphData, highlightedPath, computeRadialLayout]);
+  }, [graphData, highlightedPath, decisionHighlights, computeRadialLayout]);
 
   // Handle node click -> open Inspector Drawer
   const handleNodeClick = (_: React.MouseEvent, node: Node) => {

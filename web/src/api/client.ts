@@ -315,6 +315,192 @@ export interface DossierResponse {
   sections: DossierSection[];
 }
 
+export interface DecisionPersonInfo {
+  id: string;
+  full_name: string;
+  occupation?: string | null;
+  photo_thumb_url?: string | null;
+  is_ego?: boolean;
+}
+
+export interface CrossfirePerson {
+  person: DecisionPersonInfo;
+  closeness: number;
+  tie_to_target: number;
+  crossfire_score: number;
+  relationship_category: string;
+  reason: string;
+}
+
+export interface InstitutionExposure {
+  institution_id: string;
+  institution_name: string;
+  institution_type: string;
+  is_owner_linked: boolean;
+  owner_circle_members: DecisionPersonInfo[];
+  closeness_sum: number;
+}
+
+export interface RetaliationRisk {
+  score: number;
+  label: 'low' | 'medium' | 'high';
+  influence_contribution: number;
+  allies_count: number;
+  allies_contribution: number;
+  leverage_score: number;
+  leverage_contribution: number;
+  payable_amount: number;
+  holds_power_over_circle: boolean;
+  explanation: string;
+}
+
+export interface SilverLiningOpponent {
+  person: DecisionPersonInfo;
+  conflict_strength_with_target: number;
+  closeness_to_owner: number;
+  reason: string;
+}
+
+export interface ConflictSimulationResponse {
+  is_estimate: boolean;
+  generated_at: string;
+  highlight_node_ids: string[];
+  target: DecisionPersonInfo;
+  crossfire_list: CrossfirePerson[];
+  institutional_exposure: InstitutionExposure[];
+  exposure_score: number;
+  retaliation_risk: RetaliationRisk;
+  silver_lining: SilverLiningOpponent[];
+  summary_en: string;
+  summary_bn: string;
+}
+
+export interface AllianceGainItem {
+  person: DecisionPersonInfo;
+  tie_to_target: number;
+  closeness_to_owner: number;
+  influence_score: number;
+  has_business_power_edge: boolean;
+  gain_score: number;
+  reason: string;
+}
+
+export interface AllianceLossItem {
+  person: DecisionPersonInfo;
+  target_conflict_person: DecisionPersonInfo;
+  is_direct_target_conflict: boolean;
+  conflict_strength: number;
+  closeness_to_owner: number;
+  loss_score: number;
+  reason: string;
+}
+
+export interface AllianceSimulationResponse {
+  is_estimate: boolean;
+  generated_at: string;
+  highlight_node_ids: string[];
+  target: DecisionPersonInfo;
+  gains: AllianceGainItem[];
+  gain_sum: number;
+  losses: AllianceLossItem[];
+  loss_sum: number;
+  net: number;
+  net_normalized: number;
+  net_label: string;
+  summary_en: string;
+  summary_bn: string;
+}
+
+export interface DebtorRiskItem {
+  person: DecisionPersonInfo;
+  amount_owed: number;
+  overdue_amount: number;
+  overdue_ratio: number;
+  debts_owed_count: number;
+  reliability_score: number;
+  p_default: number;
+  p_chain: number;
+  chain_debtors: DecisionPersonInfo[];
+  expected_loss: number;
+  risk_label: 'low' | 'medium' | 'high';
+  reason: string;
+}
+
+export interface PayableItem {
+  note_id: string;
+  person?: DecisionPersonInfo | null;
+  institution_name?: string | null;
+  amount: number;
+  due_date?: string | null;
+  days_left?: number | null;
+  is_overdue: boolean;
+  priority: string;
+  body_snippet: string;
+}
+
+export interface FinancialRiskRadarResponse {
+  is_estimate: boolean;
+  generated_at: string;
+  highlight_node_ids: string[];
+  receivable_total: number;
+  payable_total: number;
+  overdue_receivable: number;
+  total_expected_loss: number;
+  debtors: DebtorRiskItem[];
+  payables_due_soon: PayableItem[];
+  summary_en: string;
+  summary_bn: string;
+}
+
+export interface MediatorCandidate {
+  rank: number;
+  person: DecisionPersonInfo;
+  score: number;
+  closeness_to_owner: number;
+  tie_to_target: number;
+  tie_to_other?: number | null;
+  influence_score: number;
+  reliability_score: number;
+  path_description: string;
+  recommended_approach: string;
+  reason: string;
+}
+
+export interface MediatorResponse {
+  is_estimate: boolean;
+  generated_at: string;
+  highlight_node_ids: string[];
+  mode: 'request' | 'mediate';
+  target: DecisionPersonInfo;
+  other?: DecisionPersonInfo | null;
+  candidates: MediatorCandidate[];
+  excluded_count: number;
+  summary_en: string;
+  summary_bn: string;
+}
+
+export const decisionApi = {
+  simulateConflict: (targetId: string) =>
+    apiFetch<ConflictSimulationResponse>('/api/v1/decision/conflict', {
+      method: 'POST',
+      body: JSON.stringify({ target_id: targetId }),
+    }),
+  simulateAlliance: (targetId: string) =>
+    apiFetch<AllianceSimulationResponse>('/api/v1/decision/alliance', {
+      method: 'POST',
+      body: JSON.stringify({ target_id: targetId }),
+    }),
+  getFinancialRadar: () =>
+    apiFetch<FinancialRiskRadarResponse>('/api/v1/decision/financial-radar'),
+  findMediators: (mode: 'request' | 'mediate', targetId: string, otherId?: string) =>
+    apiFetch<MediatorResponse>('/api/v1/decision/mediators', {
+      method: 'POST',
+      body: JSON.stringify({ mode, target_id: targetId, other_id: otherId || null }),
+    }),
+};
+
+
+
 const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || '';
 
 let accessToken: string | null = typeof window !== 'undefined' ? sessionStorage.getItem('pg_access_token') : null;
