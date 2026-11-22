@@ -476,3 +476,93 @@ def closeness_from(
 
     return {k: round(v, 4) for k, v in best_prod.items()}
 
+
+def compute_ties_from(
+    adj: dict[str, list[Any]],
+    src: str,
+    hop2_factor: float = 0.5,
+) -> dict[str, float]:
+    """Strongest positive path product from `src` (<= 2 hops, hop-2 multiplied by 0.5) (§13).
+
+    Tie(T, P):
+    - Hop 0: Tie(T, T) = 1.0
+    - Hop 1: w1 = edge.weight
+    - Hop 2: w1 * w2 * hop2_factor
+    Tie(T, P) is the max over all positive paths <= 2 hops.
+    """
+    if src not in adj:
+        return {src: 1.0}
+
+    ties: dict[str, float] = {src: 1.0}
+
+    # Hop 1
+    hop1_weights: dict[str, float] = {}
+    for e in adj.get(src, []):
+        if e.status != "ended" and e.category != "conflict" and e.weight > 0:
+            v = e.target_id
+            w = float(e.weight)
+            if w > hop1_weights.get(v, 0.0):
+                hop1_weights[v] = w
+
+    for v, w in hop1_weights.items():
+        ties[v] = max(ties.get(v, 0.0), w)
+
+    # Hop 2
+    for k, w1 in hop1_weights.items():
+        for e2 in adj.get(k, []):
+            if e2.status != "ended" and e2.category != "conflict" and e2.weight > 0:
+                p = e2.target_id
+                if p == src:
+                    continue
+                w2 = float(e2.weight)
+                val = w1 * w2 * hop2_factor
+                if val > ties.get(p, 0.0):
+                    ties[p] = val
+
+    return {k: round(v, 4) for k, v in ties.items()}
+
+
+def compute_influence_scores(
+    adj: dict[str, list[Any]],
+) -> dict[str, float]:
+    """Compute raw network influence for each node (§10.2).
+
+    influence(u) = weighted_degree(u) + 0.5 * sum_{v in N_pos(u)} (weighted_degree(v) / max(1, degree(v)))
+    """
+    from collections import defaultdict
+
+    w_deg: dict[str, float] = defaultdict(float)
+    deg: dict[str, int] = defaultdict(int)
+
+    for u, edges in adj.items():
+        for e in edges:
+            if e.category != "conflict" and e.status != "ended" and e.weight > 0:
+                w_deg[u] += float(e.strength)
+                deg[u] += 1
+
+    inf: dict[str, float] = {}
+    for u in adj.keys():
+        neigh_sum = 0.0
+        for e in adj.get(u, []):
+            if e.category != "conflict" and e.status != "ended" and e.weight > 0:
+                v = e.target_id
+                neigh_sum += w_deg[v] / max(1, deg[v])
+        inf[u] = w_deg[u] + 0.5 * neigh_sum
+
+    return inf
+
+
+def compute_normalized_influence(
+    adj: dict[str, list[Any]],
+) -> dict[str, float]:
+    """Compute influence normalized to [0.0, 1.0] (§13)."""
+    raw = compute_influence_scores(adj)
+    if not raw:
+        return {}
+
+    max_val = max(raw.values()) if raw else 0.0
+    if max_val <= 0.0:
+        return {k: 0.0 for k in raw.keys()}
+
+    return {k: round(v / max_val, 4) for k, v in raw.items()}
+
