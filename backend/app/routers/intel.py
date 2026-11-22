@@ -7,8 +7,9 @@ from app.core.db import get_db
 from app.core.deps import get_current_user, limiter
 from app.graph.store import GraphStore, get_graph
 from app.models.user import User
-from app.schemas.intel import AlertsResponse
+from app.schemas.intel import AlertsResponse, StressClusterResponse
 from app.services.intel.alerts import compute_alerts
+from app.services.intel.clusters import compute_stress_clusters
 
 router = APIRouter(prefix="/intel", tags=["intel"])
 
@@ -21,5 +22,17 @@ def get_alerts_endpoint(
     graph: GraphStore = Depends(get_graph),
     current_user: User = Depends(get_current_user),
 ) -> AlertsResponse:
-    """Retrieve signed-graph alerts including double agents and opponent-circle risks (§12.2.1-2)."""
+    """Retrieve signed-graph alerts including double agents, opponent risks, and auto-clusters (§12.2)."""
     return compute_alerts(store=graph, db=db)
+
+
+@router.get("/stress-clusters", response_model=StressClusterResponse)
+@limiter.limit("30/minute")
+def get_stress_clusters_endpoint(
+    request: Request,
+    db: Session = Depends(get_db),
+    graph: GraphStore = Depends(get_graph),
+    current_user: User = Depends(get_current_user),
+) -> StressClusterResponse:
+    """Retrieve stress clusters over strained and conflict edges with severity scoring (§12.3.7)."""
+    return compute_stress_clusters(store=graph, db=db)

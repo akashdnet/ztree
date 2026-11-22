@@ -40,7 +40,41 @@ class OpponentCircleRiskAlert(BaseModel):
     infiltrated_neighbors: list[OpponentNeighbor]
 
 
+class AutoClusterAlert(BaseModel):
+    key: str
+    community_id: int
+    size: int
+    members: list[AlertPersonInfo]
+    suggested_name: str
+    suggested_kind: str
+    coverage_ratio: float
+
+
+class StressClusterEdge(BaseModel):
+    source: str
+    target: str
+    category: str
+    status: str
+    strength: int
+
+
+class StressClusterItem(BaseModel):
+    key: str
+    size: int
+    severity: int
+    urgent_unresolved_count: int
+    negative_notes_count: int
+    members: list[AlertPersonInfo]
+    edges: list[StressClusterEdge]
+
+
+class StressClusterResponse(BaseModel):
+    clusters: list[StressClusterItem]
+    total_clusters: int
+
+
 class AlertsResponse(BaseModel):
     double_agents: list[DoubleAgentAlert]
     opponent_risks: list[OpponentCircleRiskAlert]
+    auto_clusters: list[AutoClusterAlert] = Field(default_factory=list)
     total_alerts: int
