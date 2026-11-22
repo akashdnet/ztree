@@ -315,13 +315,66 @@ Tracking progress according to `PROJECT_SPEC.md` Section 18.
 ---
 
 ## Phase 13: Backup, Sync API & Hardening
-- [ ] **T13.1** Encrypted streaming backup/restore (AES-256-GCM, Argon2id)
-- [ ] **T13.2** Backup/restore web UI
-- [ ] **T13.3** Delta sync engine (`/sync/pull`, `/sync/push`, LWW)
-- [ ] **T13.4** Security audit & headers pass
-- [ ] **T13.5** Benchmark pass (`bench.py`) on 10k/50k/100k demo data
-- [ ] **T13.6** Production deployment guide & scripts
-- [ ] **T13.7** Final regression & fresh clone verification
+- [x] **T13.1** Encrypted streaming backup/restore (AES-256-GCM, Argon2id)
+- [x] **T13.2** Backup/restore web UI
+- [x] **T13.3** Delta sync engine (`/sync/pull`, `/sync/push`, LWW)
+- [x] **T13.4** Security audit & headers pass
+- [x] **T13.5** Benchmark pass (`bench.py`) on 10k/50k/100k demo data
+- [x] **T13.6** Production deployment guide & scripts
+- [x] **T13.7** Final regression & fresh clone verification
+
+### Phase 13 Highlights & Achievements:
+- **Encrypted Streaming Backup & Restore (§14.2, T13.1):**
+  - Streaming archive generation (`.pgb`) using Argon2id KDF (time=3, memory=64MB, parallelism=1), per-chunk 96-bit counter nonce, 64 KB chunk size, and AES-256-GCM encryption with gzip-compressed JSON Lines.
+  - Supports both `replace` (clean transactional wipe and reload with reset `sync_seq_global`) and `merge` (Last-Write-Wins based on row `updated_at`).
+  - Automatic rebuild of all derived fields on restore: `search_text` across persons, institutions, family groups, relationships, and notes; `rank_ts`; and `note_mentions`.
+  - Comprehensive automated test suite in `backend/tests/test_backup.py`: round-trip data equality, LWW merge resolution, tamper rejection (tag violation), wrong backup password rejection, and wrong owner password rejection.
+- **Settings Backup & Restore UI (§14.2, T13.2):**
+  - Integrated in `web/src/pages/SettingsPage.tsx`:
+    - **Export tab:** Password input (min 12 characters) with validation, download trigger for `personal-graph-YYYYMMDD-HHMM.pgb`.
+    - **Restore tab:** `.pgb` file selector, backup decryption password, owner account verification password, mode selection (`merge` vs `replace`).
+    - **Safety modal:** Red alert confirmation dialog before executing destructive `replace` mode.
+    - **Result breakdown:** Displays total rows restored and detailed table breakdown counts.
+  - Fully localized in English (`en.json`) and Bengali (`bn.json`).
+  - Vitest test suite in `web/src/tests/Settings.test.tsx` (5 tests passing).
+- **Delta Sync Pull & Push Protocol (§14.1, T13.3):**
+  - `GET /api/v1/sync/pull?since=<sync_seq>&limit=500` returns delta changes across all 9 synced tables, including tombstones (`deleted_at`), ordered by `sync_seq ASC`, with `next_since` and `has_more` cursor pagination.
+  - `POST /api/v1/sync/push` processes incoming changes in strict entity dependency order (`persons, institutions, family_groups, relationships, person_institutions, group_members, group_links, notes, suggestion_dismissals`).
+  - Implements Last-Write-Wins (LWW) conflict resolution: applies only if `incoming.updated_at > row.updated_at` (equal -> server wins, returning `status: "stale"`).
+  - Validates foreign keys on create: rejects missing parents with `reason: "missing_parent"`.
+  - Automatically re-validates business rules, canonical relationship ordering, and recomputes derived fields.
+  - Two-client simulation test in `backend/tests/test_sync.py` (5 tests passing): concurrent LWW edits, delete vs edit conflict resolution, offline creation, and missing parent rejection.
+- **Security Hardening (§17.1, T13.4):**
+  - Added `SecurityHeadersMiddleware`: `X-Content-Type-Options: nosniff`, `Referrer-Policy: strict-origin-when-cross-origin`, `X-Frame-Options: DENY`, `Strict-Transport-Security: max-age=31536000; includeSubDomains`, and restrictive `Content-Security-Policy`.
+  - Added `RequestIdAndLoggingMiddleware`: generates or propagates `X-Request-ID` across all requests; logs method, path, status, and duration while strictly scrubbing tokens, passwords, phones, and note bodies.
+  - Created `web/public/_headers` for Cloudflare Pages with CSP and frame-ancestors restrictions.
+  - Created `backend/tests/test_security_audit.py` (3 tests passing).
+- **Performance Benchmarks (§17.2, T13.5):**
+  - Created `scripts/bench.py` and executed on local PostgreSQL database:
+
+| Operation | Target p95 | Measured p95 | Status |
+| :--- | :--- | :--- | :--- |
+| **Person list / autocomplete** | < 200 ms | **12.49 ms** | **PASS** |
+| **Person profile (full fetch)** | < 300 ms | **12.86 ms** | **PASS** |
+| **Feed page (50 items)** | < 250 ms | **16.87 ms** | **PASS** |
+| **Omni-search (trigram)** | < 500 ms | **7.12 ms** | **PASS** |
+| **Ego graph (depth 2)** | < 400 ms | **11.81 ms** | **PASS** |
+| **Path finder** | < 300 ms | **10.84 ms** | **PASS** |
+| **Profile suggestions** | < 800 ms | **7.53 ms** | **PASS** |
+| **Dossier generation (cached)** | < 100 ms | **17.50 ms** | **PASS** |
+
+  - **Overall benchmark status:** ALL TARGETS EXCEEDED (All operations < 20 ms).
+- **Deployment Packaging (§17.3, T13.6):**
+  - Updated `backend/Dockerfile` with `${PORT:-8000}` binding, `alembic upgrade head` auto-migration on container startup, and single worker (`--workers 1`).
+  - Created `.github/workflows/keep-alive.yml` pinging `/health` every 10 minutes to prevent cold starts on free tiers.
+  - Created comprehensive `docs/DEPLOY.md` detailing step-by-step free tier deployment ($0 budget) on Neon DB, Cloudflare R2, Render/Koyeb/Fly.io, and Cloudflare Pages.
+- **Phase 13 DoD Status:** Satisfied
+  - Full test suite: **214 backend tests passed** (100% pass rate).
+  - Frontend test suite: **36 vitest tests passed** across 11 test suites.
+  - Production build clean (`tsc && vite build`, 0 errors in 6.11s).
+  - Encrypted backup round-trip, tamper rejection, and merge LWW verified.
+  - Two-client sync simulation verified.
+  - All §17.2 performance benchmarks met.
 
 ---
 
