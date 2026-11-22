@@ -80,13 +80,21 @@ Tracking progress according to `PROJECT_SPEC.md` Section 18.
 ---
 
 ## Phase 5: Family Groups
-- [ ] **T5.1** Models & migrations (`family_groups`, `group_members`, `group_links`)
-- [ ] **T5.2** Group hierarchy, sub-groups (depth ≤ 3), root denormalization
-- [ ] **T5.3** Membership with family validation & atomic move
-- [ ] **T5.4** Group links CRUD
-- [ ] **T5.5** Political circles & friend gangs
-- [ ] **T5.6** Person groups & group tree endpoints
-- [ ] **T5.7** Group hierarchy & validation tests
+- [x] **T5.1** Models & migrations (`family_groups`, `group_members`, `group_links` with partial unique indexes and sync triggers)
+- [x] **T5.2** Group hierarchy, sub-groups (depth ≤ 3), root denormalization, tree retrieval, and effective members
+- [x] **T5.3** Membership with family validation (§12.1), unique-per-tree constraint, remove, and atomic move
+- [x] **T5.4** Group links CRUD, bilingual label mapping (শ্বশুরবাড়ি / মামাবাড়ি / বংশের শাখা / শাখা / অন্যান্য), and validation
+- [x] **T5.5** Political circles & friend gangs kinds (no family validation restriction) with unified CRUD
+- [x] **T5.6** Person groups endpoint `GET /persons/{id}/groups` & group tree endpoint `GET /groups/{id}/tree`
+- [x] **T5.7** Comprehensive test suite: family validation matrix, unique-per-tree, atomic move without duplicate conflict, effective members calculation, depth limit, and cascade soft-delete
+
+**Phase 5 DoD Status:** Satisfied
+- All family validation rules enforced at API level (§12.1): empty tree allows self or person with >=1 active family relationship; non-empty tree requires active family relationship with an existing tree member; non-family groups have no restriction.
+- Max depth <= 3 and family-only sub-group constraints enforced with 422 errors.
+- Atomic member moves between sub-groups succeed in a single transaction without unique index conflicts.
+- Group links round trip and bilingual labels verified.
+- All 132 backend tests pass with 88% overall test coverage.
+- Frontend builds cleanly (`tsc && vite build`).
 
 ---
 
