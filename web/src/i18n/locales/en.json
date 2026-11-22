@@ -196,6 +196,19 @@
     "light": "Light",
     "dark": "Dark",
     "system": "System",
-    "about": "About System"
+    "about": "About System",
+    "password_success": "Password changed successfully.",
+    "password_mismatch": "New passwords do not match.",
+    "password_min_length": "New password must be at least 12 characters.",
+    "totp_enabled_status": "2FA is currently active and protecting your account.",
+    "totp_disabled_status": "2FA is not enabled. We recommend enabling it for increased security.",
+    "totp_scan_instructions": "Scan the QR code below with your authenticator app (Google Authenticator, Aegis, 1Password):",
+    "totp_enter_code": "Enter 6-digit code from your authenticator app:",
+    "totp_verify_button": "Verify & Enable 2FA",
+    "totp_success_enabled": "Two-Factor Authentication has been successfully enabled.",
+    "totp_success_disabled": "Two-Factor Authentication has been disabled.",
+    "totp_disable_prompt": "Enter your account password to confirm disabling 2FA:",
+    "secret_key": "Secret Key",
+    "copied": "Copied!"
   }
 }
