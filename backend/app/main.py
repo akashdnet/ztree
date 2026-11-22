@@ -1,4 +1,7 @@
+import logging
 import os
+import time
+import uuid
 from pathlib import Path
 from typing import Any
 
@@ -101,6 +104,33 @@ app.add_middleware(
 )
 
 
+logger = logging.getLogger("personal_graph.api")
+
+
+# Request ID & Safe Logging Middleware (§17.1)
+class RequestIdAndLoggingMiddleware(BaseHTTPMiddleware):
+    async def dispatch(self, request: Request, call_next: Any) -> Response:
+        req_id = request.headers.get("X-Request-ID") or str(uuid.uuid4())
+        request.state.request_id = req_id
+        start_time = time.perf_counter()
+
+        response = await call_next(request)
+
+        duration_ms = (time.perf_counter() - start_time) * 1000
+        response.headers["X-Request-ID"] = req_id
+
+        # Safe scrubbed audit logging: never logs authorization, passwords, phones, or note bodies
+        logger.info(
+            "request_id=%s method=%s path=%s status=%d duration_ms=%.2f",
+            req_id,
+            request.method,
+            request.url.path,
+            response.status_code,
+            duration_ms,
+        )
+        return response
+
+
 # Security headers middleware (§17.1)
 class SecurityHeadersMiddleware(BaseHTTPMiddleware):
     async def dispatch(self, request: Request, call_next: Any) -> Response:
@@ -108,10 +138,13 @@ class SecurityHeadersMiddleware(BaseHTTPMiddleware):
         response.headers["X-Content-Type-Options"] = "nosniff"
         response.headers["Referrer-Policy"] = "strict-origin-when-cross-origin"
         response.headers["X-Frame-Options"] = "DENY"
+        response.headers["Strict-Transport-Security"] = "max-age=31536000; includeSubDomains"
+        response.headers["Content-Security-Policy"] = "default-src 'none'; frame-ancestors 'none';"
         return response
 
 
 app.add_middleware(SecurityHeadersMiddleware)
+app.add_middleware(RequestIdAndLoggingMiddleware)
 
 
 @app.get("/health", tags=["Ops"])
