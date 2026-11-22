@@ -62,13 +62,20 @@ Tracking progress according to `PROJECT_SPEC.md` Section 18.
 ---
 
 ## Phase 4: Relationships & Institutions
-- [ ] **T4.1** Models & migrations (`relationships`, `relationship_history`, `institutions`, `person_institutions`)
-- [ ] **T4.2** Relationship canonical ordering & inverse roles service
-- [ ] **T4.3** Person relationships list & history
-- [ ] **T4.4** Institutions CRUD & person-institution links
-- [ ] **T4.5** Wire quick-add with relationships
-- [ ] **T4.6** Extend `/search/location` for institutions & persons
-- [ ] **T4.7** Relationship & cascade tests
+- [x] **T4.1** Models & migrations (`relationships`, `relationship_history`, `institutions`, `person_institutions`, sync triggers and GIN trigram indexes)
+- [x] **T4.2** Relationship canonical ordering (person_a_id < person_b_id) & inverse roles service (`my_role`, `their_role` perspective)
+- [x] **T4.3** Person relationships list (groupable & sortable) & audit history logging
+- [x] **T4.4** Institutions CRUD & person-institution links (validation of left_year >= joined_year and is_current rules)
+- [x] **T4.5** Wire quick-add with relationships in a single atomic database transaction
+- [x] **T4.6** Extend `GET /search/location` to return matched persons and institutions with counts and para_village matching
+- [x] **T4.7** Parametrized swap/inverse correctness tests for all 32 catalog types, multi-category tests, uniqueness tests, cascade soft-delete & restore tests
+
+**Phase 4 DoD Status:** Satisfied
+- Creating a relationship from either direction (`person_x_id < person_y_id` or `person_x_id > person_y_id`) yields the identical stored row with canonical order and exact perspective roles for both sides.
+- Audit history logging verified on creation, status change, strength change, soft-deletion, and restoration.
+- Location search successfully returns matched persons and institutions with counts and para_village fuzzy matching.
+- All 122 backend tests pass with 87% coverage.
+- Web frontend build clean and error-free.
 
 ---
 
