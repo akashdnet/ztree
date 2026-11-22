@@ -223,13 +223,51 @@ Tracking progress according to `PROJECT_SPEC.md` Section 18.
 ---
 
 ## Phase 11: Signed Graph, Behavior & Dossier
-- [ ] **T11.1** Signed-graph alerts (Double agent, Opponent circle)
-- [ ] **T11.2** Auto-clustering suggestions & stress clusters
-- [ ] **T11.3** Duplicate finder & transactional profile merge
-- [ ] **T11.4** Behavioral metrics (Reliability, Volatility, Defection, etc.)
-- [ ] **T11.5** Time-pattern analysis
-- [ ] **T11.6** Rule-based Dossier with evidence links & cache
-- [ ] **T11.7** Frontend Insights tab, Alerts page, Dossier view
+- [x] **T11.1** Signed-graph alerts (Double agent, Opponent circle)
+- [x] **T11.2** Auto-clustering suggestions & stress clusters
+- [x] **T11.3** Duplicate finder & transactional profile merge
+- [x] **T11.4** Behavioral metrics (Reliability, Volatility, Defection, etc.)
+- [x] **T11.5** Time-pattern analysis
+- [x] **T11.6** Rule-based Dossier with evidence links & cache
+- [x] **T11.7** Frontend Insights tab, Alerts page, Dossier view
+
+**Phase 11 DoD Status:** Satisfied
+- **Signed-Graph Balance & Threat Alerts (§12.2):**
+  - Double agent detection: structural strain on triangles with 2 positive ties and 1 conflict edge; severity scoring scaled by closeness to owner / inner-circle (≥ 0.3 high, else medium).
+  - Opponent circle infiltration risk: identifies contacts of adversaries possessing strong paths to owner's inner circle (closeness ≥ 0.2).
+- **Auto-Clusters & Stress Clusters (§12.2.3, §12.3.7):**
+  - Emergent community detection via Louvain algorithm with size ≥ 3 and < 70% coverage by any existing group; auto-suggests group name and kind; 1-click group creation.
+  - Stress clusters: connected components over strained/conflict edges with severity scoring based on urgent unresolved notes and negative notes in last 60 days.
+- **Duplicate Detection & Atomic Merge (§12.2.4):**
+  - High-precision duplicate candidate detection based on exact phone matches or name similarity ≥ 0.8 with identical upazila/village.
+  - Fully transactional atomic profile merge: re-points relationships (collision keeps maximum strength and concatenates notes; self-loops soft-deleted), re-points direct notes, rewrites note mentions in body text and deduplicates mention rows, checks family group unique-per-tree constraints, unions phone numbers, copies profile attributes, and soft-deletes secondary with `merged_into_id`.
+- **Behavioral Metrics (§12.3):**
+  - All 6 metrics return standardized `{value, n, confidence, explanation, evidence}`:
+    1. Reliability: Laplace smoothed $100 \times \frac{kept + 1}{kept + broken + 2}$ on commitments with due dates.
+    2. Loyalty Volatility: exponential decay over weighted relationship change events in 365 days.
+    3. Conflict Proneness: combination of conflict edges ratio and 180-day negative notes ratio.
+    4. Unstable Triangles: count and exact triad participants.
+    5. Defection Signal: score from group member strength drops, opponent alliance formations, and negative notes; flags when score ≥ 5.0.
+    6. Influence Velocity: 90-day trajectory labeled rising, falling, or stable.
+  - Low-sample cases ($n < 3$) display "insufficient data" / "অপর্যাপ্ত তথ্য".
+  - Unit tests with `freezegun` time-travel fixtures verify chronological accuracy.
+- **Time-Pattern Analysis (§12.4):**
+  - Per-person note histograms by month and weekday with peak month and peak weekday (requires ≥ 8 notes).
+  - Synchronous activity detection between persons: bucketed by calendar days active (direct and mentioned notes), identifying pairs with active days ≥ 4, shared days ≥ 3, and Jaccard similarity ≥ 0.5.
+- **Evidence-Backed Dossier (§12.5):**
+  - Rule-based generator (`RuleBasedDossier`) producing 6 structured sections: Overview, Relationships, Behavior, Notes Highlights, Alerts, Open Follow-ups.
+  - Hard rule strictly enforced: every statement carries non-empty evidence links (`{kind, id, snippet, metadata}`).
+  - SHA-1 input hash caching in `dossier_cache` table keyed by max sync_seq across person, notes, relationships, institution links, neighbor degree sum, and algo version. Automatically invalidates on any data change; forced regeneration via POST endpoint.
+- **Frontend Dashboard, Profile Tabs & Merge Wizard:**
+  - Dedicated `/alerts` page with 4 tabs: Threats & Balance Alerts, Stress Clusters, Duplicate Merging, and Time Patterns.
+  - Merge Wizard modal with side-by-side comparison, swap controls, and single-click execution.
+  - Person Profile `Insights` tab with 6 behavioral cards and time patterns.
+  - Person Profile `Dossier` tab with 6 structured sections, clickable evidence chips, cached/live badges, and instant regenerate button.
+  - Full bilingual support (English and Bengali).
+- **Test Coverage & Verification:**
+  - Backend: **195 tests passed** across all modules.
+  - Frontend: **27 tests passed across 9 suites** (including new `Intel.test.tsx`).
+  - Production build clean (`tsc && vite build`, 0 errors).
 
 ---
 
