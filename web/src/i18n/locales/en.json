@@ -16,6 +16,7 @@
     "groups": "Groups",
     "graph": "Graph",
     "decision": "Decision Lab",
+    "alerts": "Alerts & Intel",
     "search": "Search",
     "settings": "Settings",
     "logout": "Logout"
@@ -87,7 +88,8 @@
     "institutions_tab": "Institutions",
     "groups_tab": "Groups",
     "suggestions_tab": "Suggestions",
-    "insights_tab": "Insights & Dossier",
+    "insights_tab": "Behavioral Insights",
+    "dossier_tab": "Dossier",
     "graph_tab": "Graph",
     "add_note": "Add Note",
     "add_relation": "Add Relationship",
@@ -284,6 +286,63 @@
       "age_cohort": "Age Cohort Match",
       "group_to_group_indirect": "Indirect Group Link",
       "family_inference": "Logical Family Premise"
+    }
+  },
+  "intel": {
+    "title": "Intelligence & Alerts",
+    "subtitle": "Signed-graph structural balance, risk radars, and behavioral monitoring",
+    "tabs": {
+      "alerts": "Threat & Balance Alerts",
+      "stress": "Stress Clusters",
+      "duplicates": "Duplicate Merging",
+      "time_patterns": "Time Patterns"
+    },
+    "double_agent_title": "Double Agent (Unstable Triangles)",
+    "double_agent_desc": "Persons maintaining strong positive ties with two parties who are in active conflict.",
+    "opponent_risk_title": "Opponent Circle Infiltration",
+    "opponent_risk_desc": "Close contacts of adversaries who hold strong links to your inner network.",
+    "auto_clusters_title": "Emergent Community Auto-Clusters",
+    "auto_clusters_desc": "Dense cliques identified via Louvain algorithm with <70% existing group coverage.",
+    "create_group": "Create Group",
+    "group_created": "Group successfully created from community",
+    "stress_clusters_title": "Stress & Conflict Clusters",
+    "stress_clusters_desc": "Dense subgraphs connected by strained and conflict relations.",
+    "severity": "Severity",
+    "urgent_notes": "Urgent Unresolved",
+    "negative_notes": "Negative Notes",
+    "duplicate_title": "Potential Duplicate Profiles",
+    "duplicate_desc": "High probability duplicates detected by phone match or name similarity in same location.",
+    "merge_button": "Merge Profiles",
+    "primary_profile": "Primary Profile (Keep)",
+    "secondary_profile": "Secondary Profile (Merge & Soft-delete)",
+    "merge_confirm": "Confirm Merge",
+    "merge_warning": "This action atomically repoints relationships, notes, and group memberships into the primary profile.",
+    "merge_success": "Profiles merged successfully",
+    "time_patterns_title": "Temporal Activity Patterns",
+    "peak_month": "Peak Month",
+    "peak_weekday": "Peak Weekday",
+    "sync_activity_title": "Synchronous Activity Detection",
+    "shared_days": "Shared Active Days",
+    "jaccard_similarity": "Jaccard Similarity",
+    "dossier": {
+      "title": "Evidence-Backed Dossier",
+      "regenerate": "Regenerate Dossier",
+      "cached_badge": "Cached",
+      "live_badge": "Generated Live",
+      "hash": "Integrity Hash",
+      "evidence_count": "Evidence items",
+      "no_evidence": "No evidence attached"
+    },
+    "metrics": {
+      "reliability": "Reliability Score",
+      "loyalty_volatility": "Loyalty Volatility",
+      "conflict_proneness": "Conflict Proneness",
+      "unstable_triangles": "Unstable Triangles",
+      "defection_signal": "Defection Signal",
+      "influence_velocity": "Influence Velocity",
+      "insufficient_data": "Insufficient Data (n < 3)",
+      "confidence": "Confidence",
+      "sample_size": "Sample Size"
     }
   }
 }

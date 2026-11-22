@@ -10,6 +10,8 @@ import {
   Sparkles,
   ArrowLeft,
   Loader2,
+  Activity,
+  Shield,
 } from 'lucide-react';
 import { apiFetch, type PersonResponse } from '../api/client';
 import { ProfileHeader } from '../components/profile/ProfileHeader';
@@ -18,6 +20,8 @@ import { ProfileRelationsTab } from '../components/profile/ProfileRelationsTab';
 import { ProfileInstitutionsTab } from '../components/profile/ProfileInstitutionsTab';
 import { ProfileGroupsTab } from '../components/profile/ProfileGroupsTab';
 import { ProfileSuggestionsTab } from '../components/profile/ProfileSuggestionsTab';
+import { ProfileInsightsTab } from '../components/profile/ProfileInsightsTab';
+import { ProfileDossierTab } from '../components/profile/ProfileDossierTab';
 import { PersonFormModal } from '../components/persons/PersonFormModal';
 
 export function PersonDetailPage(): React.ReactElement {
@@ -26,7 +30,7 @@ export function PersonDetailPage(): React.ReactElement {
   const navigate = useNavigate();
 
   const [activeTab, setActiveTab] = useState<
-    'notes' | 'relations' | 'institutions' | 'groups' | 'suggestions'
+    'notes' | 'relations' | 'institutions' | 'groups' | 'suggestions' | 'insights' | 'dossier'
   >('notes');
   const [isEditModalOpen, setIsEditModalOpen] = useState(false);
 
@@ -74,6 +78,8 @@ export function PersonDetailPage(): React.ReactElement {
     { key: 'institutions', label: t('profile.institutions_tab'), icon: Building2 },
     { key: 'groups', label: t('profile.groups_tab'), icon: FolderTree },
     { key: 'suggestions', label: t('profile.suggestions_tab', 'পরামর্শ ও পূর্বাভাস'), icon: Sparkles },
+    { key: 'insights', label: t('profile.insights_tab', 'আচরণ বিশ্লেষণ'), icon: Activity },
+    { key: 'dossier', label: t('profile.dossier_tab', 'ডোসিয়ার'), icon: Shield },
   ];
 
   return (
@@ -127,6 +133,8 @@ export function PersonDetailPage(): React.ReactElement {
         {activeTab === 'institutions' && <ProfileInstitutionsTab personId={person.id} />}
         {activeTab === 'groups' && <ProfileGroupsTab personId={person.id} />}
         {activeTab === 'suggestions' && <ProfileSuggestionsTab personId={person.id} />}
+        {activeTab === 'insights' && <ProfileInsightsTab personId={person.id} />}
+        {activeTab === 'dossier' && <ProfileDossierTab personId={person.id} />}
       </div>
 
       {/* Edit Person Modal */}

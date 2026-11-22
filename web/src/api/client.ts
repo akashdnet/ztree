@@ -127,6 +127,194 @@ export interface DismissResponse {
   status: string;
 }
 
+// Intel, Alerts & Dossier (§12)
+export interface AlertPersonInfo {
+  id: string;
+  full_name: string;
+  occupation: string | null;
+  photo_thumb_url: string | null;
+  is_ego: boolean;
+}
+
+export interface DoubleAgentAlert {
+  key: string;
+  person_x: AlertPersonInfo;
+  person_a: AlertPersonInfo;
+  person_b: AlertPersonInfo;
+  strength_a: number;
+  strength_b: number;
+  conflict_strength: number;
+  severity: 'high' | 'medium';
+  severity_score: number;
+  is_owner_involved: boolean;
+}
+
+export interface OpponentNeighbor {
+  person: AlertPersonInfo;
+  closeness: number;
+  strength: number;
+  contribution: number;
+}
+
+export interface OpponentCircleRiskAlert {
+  key: string;
+  opponent: AlertPersonInfo;
+  conflict_strength: number;
+  total_risk: number;
+  infiltrated_neighbors: OpponentNeighbor[];
+}
+
+export interface AutoClusterAlert {
+  key: string;
+  community_id: number;
+  size: number;
+  members: AlertPersonInfo[];
+  suggested_name: string;
+  suggested_kind: string;
+  coverage_ratio: number;
+}
+
+export interface AlertsResponse {
+  double_agents: DoubleAgentAlert[];
+  opponent_risks: OpponentCircleRiskAlert[];
+  auto_clusters: AutoClusterAlert[];
+  total_alerts: number;
+}
+
+export interface StressClusterEdge {
+  source: string;
+  target: string;
+  category: string;
+  status: string;
+  strength: number;
+}
+
+export interface StressClusterItem {
+  key: string;
+  size: number;
+  severity: number;
+  urgent_unresolved_count: number;
+  negative_notes_count: number;
+  members: AlertPersonInfo[];
+  edges: StressClusterEdge[];
+}
+
+export interface StressClusterResponse {
+  clusters: StressClusterItem[];
+  total_clusters: number;
+}
+
+export interface DuplicatePairReason {
+  code: string;
+  label: string;
+  detail: string | null;
+}
+
+export interface DuplicateCandidatePair {
+  key: string;
+  person_a: AlertPersonInfo;
+  person_b: AlertPersonInfo;
+  score: number;
+  reasons: DuplicatePairReason[];
+}
+
+export interface DuplicateCandidatesResponse {
+  items: DuplicateCandidatePair[];
+  total: number;
+}
+
+export interface MergeRequest {
+  secondary_id: string;
+}
+
+export interface MergeResponse {
+  primary_id: string;
+  secondary_id: string;
+  status: string;
+  message: string;
+}
+
+export interface MetricItem {
+  value: number | null;
+  label: string | null;
+  n: number;
+  confidence: 'low' | 'medium' | 'high';
+  explanation: string;
+  evidence: Array<Record<string, any>>;
+}
+
+export interface PersonBehavioralMetricsResponse {
+  person_id: string;
+  reliability: MetricItem;
+  loyalty_volatility: MetricItem;
+  conflict_proneness: MetricItem;
+  unstable_triangles: MetricItem;
+  defection_signal: MetricItem;
+  influence_velocity: MetricItem;
+}
+
+export interface PersonTimePattern {
+  person_id: string;
+  person_name: string;
+  total_notes: number;
+  peak_month: number | null;
+  peak_month_name: string | null;
+  peak_month_name_bn: string | null;
+  peak_weekday: number | null;
+  peak_weekday_name: string | null;
+  peak_weekday_name_bn: string | null;
+  notes_by_month: Record<number, number>;
+  notes_by_weekday: Record<number, number>;
+  has_sufficient_data: boolean;
+}
+
+export interface SyncActivityPair {
+  person_a: AlertPersonInfo;
+  person_b: AlertPersonInfo;
+  days_a_count: number;
+  days_b_count: number;
+  shared_days_count: number;
+  jaccard: number;
+  score: number;
+  shared_dates: string[];
+}
+
+export interface TimePatternsResponse {
+  person_patterns: PersonTimePattern[];
+  sync_activity_pairs: SyncActivityPair[];
+}
+
+export interface DossierEvidence {
+  kind: string;
+  id: string | null;
+  snippet: string | null;
+  metadata: Record<string, any>;
+}
+
+export interface DossierStatement {
+  key: string;
+  text_en: string;
+  text_bn: string;
+  evidence: DossierEvidence[];
+}
+
+export interface DossierSection {
+  key: string;
+  title_en: string;
+  title_bn: string;
+  statements: DossierStatement[];
+}
+
+export interface DossierResponse {
+  person_id: string;
+  person_name: string;
+  algo_version: number;
+  input_hash: string;
+  generated_at: string;
+  from_cache: boolean;
+  sections: DossierSection[];
+}
+
 const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || '';
 
 let accessToken: string | null = typeof window !== 'undefined' ? sessionStorage.getItem('pg_access_token') : null;

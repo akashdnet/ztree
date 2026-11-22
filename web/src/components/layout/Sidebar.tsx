@@ -10,6 +10,7 @@ import {
   Scale,
   Search,
   Settings,
+  ShieldAlert,
 } from 'lucide-react';
 import clsx from 'clsx';
 
@@ -28,6 +29,7 @@ export function Sidebar({ isOpen, onClose }: SidebarProps): React.ReactElement {
     { to: '/groups', label: t('nav.groups'), icon: FolderTree },
     { to: '/graph', label: t('nav.graph'), icon: Share2 },
     { to: '/decision', label: t('nav.decision'), icon: Scale },
+    { to: '/alerts', label: t('nav.alerts', 'সতর্কতা ও গোয়েন্দা'), icon: ShieldAlert },
     { to: '/search', label: t('nav.search'), icon: Search },
     { to: '/settings', label: t('nav.settings'), icon: Settings },
   ];
