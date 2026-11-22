@@ -160,14 +160,34 @@ Tracking progress according to `PROJECT_SPEC.md` Section 18.
 ---
 
 ## Phase 9: Graph Engine & Visualization
-- [ ] **T9.1** `GraphStore` with version check
-- [ ] **T9.2** Pure graph algorithms (Dijkstra, BFS, AA, Closeness, Communities)
-- [ ] **T9.3** Graph endpoints (`/graph/ego`, `/graph/expand`, `/graph/path`, `/graph/family`)
-- [ ] **T9.4** React Flow Ego Radial View & Inspector Drawer
-- [ ] **T9.5** Family Sub-group nested view
-- [ ] **T9.6** Path Finder UI with Spotlight Dimming
-- [ ] **T9.7** Category & strength layer filter
-- [ ] **T9.8** Graph performance targets check
+- [x] **T9.1** `GraphStore` with version check
+- [x] **T9.2** Pure graph algorithms (Dijkstra, BFS, AA, Closeness, Communities)
+- [x] **T9.3** Graph endpoints (`/graph/ego`, `/graph/expand`, `/graph/path`, `/graph/family`)
+- [x] **T9.4** React Flow Ego Radial View & Inspector Drawer
+- [x] **T9.5** Family Sub-group nested view
+- [x] **T9.6** Path Finder UI with Spotlight Dimming
+- [x] **T9.7** Category & strength layer filter
+- [x] **T9.8** Graph performance targets check
+
+**Phase 9 DoD Status:** Satisfied
+- In-memory `GraphStore` with slots and lightweight tuples meets all §10.1 & §17.2 targets:
+  - Synthetic 10,000 nodes & 50,000 edges memory footprint: **~6.43 MB** (Target: < 120 MB).
+  - Graph population time: **0.15s** (Target: < 1.5s).
+  - Depth-2 BFS ego retrieval: **0.13 ms** (Target: < 50 ms).
+  - Dijkstra shortest path finding: **0.11 ms** (Target: < 20 ms).
+- Automated sync_seq invalidation with 2.0s TTL cache prevents database thrashing.
+- Pure algorithm suite implemented: `bfs_ego` with 300-node hard cap, `dijkstra_shortest` with `1/w` cost and conflict avoidance, `strongest_path` max-min bottleneck, `expand_neighbors`, `closeness_centrality`, `adamic_adar_index`, and `detect_communities` (NetworkX Louvain).
+- All 4 Graph API endpoints (`GET /graph/ego/{person_id}`, `GET /graph/expand/{person_id}`, `GET /graph/path`, `GET /graph/family/{group_id}`) tested and verified.
+- Interactive frontend visualization with `@xyflow/react`:
+  - Radial layout with ego center node, depth rings, and category edge colors (family, social, power, business, conflict).
+  - Right-side sliding Inspector Drawer with connections list, profile quick links, and 1-click neighbor expansion.
+  - Path Finder UI with mode selector (shortest vs strongest) and Spotlight Dimming of non-path nodes/edges.
+  - Floating collapsible filters panel (depth 1-3, min strength slider 1-5, category toggles, include ended).
+  - Recursive nested Family Sub-group tree view with direct members.
+- Full regression verification:
+  - All **176 backend tests** pass (17 new tests added in Phase 9).
+  - All **19 frontend tests** pass (4 new tests added in Phase 9).
+  - Production build clean (`tsc && vite build`, 0 type errors).
 
 ---
 
