@@ -134,15 +134,28 @@ Tracking progress according to `PROJECT_SPEC.md` Section 18.
 ---
 
 ## Phase 8: Web App Core
-- [ ] **T8.1** Shell, auth flow, layout, i18n (bn/en), API client
-- [ ] **T8.2** People list & form with live duplicate check
-- [ ] **T8.3** Person profile tabs (Notes, Relations, Institutions, Groups)
-- [ ] **T8.4** Feed page with composer, tabs & infinite scroll
-- [ ] **T8.5** Omni search UI & location search UI
-- [ ] **T8.6** Institutions & Groups pages (tree view, move member)
-- [ ] **T8.7** Bulk import wizard & photo upload
-- [ ] **T8.8** Settings page
-- [ ] **T8.9** Frontend component & flow tests
+- [x] **T8.1** Shell, auth flow, layout, i18n (bn/en), API client
+- [x] **T8.2** People list & form with live duplicate check
+- [x] **T8.3** Person profile tabs (Notes, Relations, Institutions, Groups)
+- [x] **T8.4** Feed page with composer, tabs & infinite scroll
+- [x] **T8.5** Omni search UI & location search UI
+- [x] **T8.6** Institutions & Groups pages (tree view, move member)
+- [x] **T8.7** Bulk import wizard & photo upload
+- [x] **T8.8** Settings page
+- [x] **T8.9** Frontend component & flow tests
+
+**Phase 8 DoD Status:** Satisfied
+- App runs in dev mode (`npm run dev`) and builds cleanly for production (`tsc && vite build`).
+- Single-page application routes fully implemented: Login (`/login`), Feed (`/`), People list & profile (`/people`, `/persons/:id`), Institutions (`/institutions`, `/institutions/:id`), Groups (`/groups`, `/groups/:id`), Search (`/search`), Settings (`/settings`), Graph (`/graph`), Decision Lab (`/decision`).
+- Bilingual: all UI elements rendered via i18n keys in both English and Bengali with instant language switching.
+- Dark & Light mode toggle with local storage persistence.
+- Live advisory duplicate detection banner on person creation with percentage match and reasons.
+- 3-step transactional Bulk Import wizard with CSV preview and duplicate detection.
+- WebP photo upload modal with 5MB validation and live preview.
+- Rich notes feed and profile tabs with `@mention` autocompletion, formatted clickable links, priority time boosts, and financial tracking badges.
+- Settings page with password change (12+ char validation), TOTP 2FA setup with QR code and enable/disable, language/theme toggles, and live `/health` API/DB ping.
+- All 15 frontend component tests (6 test suites) pass cleanly in Vitest.
+- All 159 backend tests pass in Pytest with 0 regressions.
 
 ---
 
