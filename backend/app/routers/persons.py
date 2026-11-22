@@ -8,9 +8,10 @@ from sqlalchemy.orm import Session
 from app.core.constants import DEFAULT_PAGE_LIMIT, MAX_PAGE_LIMIT
 from app.core.db import get_db
 from app.core.deps import get_current_user
-from app.core.errors import AppException, BadRequestError
+from app.core.errors import AppException, BadRequestError, NotFoundError, ValidationError
 from app.core.pagination import PaginatedResponse, decode_cursor, encode_cursor
 from app.models.person import Person
+from app.models.relation_type import RelationType
 from app.models.user import User
 from app.schemas.person import (
     BulkImportCommitRequest,
@@ -24,6 +25,7 @@ from app.schemas.person import (
     QuickAddRequest,
     SetSelfResponse,
 )
+from app.schemas.relationship import RelationshipCreate
 from app.services.bulk_import import commit_bulk_import, preview_bulk_import
 from app.services.duplicates import check_duplicates
 from app.services.media import (
@@ -41,6 +43,7 @@ from app.services.persons import (
     soft_delete_person,
     update_person,
 )
+from app.services.relationships import create_relationship
 from app.utils.bn_text import search_key
 from app.utils.phone import normalize_phone
 
@@ -148,16 +151,44 @@ def quick_add_person(
     db: Session = Depends(get_db),
     current_user: User = Depends(get_current_user),
 ):
-    """Quick-add a person (§8.1, T3.8).
+    """Quick-add a person (§8.1, T3.8, T4.5).
 
-    Relationship and institution links are wired in Phase 4; returns 501 if requested.
+    Optionally links relationship in same transaction if rel_target_id and rel_type_code are provided.
     """
-    if data.rel_target_id or data.rel_type_code or data.institution_id or data.group_id:
+    if (data.rel_target_id and not data.rel_type_code) or (
+        data.rel_type_code and not data.rel_target_id
+    ):
+        raise ValidationError(
+            "Both rel_target_id and rel_type_code must be provided to create a relationship",
+            code="incomplete_relationship_spec",
+        )
+
+    if data.institution_id or data.group_id:
         raise AppException(
             501,
             "feature_deferred",
-            "Relationship, institution, and group linking in quick-add will be available in Phase 4",
+            "Institution and group linking in quick-add will be available in subsequent updates",
         )
+
+    if data.rel_target_id and data.rel_type_code:
+        target_person = (
+            db.query(Person)
+            .filter(
+                Person.id == data.rel_target_id,
+                Person.deleted_at.is_(None),
+            )
+            .first()
+        )
+        if not target_person:
+            raise NotFoundError(
+                f"Target person {data.rel_target_id} not found", code="target_person_not_found"
+            )
+
+        rel_type = db.query(RelationType).filter(RelationType.code == data.rel_type_code).first()
+        if not rel_type:
+            raise ValidationError(
+                f"Invalid relation type code: {data.rel_type_code}", code="invalid_relation_type"
+            )
 
     person_data = PersonCreate(
         full_name=data.full_name,
@@ -167,7 +198,21 @@ def quick_add_person(
         para_village=data.para_village,
         is_self=False,
     )
-    person = create_person(person_data, db)
+    person = create_person(person_data, db, commit=False)
+
+    if data.rel_target_id and data.rel_type_code:
+        create_relationship(
+            RelationshipCreate(
+                person_x_id=person.id,
+                person_y_id=data.rel_target_id,
+                type_code_x_to_y=data.rel_type_code,
+            ),
+            db=db,
+            commit=False,
+        )
+
+    db.commit()
+    db.refresh(person)
     return serialize_person(person)
 
 

@@ -30,7 +30,11 @@ def validate_and_fill_locations(
     inconsistent combinations are rejected with 422.
     """
     if upazila_id is not None:
-        upz = db.query(Location).filter(Location.id == upazila_id, Location.level == "upazila").first()
+        upz = (
+            db.query(Location)
+            .filter(Location.id == upazila_id, Location.level == "upazila")
+            .first()
+        )
         if not upz:
             raise ValidationError(f"Upazila ID {upazila_id} not found", code="invalid_upazila")
 
@@ -52,7 +56,11 @@ def validate_and_fill_locations(
         division_id = expected_div_id
 
     elif district_id is not None:
-        dist = db.query(Location).filter(Location.id == district_id, Location.level == "district").first()
+        dist = (
+            db.query(Location)
+            .filter(Location.id == district_id, Location.level == "district")
+            .first()
+        )
         if not dist:
             raise ValidationError(f"District ID {district_id} not found", code="invalid_district")
 
@@ -65,7 +73,11 @@ def validate_and_fill_locations(
         division_id = expected_div_id
 
     elif division_id is not None:
-        div = db.query(Location).filter(Location.id == division_id, Location.level == "division").first()
+        div = (
+            db.query(Location)
+            .filter(Location.id == division_id, Location.level == "division")
+            .first()
+        )
         if not div:
             raise ValidationError(f"Division ID {division_id} not found", code="invalid_division")
 
@@ -85,14 +97,23 @@ def build_search_text(
 ) -> str:
     """Build unified folded search text for person (§5.2)."""
     parts = [full_name]
-    for p in (surname, nickname, occupation, address_detail, para_village, division_name, district_name, upazila_name):
+    for p in (
+        surname,
+        nickname,
+        occupation,
+        address_detail,
+        para_village,
+        division_name,
+        district_name,
+        upazila_name,
+    ):
         if p and p.strip():
             parts.append(p.strip())
     raw = " ".join(parts)
     return search_key(raw)
 
 
-def create_person(data: PersonCreate, db: Session) -> Person:
+def create_person(data: PersonCreate, db: Session, commit: bool = True) -> Person:
     """Create a new person with normalized phones, validated locations, and search text (§8.1)."""
     # 1. Idempotency check (§3.3)
     if data.id is not None:
@@ -113,13 +134,19 @@ def create_person(data: PersonCreate, db: Session) -> Person:
 
     # 4. Ego node uniqueness check (§8.1)
     if data.is_self:
-        existing_self = db.query(Person).filter(Person.is_self.is_(True), Person.deleted_at.is_(None)).first()
+        existing_self = (
+            db.query(Person).filter(Person.is_self.is_(True), Person.deleted_at.is_(None)).first()
+        )
         if existing_self:
-            raise ConflictError("An Ego person (is_self) already exists; use set-self to transfer the flag")
+            raise ConflictError(
+                "An Ego person (is_self) already exists; use set-self to transfer the flag"
+            )
 
     # 5. Fetch location names for search_text
     div_name = db.query(Location.name_bn).filter(Location.id == div_id).scalar() if div_id else None
-    dist_name = db.query(Location.name_bn).filter(Location.id == dist_id).scalar() if dist_id else None
+    dist_name = (
+        db.query(Location.name_bn).filter(Location.id == dist_id).scalar() if dist_id else None
+    )
     upz_name = db.query(Location.name_bn).filter(Location.id == upz_id).scalar() if upz_id else None
 
     st = build_search_text(
@@ -153,8 +180,11 @@ def create_person(data: PersonCreate, db: Session) -> Person:
     )
 
     db.add(person)
-    db.commit()
-    db.refresh(person)
+    if commit:
+        db.commit()
+        db.refresh(person)
+    else:
+        db.flush()
     return person
 
 
@@ -190,15 +220,36 @@ def update_person(person_id: uuid.UUID, data: PersonUpdate, db: Session) -> Pers
         person.phones = normalize_phones(update_dict["phones"])
 
     # Update other scalar fields
-    for field in ("full_name", "surname", "nickname", "gender", "occupation", "birth_year", "address_detail", "para_village"):
+    for field in (
+        "full_name",
+        "surname",
+        "nickname",
+        "gender",
+        "occupation",
+        "birth_year",
+        "address_detail",
+        "para_village",
+    ):
         if field in update_dict:
             val = update_dict[field]
             setattr(person, field, val.strip() if isinstance(val, str) else val)
 
     # Re-compute search text
-    div_name = db.query(Location.name_bn).filter(Location.id == person.division_id).scalar() if person.division_id else None
-    dist_name = db.query(Location.name_bn).filter(Location.id == person.district_id).scalar() if person.district_id else None
-    upz_name = db.query(Location.name_bn).filter(Location.id == person.upazila_id).scalar() if person.upazila_id else None
+    div_name = (
+        db.query(Location.name_bn).filter(Location.id == person.division_id).scalar()
+        if person.division_id
+        else None
+    )
+    dist_name = (
+        db.query(Location.name_bn).filter(Location.id == person.district_id).scalar()
+        if person.district_id
+        else None
+    )
+    upz_name = (
+        db.query(Location.name_bn).filter(Location.id == person.upazila_id).scalar()
+        if person.upazila_id
+        else None
+    )
 
     person.search_text = build_search_text(
         full_name=person.full_name,
@@ -219,7 +270,7 @@ def update_person(person_id: uuid.UUID, data: PersonUpdate, db: Session) -> Pers
 
 
 def soft_delete_person(person_id: uuid.UUID, db: Session) -> Person:
-    """Soft delete person with Ego protection (§8.1)."""
+    """Soft delete person with Ego protection and cascades (§8.1, §8.3, §8.6)."""
     person = get_person_by_id(person_id, db)
     if person.is_self:
         raise AppException(400, "cannot_delete_self", "The Ego person (is_self) cannot be deleted")
@@ -227,18 +278,106 @@ def soft_delete_person(person_id: uuid.UUID, db: Session) -> Person:
     now = datetime.now(UTC)
     person.deleted_at = now
     person.updated_at = now
+
+    # Cascade soft-delete to relationships
+    from app.models.institution import PersonInstitution
+    from app.models.relationship import Relationship, RelationshipHistory
+
+    active_rels = (
+        db.query(Relationship)
+        .filter(
+            (Relationship.person_a_id == person_id) | (Relationship.person_b_id == person_id),
+            Relationship.deleted_at.is_(None),
+        )
+        .all()
+    )
+
+    for rel in active_rels:
+        rel.deleted_at = now
+        rel.updated_at = now
+        hist = RelationshipHistory(
+            relationship_id=rel.id,
+            at=now,
+            field="deleted",
+            old_value=None,
+            new_value=rel.status,
+        )
+        db.add(hist)
+
+    # Cascade soft-delete to person_institutions
+    db.query(PersonInstitution).filter(
+        PersonInstitution.person_id == person_id,
+        PersonInstitution.deleted_at.is_(None),
+    ).update(
+        {"deleted_at": now, "updated_at": now},
+        synchronize_session="fetch",
+    )
+
     db.commit()
     return person
 
 
 def restore_person(person_id: uuid.UUID, db: Session) -> Person:
-    """Restore soft-deleted person (§8.1)."""
+    """Restore soft-deleted person and reverse cascades done at the same timestamp (§8.1, §8.3, §8.6)."""
     person = get_person_by_id(person_id, db, include_deleted=True)
     if person.deleted_at is None:
         return person
 
+    deleted_timestamp = person.deleted_at
+    now = datetime.now(UTC)
     person.deleted_at = None
-    person.updated_at = datetime.now(UTC)
+    person.updated_at = now
+
+    from app.models.institution import Institution, PersonInstitution
+    from app.models.relationship import Relationship, RelationshipHistory
+
+    # Reverse cascade for relationships deleted at the same timestamp
+    cascaded_rels = (
+        db.query(Relationship)
+        .filter(
+            (Relationship.person_a_id == person_id) | (Relationship.person_b_id == person_id),
+            Relationship.deleted_at == deleted_timestamp,
+        )
+        .all()
+    )
+
+    for rel in cascaded_rels:
+        other_id = rel.person_b_id if rel.person_a_id == person_id else rel.person_a_id
+        other_person = (
+            db.query(Person).filter(Person.id == other_id, Person.deleted_at.is_(None)).first()
+        )
+        if other_person:
+            rel.deleted_at = None
+            rel.updated_at = now
+            hist = RelationshipHistory(
+                relationship_id=rel.id,
+                at=now,
+                field="restored",
+                old_value=None,
+                new_value=rel.status,
+            )
+            db.add(hist)
+
+    # Reverse cascade for person_institutions deleted at the same timestamp
+    cascaded_pis = (
+        db.query(PersonInstitution)
+        .filter(
+            PersonInstitution.person_id == person_id,
+            PersonInstitution.deleted_at == deleted_timestamp,
+        )
+        .all()
+    )
+
+    for pi in cascaded_pis:
+        inst = (
+            db.query(Institution)
+            .filter(Institution.id == pi.institution_id, Institution.deleted_at.is_(None))
+            .first()
+        )
+        if inst:
+            pi.deleted_at = None
+            pi.updated_at = now
+
     db.commit()
     db.refresh(person)
     return person
@@ -251,7 +390,9 @@ def set_self_person(target_id: uuid.UUID, db: Session) -> tuple[Person | None, P
         return None, target
 
     now = datetime.now(UTC)
-    previous = db.query(Person).filter(Person.is_self.is_(True), Person.deleted_at.is_(None)).first()
+    previous = (
+        db.query(Person).filter(Person.is_self.is_(True), Person.deleted_at.is_(None)).first()
+    )
     if previous:
         previous.is_self = False
         previous.updated_at = now

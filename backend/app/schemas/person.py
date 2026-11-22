@@ -57,6 +57,22 @@ class PersonResponse(PersonBase):
     model_config = ConfigDict(from_attributes=True)
 
 
+class PersonSummary(BaseModel):
+    id: uuid.UUID
+    full_name: str
+    surname: str | None = None
+    nickname: str | None = None
+    gender: str = "unknown"
+    occupation: str | None = None
+    is_self: bool = False
+    photo_key: str | None = None
+    photo_thumb_key: str | None = None
+    photo_url: str | None = None
+    photo_thumb_url: str | None = None
+
+    model_config = ConfigDict(from_attributes=True)
+
+
 class QuickAddRequest(BaseModel):
     full_name: str = Field(..., min_length=1)
     phone: str | None = None
