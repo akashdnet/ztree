@@ -3,8 +3,10 @@ from typing import Any
 from fastapi import APIRouter, Depends, Query
 from sqlalchemy.orm import Session
 
+from app.core.constants import OMNI_TOP_PERSONS_LIMIT
 from app.core.db import get_db
-from app.services.search import search_location_entities
+from app.schemas.search import OmniSearchResponse
+from app.services.search import omni_search, search_location_entities
 
 router = APIRouter(prefix="/search", tags=["Search"])
 
@@ -23,3 +25,18 @@ def search_location(
     and returns matching persons and institutions with counts.
     """
     return search_location_entities(q, db, limit=limit, cursor=cursor, offset=offset)
+
+
+@router.get("/omni", response_model=OmniSearchResponse)
+def get_omni_search(
+    q: str = Query(default="", description="Omni search query"),
+    limit: int = Query(
+        default=OMNI_TOP_PERSONS_LIMIT,
+        ge=1,
+        le=200,
+        description="Max search results",
+    ),
+    db: Session = Depends(get_db),
+) -> OmniSearchResponse:
+    """Global Omni Search across 8 weighted sources with snippet generation (§9.2)."""
+    return omni_search(q=q, db=db, limit=limit)

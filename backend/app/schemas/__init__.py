@@ -41,8 +41,16 @@ from app.schemas.note import (
     NoteResponse,
     NoteUpdate,
 )
+from app.schemas.search import (
+    OmniSearchResponse,
+    OmniSearchResultItem,
+    OmniSearchSnippet,
+)
 
 __all__ = [
+    "OmniSearchSnippet",
+    "OmniSearchResultItem",
+    "OmniSearchResponse",
     "InstitutionType",
     "InstitutionCreate",
     "InstitutionUpdate",
@@ -76,4 +84,7 @@ __all__ = [
     "NoteResolveRequest",
     "NoteResponse",
     "NoteUpdate",
+    "OmniSearchResponse",
+    "OmniSearchResultItem",
+    "OmniSearchSnippet",
 ]

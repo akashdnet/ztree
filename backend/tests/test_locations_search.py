@@ -2,6 +2,7 @@ from fastapi.testclient import TestClient
 
 from app.core.db import SessionLocal
 from app.main import app
+from app.models.group import FamilyGroup
 from app.models.institution import Institution
 from app.models.location import Location
 from app.models.person import Person
@@ -188,7 +189,24 @@ def test_search_location_entities_and_para_village():
             type="ngo",
             para_village="বাঘবাড়ি",
         )
-        db.add_all([p1, p2, inst1, inst2])
+        g1_id = uuid7()
+        g1 = FamilyGroup(
+            id=g1_id,
+            name="Sylhet Khan Family",
+            kind="family",
+            root_group_id=g1_id,
+            division_id=sylhet.id,
+            para_village="কাজীপাড়া",
+        )
+        g2_id = uuid7()
+        g2 = FamilyGroup(
+            id=g2_id,
+            name="Baghbari Circle",
+            kind="political_circle",
+            root_group_id=g2_id,
+            para_village="বাঘবাড়ি",
+        )
+        db.add_all([p1, p2, inst1, inst2, g1, g2])
         db.commit()
 
         # 1. Search by location query: "Sylhet"
@@ -198,10 +216,13 @@ def test_search_location_entities_and_para_village():
         assert len(data["matched_locations"]) > 0
         assert data["counts"]["persons"] >= 1
         assert data["counts"]["institutions"] >= 1
+        assert data["counts"]["groups"] >= 1
         person_ids = [p["id"] for p in data["persons"]]
         inst_ids = [i["id"] for i in data["institutions"]]
+        group_ids = [g["id"] for g in data["groups"]]
         assert str(p1.id) in person_ids
         assert str(inst1.id) in inst_ids
+        assert str(g1.id) in group_ids
 
         # 2. Search by para_village: "কাজীপাড়া"
         res_para = client.get("/search/location", params={"q": "কাজিপাড়া"})
@@ -209,8 +230,10 @@ def test_search_location_entities_and_para_village():
         data_para = res_para.json()
         para_person_ids = [p["id"] for p in data_para["persons"]]
         para_inst_ids = [i["id"] for i in data_para["institutions"]]
+        para_group_ids = [g["id"] for g in data_para["groups"]]
         assert str(p1.id) in para_person_ids
         assert str(inst1.id) in para_inst_ids
+        assert str(g1.id) in para_group_ids
 
         # 3. Search by unique village: "বাঘবাড়ি"
         res_v = client.get("/search/location", params={"q": "বাঘবাড়ি"})
@@ -218,8 +241,10 @@ def test_search_location_entities_and_para_village():
         data_v = res_v.json()
         v_person_ids = [p["id"] for p in data_v["persons"]]
         v_inst_ids = [i["id"] for i in data_v["institutions"]]
+        v_group_ids = [g["id"] for g in data_v["groups"]]
         assert str(p2.id) in v_person_ids
         assert str(inst2.id) in v_inst_ids
+        assert str(g2.id) in v_group_ids
 
         # 4. Pagination limit
         res_limit = client.get("/search/location", params={"q": "Sylhet", "limit": 1})
@@ -227,12 +252,15 @@ def test_search_location_entities_and_para_village():
         data_limit = res_limit.json()
         assert len(data_limit["persons"]) <= 1
         assert len(data_limit["institutions"]) <= 1
+        assert len(data_limit["groups"]) <= 1
 
         # Cleanup
         db.delete(p1)
         db.delete(p2)
         db.delete(inst1)
         db.delete(inst2)
+        db.delete(g1)
+        db.delete(g2)
         db.commit()
     finally:
         db.close()
