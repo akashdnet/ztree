@@ -3,6 +3,7 @@ from typing import Any
 from fastapi import FastAPI, HTTPException, Request, status
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
+from slowapi.errors import RateLimitExceeded
 
 
 class AppException(Exception):
@@ -97,6 +98,14 @@ def register_error_handlers(app: FastAPI) -> None:
             status_code=exc.status_code,
             code=code,
             message=str(exc.detail),
+        )
+
+    @app.exception_handler(RateLimitExceeded)
+    async def rate_limit_handler(_: Request, exc: RateLimitExceeded) -> JSONResponse:
+        return format_error_response(
+            status_code=status.HTTP_429_TOO_MANY_REQUESTS,
+            code="rate_limit_exceeded",
+            message=f"Rate limit exceeded: {exc.detail}",
         )
 
     @app.exception_handler(Exception)

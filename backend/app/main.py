@@ -8,7 +8,9 @@ from starlette.requests import Request
 from starlette.responses import Response
 
 from app.core.config import get_settings
+from app.core.deps import limiter
 from app.core.errors import register_error_handlers
+from app.routers import auth
 
 settings = get_settings()
 
@@ -19,8 +21,15 @@ app = FastAPI(
     redoc_url="/redoc" if settings.ENABLE_DOCS else None,
 )
 
+# Attach SlowAPI limiter
+app.state.limiter = limiter
+
 # Register uniform error handlers (§3.3)
 register_error_handlers(app)
+
+# Include routers
+app.include_router(auth.router)
+app.include_router(auth.router, prefix="/api/v1")
 
 # CORS setup
 app.add_middleware(
