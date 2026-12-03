@@ -117,4 +117,52 @@ describe('SettingsPage Backup and Restore (§14.2)', () => {
       expect(screen.getByText(/persons: 12/)).toBeInTheDocument();
     });
   });
+
+  it('displays current Ego person and allows changing Ego from Settings', async () => {
+    const apiSpy = vi.spyOn(client, 'apiFetch').mockImplementation(async (url, opts) => {
+      if (typeof url === 'string' && url.includes('/api/v1/persons?is_self=true')) {
+        return {
+          items: [{ id: 'ego-1', full_name: 'Owner User', is_self: true }],
+        } as any;
+      }
+      if (typeof url === 'string' && url.includes('/api/v1/persons?q=Karim')) {
+        return {
+          items: [{ id: 'person-2', full_name: 'Karim Ahmed', occupation: 'Engineer', is_self: false }],
+        } as any;
+      }
+      if (url === '/api/v1/persons/person-2/set-self' && opts?.method === 'POST') {
+        return { previous_self_id: 'ego-1', new_self_id: 'person-2' } as any;
+      }
+      return { status: 'ok', db: 'connected', version: '0.1.0' } as any;
+    });
+
+    renderWithProviders(<SettingsPage />);
+
+    await waitFor(() => {
+      expect(screen.getByText('Owner User')).toBeInTheDocument();
+    });
+
+    const egoSearchInput = screen.getByPlaceholderText(
+      /Search person by name or phone to set as Ego|Ego হিসেবে নির্ধারণ করতে/i
+    );
+    fireEvent.change(egoSearchInput, { target: { value: 'Karim' } });
+
+    await waitFor(() => {
+      expect(screen.getByText('Karim Ahmed')).toBeInTheDocument();
+    });
+
+    fireEvent.click(screen.getByText('Karim Ahmed'));
+
+    const setEgoBtn = screen.getByRole('button', {
+      name: /Set as Self \(Ego\)|নিজেকে Ego নির্ধারণ করুন/i,
+    });
+    fireEvent.click(setEgoBtn);
+
+    await waitFor(() => {
+      expect(apiSpy).toHaveBeenCalledWith(
+        '/api/v1/persons/person-2/set-self',
+        expect.objectContaining({ method: 'POST' })
+      );
+    });
+  });
 });

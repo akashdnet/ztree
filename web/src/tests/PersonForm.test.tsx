@@ -120,6 +120,7 @@ describe('PersonForm and Duplicate Detection Components', () => {
     );
 
     const nameInput = screen.getByPlaceholderText('সম্পূর্ণ নাম লিখুন');
+    expect(screen.queryByLabelText(/Self \(Ego\)|আমি নিজে/i)).not.toBeInTheDocument();
     fireEvent.change(nameInput, { target: { value: 'নতুন টেস্ট ব্যক্তি' } });
 
     const phoneInput = screen.getByPlaceholderText(/01711\.\.\., \+88018\.\.\./i);

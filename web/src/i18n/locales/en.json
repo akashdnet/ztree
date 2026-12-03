@@ -241,7 +241,14 @@
     "restore_success": "Database restored successfully!",
     "restore_result_rows": "Total records restored",
     "restore_result_mode": "Mode applied",
-    "restore_table_breakdown": "Restored tables breakdown:"
+    "restore_table_breakdown": "Restored tables breakdown:",
+    "ego_title": "Owner Self (Ego) Node",
+    "ego_desc": "Select which person profile represents you (the graph center).",
+    "ego_current": "Current Self (Ego)",
+    "ego_none": "No Ego person assigned yet.",
+    "ego_search_placeholder": "Search person by name or phone to set as Ego...",
+    "ego_save_btn": "Set as Self (Ego)",
+    "ego_success": "Owner Self (Ego) profile updated successfully."
   },
   "graph": {
     "title": "Network Graph",

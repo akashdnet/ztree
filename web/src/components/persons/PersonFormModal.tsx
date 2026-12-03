@@ -33,7 +33,6 @@ export function PersonFormModal({
   const [phonesStr, setPhonesStr] = useState('');
   const [occupation, setOccupation] = useState('');
   const [birthYear, setBirthYear] = useState<string>('');
-  const [isSelf, setIsSelf] = useState(false);
   const [divisionId, setDivisionId] = useState<number | null>(null);
   const [districtId, setDistrictId] = useState<number | null>(null);
   const [upazilaId, setUpazilaId] = useState<number | null>(null);
@@ -57,7 +56,6 @@ export function PersonFormModal({
       setPhonesStr(initialData.phones ? initialData.phones.join(', ') : '');
       setOccupation(initialData.occupation || '');
       setBirthYear(initialData.birth_year ? String(initialData.birth_year) : '');
-      setIsSelf(initialData.is_self || false);
       setDivisionId(initialData.division_id || null);
       setDistrictId(initialData.district_id || null);
       setUpazilaId(initialData.upazila_id || null);
@@ -94,7 +92,6 @@ export function PersonFormModal({
       setPhonesStr('');
       setOccupation('');
       setBirthYear('');
-      setIsSelf(false);
       setDivisionId(null);
       setDistrictId(null);
       setUpazilaId(null);
@@ -215,7 +212,6 @@ export function PersonFormModal({
       upazila_id: upazilaId,
       para_village: paraVillage,
       address_detail: addressDetail.trim() || null,
-      is_self: isSelf,
       social_profiles: validSocialProfiles,
     };
 
@@ -229,7 +225,7 @@ export function PersonFormModal({
       } else {
         result = await apiFetch<PersonResponse>('/api/v1/persons', {
           method: 'POST',
-          body: JSON.stringify(payload),
+          body: JSON.stringify({ ...payload, is_self: false }),
         });
       }
       onSuccess(result);
@@ -528,23 +524,6 @@ export function PersonFormModal({
                 setParaVillage(loc.paraVillage);
               }}
             />
-          </div>
-
-          {/* Ego / Is Self Checkbox */}
-          <div className="flex items-center gap-2 pt-1">
-            <input
-              type="checkbox"
-              id="isSelfCheckbox"
-              checked={isSelf}
-              onChange={(e) => setIsSelf(e.target.checked)}
-              className="h-4 w-4 rounded border-slate-300 text-blue-600 focus:ring-blue-500 dark:border-slate-700 dark:bg-slate-900"
-            />
-            <label
-              htmlFor="isSelfCheckbox"
-              className="text-xs font-medium text-slate-700 dark:text-slate-300 cursor-pointer"
-            >
-              {t('persons.is_self')}
-            </label>
           </div>
 
           {/* Actions */}

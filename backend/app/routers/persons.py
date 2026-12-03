@@ -70,6 +70,7 @@ def list_persons(
     upazila_id: int | None = None,
     para_village: str | None = None,
     has_phone: bool | None = None,
+    is_self: bool | None = None,
     cursor: str | None = None,
     limit: int = Query(default=DEFAULT_PAGE_LIMIT, ge=1, le=MAX_PAGE_LIMIT),
     db: Session = Depends(get_db),
@@ -77,6 +78,9 @@ def list_persons(
 ):
     """List persons with cursor-based pagination and filters (§8.1, T3.4)."""
     query = db.query(Person).filter(Person.deleted_at.is_(None))
+
+    if is_self is not None:
+        query = query.filter(Person.is_self.is_(is_self))
 
     if division_id is not None:
         query = query.filter(Person.division_id == division_id)

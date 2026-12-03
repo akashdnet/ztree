@@ -36,5 +36,11 @@ Chronological record of every system modification, database operation, and deplo
   - Made `PersonFormModal` use a sticky non-scrolling header + scrollable form body, mobile-friendly input sizing (`text-sm sm:text-xs`), and a responsive `grid-cols-1 sm:grid-cols-12` layout for social profile rows with zero horizontal overflow.
   - Added `flex-wrap` to action button bars in `PeoplePage` and tightened mobile header margins in `Header.tsx`.
 
+- **19:36 BST** — **Centralize Self (Ego) Selection in Settings**
+  - Removed `is_self` checkbox from `PersonFormModal.tsx` and the "Set as Self (Ego)" button from `ProfileHeader.tsx` (preserving only the read-only `Ego` badge).
+  - Added optional `is_self` filter to `GET /api/v1/persons` in `backend/app/routers/persons.py`.
+  - Added the **Owner Self (Ego) Node** selector card in `SettingsPage.tsx` so Ego can only be inspected and updated from Settings.
+
+
 
 

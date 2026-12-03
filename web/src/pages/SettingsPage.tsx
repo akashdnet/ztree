@@ -1,6 +1,7 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
-import { useQuery } from '@tanstack/react-query';
+import { useQuery, useQueryClient } from '@tanstack/react-query';
+import { Link } from 'react-router-dom';
 import QRCode from 'qrcode';
 import {
   KeyRound,
@@ -22,8 +23,16 @@ import {
   Upload,
   AlertTriangle,
   FileArchive,
+  Sparkles,
+  Search,
 } from 'lucide-react';
-import { apiFetch, backupApi, type BackupRestoreResponse, type UserResponse } from '../api/client';
+import {
+  apiFetch,
+  backupApi,
+  type BackupRestoreResponse,
+  type PersonResponse,
+  type UserResponse,
+} from '../api/client';
 import { useAuthStore } from '../stores/authStore';
 import { useThemeStore } from '../stores/themeStore';
 
@@ -42,6 +51,72 @@ export function SettingsPage(): React.ReactElement {
   const { t, i18n } = useTranslation();
   const { user, setUser } = useAuthStore();
   const { theme, setTheme } = useThemeStore();
+  const queryClient = useQueryClient();
+
+  // Owner Self (Ego) Node state
+  const [egoSearchQuery, setEgoSearchQuery] = useState('');
+  const [egoCandidates, setEgoCandidates] = useState<PersonResponse[]>([]);
+  const [selectedEgoCandidate, setSelectedEgoCandidate] = useState<PersonResponse | null>(null);
+  const [egoLoading, setEgoLoading] = useState(false);
+  const [egoError, setEgoError] = useState<string | null>(null);
+  const [egoSuccess, setEgoSuccess] = useState<string | null>(null);
+
+  const { data: currentEgoData, refetch: refetchEgo } = useQuery<{ items: PersonResponse[] }>({
+    queryKey: ['ego-person'],
+    queryFn: () => apiFetch<{ items: PersonResponse[] }>('/api/v1/persons?is_self=true&limit=1'),
+    staleTime: 30000,
+  });
+
+  const currentEgo = currentEgoData?.items?.[0] || null;
+
+  useEffect(() => {
+    if (!egoSearchQuery.trim() || selectedEgoCandidate) {
+      setEgoCandidates([]);
+      return;
+    }
+    let active = true;
+    const timer = setTimeout(() => {
+      apiFetch<{ items: PersonResponse[] }>(
+        `/api/v1/persons?q=${encodeURIComponent(egoSearchQuery.trim())}&limit=8`
+      )
+        .then((res) => {
+          if (active) setEgoCandidates(res.items || []);
+        })
+        .catch(() => {
+          if (active) setEgoCandidates([]);
+        });
+    }, 250);
+    return () => {
+      active = false;
+      clearTimeout(timer);
+    };
+  }, [egoSearchQuery, selectedEgoCandidate]);
+
+  const handleChangeEgo = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!selectedEgoCandidate) return;
+
+    setEgoLoading(true);
+    setEgoError(null);
+    setEgoSuccess(null);
+
+    try {
+      await apiFetch(`/api/v1/persons/${selectedEgoCandidate.id}/set-self`, {
+        method: 'POST',
+      });
+      setEgoSuccess(t('settings.ego_success'));
+      setSelectedEgoCandidate(null);
+      setEgoSearchQuery('');
+      await refetchEgo();
+      queryClient.invalidateQueries({ queryKey: ['persons'] });
+      queryClient.invalidateQueries({ queryKey: ['graph'] });
+    } catch (err: unknown) {
+      const msg = err instanceof Error ? err.message : t('common.error');
+      setEgoError(msg);
+    } finally {
+      setEgoLoading(false);
+    }
+  };
 
   // Password state
   const [currentPassword, setCurrentPassword] = useState('');
@@ -388,6 +463,135 @@ export function SettingsPage(): React.ReactElement {
             </p>
           </div>
         </div>
+      </div>
+
+      {/* Owner Self (Ego) Node Selection */}
+      <div className="bg-white dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700 p-6 shadow-sm">
+        <div className="flex items-center gap-3 mb-4">
+          <div className="p-2 bg-amber-50 dark:bg-amber-950/60 rounded-lg text-amber-600 dark:text-amber-400">
+            <Sparkles className="w-5 h-5" />
+          </div>
+          <div>
+            <h2 className="text-lg font-semibold text-slate-900 dark:text-white">
+              {t('settings.ego_title')}
+            </h2>
+            <p className="text-xs text-slate-500 dark:text-slate-400">
+              {t('settings.ego_desc')}
+            </p>
+          </div>
+        </div>
+
+        <div className="mb-4 p-3 rounded-lg bg-slate-50 dark:bg-slate-900/50 border border-slate-200 dark:border-slate-700/70 flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <span className="text-xs font-medium text-slate-500 dark:text-slate-400 block">
+              {t('settings.ego_current')}
+            </span>
+            {currentEgo ? (
+              <div className="flex items-center gap-2 mt-0.5">
+                <Link
+                  to={`/persons/${currentEgo.id}`}
+                  className="text-sm font-bold text-indigo-600 dark:text-indigo-400 hover:underline"
+                >
+                  {currentEgo.full_name}
+                </Link>
+                {currentEgo.occupation && (
+                  <span className="text-xs text-slate-500 dark:text-slate-400">
+                    ({currentEgo.occupation})
+                  </span>
+                )}
+              </div>
+            ) : (
+              <span className="text-sm text-slate-500 dark:text-slate-400 mt-0.5 block">
+                {t('settings.ego_none')}
+              </span>
+            )}
+          </div>
+        </div>
+
+        {egoSuccess && (
+          <div className="mb-4 p-3 bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 rounded-lg flex items-center gap-2 text-sm text-emerald-800 dark:text-emerald-300">
+            <CheckCircle2 className="w-4 h-4 flex-shrink-0" />
+            <span>{egoSuccess}</span>
+          </div>
+        )}
+
+        {egoError && (
+          <div className="mb-4 p-3 bg-red-50 dark:bg-red-950/40 border border-red-200 dark:border-red-800 rounded-lg flex items-center gap-2 text-sm text-red-800 dark:text-red-300">
+            <AlertCircle className="w-4 h-4 flex-shrink-0" />
+            <span>{egoError}</span>
+          </div>
+        )}
+
+        <form onSubmit={handleChangeEgo} className="space-y-3 max-w-lg">
+          <div className="relative">
+            {selectedEgoCandidate ? (
+              <div className="flex items-center justify-between rounded-lg border border-amber-300 bg-amber-50/70 dark:border-amber-700 dark:bg-amber-950/30 px-3 py-2">
+                <div>
+                  <span className="text-sm font-semibold text-slate-900 dark:text-white">
+                    {selectedEgoCandidate.full_name}
+                  </span>
+                  {selectedEgoCandidate.occupation && (
+                    <span className="ml-2 text-xs text-slate-500">
+                      ({selectedEgoCandidate.occupation})
+                    </span>
+                  )}
+                </div>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setSelectedEgoCandidate(null);
+                    setEgoSearchQuery('');
+                  }}
+                  className="text-xs font-medium text-indigo-600 dark:text-indigo-400 hover:underline"
+                >
+                  {t('common.edit')}
+                </button>
+              </div>
+            ) : (
+              <div className="relative">
+                <Search className="pointer-events-none absolute left-3 top-2.5 h-4 w-4 text-slate-400" />
+                <input
+                  type="text"
+                  value={egoSearchQuery}
+                  onChange={(e) => setEgoSearchQuery(e.target.value)}
+                  placeholder={t('settings.ego_search_placeholder')}
+                  className="w-full pl-9 pr-3 py-2 rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-amber-500 text-sm"
+                />
+                {egoCandidates.length > 0 && (
+                  <div className="absolute left-0 right-0 top-full z-20 mt-1 max-h-48 overflow-y-auto rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 p-1 shadow-xl">
+                    {egoCandidates.map((p) => (
+                      <button
+                        key={p.id}
+                        type="button"
+                        onClick={() => {
+                          setSelectedEgoCandidate(p);
+                          setEgoCandidates([]);
+                        }}
+                        className="flex w-full items-center justify-between rounded-md px-3 py-2 text-left text-xs hover:bg-amber-50 dark:hover:bg-amber-950/50"
+                      >
+                        <span className="font-semibold text-slate-900 dark:text-white">
+                          {p.full_name}
+                        </span>
+                        {p.occupation && (
+                          <span className="text-[11px] text-slate-400">{p.occupation}</span>
+                        )}
+                      </button>
+                    ))}
+                  </div>
+                )}
+              </div>
+            )}
+          </div>
+
+          <button
+            type="submit"
+            disabled={!selectedEgoCandidate || egoLoading}
+            className="inline-flex items-center gap-2 px-4 py-2 text-sm font-medium text-white bg-amber-600 hover:bg-amber-700 rounded-lg shadow-sm transition-colors disabled:opacity-50"
+          >
+            <Sparkles className="w-4 h-4" />
+            <span>{egoLoading ? t('common.loading') : t('settings.ego_save_btn')}</span>
+          </button>
+        </form>
       </div>
 
       {/* Preferences (Theme & Language) */}

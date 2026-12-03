@@ -6,14 +6,12 @@ import {
   Edit3,
   Camera,
   Sparkles,
-  ShieldAlert,
-  Loader2,
   Calendar,
   Briefcase,
   Share2,
   ExternalLink,
 } from 'lucide-react';
-import { apiFetch, type PersonResponse } from '../../api/client';
+import { type PersonResponse } from '../../api/client';
 import { PhotoUploadModal } from '../persons/PhotoUploadModal';
 
 interface ProfileHeaderProps {
@@ -111,38 +109,9 @@ export function ProfileHeader({
   const { t } = useTranslation();
 
   const [isPhotoModalOpen, setIsPhotoModalOpen] = useState(false);
-  const [isSettingSelf, setIsSettingSelf] = useState(false);
-  const [headerError, setHeaderError] = useState<string | null>(null);
-
-  const handleSetSelf = async () => {
-    if (!confirm('আপনি কি এই ব্যক্তিকে আপনার নিজের নোড (Ego) হিসেবে নির্ধারণ করতে চান?')) {
-      return;
-    }
-
-    setHeaderError(null);
-    setIsSettingSelf(true);
-
-    try {
-      await apiFetch(`/api/v1/persons/${person.id}/set-self`, {
-        method: 'POST',
-      });
-      onReload();
-    } catch (err: any) {
-      setHeaderError(err.message || 'Ego নির্ধারণ ব্যর্থ হয়েছে');
-    } finally {
-      setIsSettingSelf(false);
-    }
-  };
 
   return (
     <div className="relative rounded-3xl border border-slate-200 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-slate-950 sm:p-8">
-      {headerError && (
-        <div className="mb-4 flex items-center gap-2 rounded-xl border border-red-200 bg-red-50 p-3 text-xs font-medium text-red-600 dark:border-red-900/40 dark:bg-red-950/30 dark:text-red-400">
-          <ShieldAlert className="h-4 w-4 shrink-0" />
-          <span>{headerError}</span>
-        </div>
-      )}
-
       <div className="flex flex-col gap-6 sm:flex-row sm:items-start sm:justify-between">
         {/* Left: Avatar & Info */}
         <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:gap-6">
@@ -292,22 +261,6 @@ export function ProfileHeader({
 
         {/* Right Actions */}
         <div className="flex items-center justify-center sm:justify-end gap-2.5 self-center sm:self-start">
-          {!person.is_self && (
-            <button
-              type="button"
-              onClick={handleSetSelf}
-              disabled={isSettingSelf}
-              className="flex items-center gap-1.5 rounded-xl border border-amber-300 bg-amber-50 px-3.5 py-2 text-xs font-semibold text-amber-800 hover:bg-amber-100 dark:border-amber-800/80 dark:bg-amber-950/40 dark:text-amber-300 transition"
-            >
-              {isSettingSelf ? (
-                <Loader2 className="h-3.5 w-3.5 animate-spin" />
-              ) : (
-                <Sparkles className="h-3.5 w-3.5" />
-              )}
-              <span>{t('persons.set_as_self')}</span>
-            </button>
-          )}
-
           <button
             type="button"
             onClick={onEdit}
