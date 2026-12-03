@@ -61,7 +61,7 @@ export function Header({ onToggleSidebar, isSidebarOpen, onOpenSearch }: HeaderP
       </div>
 
       {/* Center: Omni Search Trigger */}
-      <div className="flex-1 max-w-md mx-4">
+      <div className="flex-1 max-w-md mx-2 sm:mx-4 min-w-0">
         <button
           type="button"
           onClick={onOpenSearch || (() => navigate('/search'))}

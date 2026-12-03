@@ -242,19 +242,19 @@ export function PersonFormModal({
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4 backdrop-blur-sm overflow-y-auto">
-      <div className="relative my-8 w-full max-w-2xl rounded-3xl border border-slate-200 bg-white p-6 shadow-2xl dark:border-slate-800 dark:bg-slate-950 sm:p-8">
-        {/* Header */}
-        <div className="flex items-center justify-between pb-4 border-b border-slate-100 dark:border-slate-800">
-          <div className="flex items-center gap-2.5">
-            <div className="flex h-10 w-10 items-center justify-center rounded-2xl bg-blue-100 text-blue-600 dark:bg-blue-950 dark:text-blue-400">
-              <UserPlus className="h-5 w-5" />
+    <div className="fixed inset-0 z-50 flex items-start sm:items-center justify-center bg-black/50 p-2 sm:p-4 backdrop-blur-sm overflow-y-auto">
+      <div className="relative my-2 sm:my-8 flex w-full max-w-2xl max-h-[calc(100dvh-1rem)] sm:max-h-[90dvh] flex-col rounded-2xl sm:rounded-3xl border border-slate-200 bg-white shadow-2xl dark:border-slate-800 dark:bg-slate-950 overflow-hidden">
+        {/* Header (always pinned at top on mobile) */}
+        <div className="shrink-0 flex items-center justify-between gap-2 px-4 py-3.5 sm:px-8 sm:pt-7 sm:pb-4 border-b border-slate-100 dark:border-slate-800">
+          <div className="flex items-center gap-2.5 min-w-0">
+            <div className="flex h-9 w-9 sm:h-10 sm:w-10 shrink-0 items-center justify-center rounded-2xl bg-blue-100 text-blue-600 dark:bg-blue-950 dark:text-blue-400">
+              <UserPlus className="h-4 w-4 sm:h-5 sm:w-5" />
             </div>
-            <div>
-              <h3 className="text-lg font-bold text-slate-900 dark:text-white">
+            <div className="min-w-0">
+              <h3 className="text-base sm:text-lg font-bold text-slate-900 dark:text-white truncate">
                 {initialData ? t('common.edit') : t('persons.add_person')}
               </h3>
-              <p className="text-xs text-slate-500 dark:text-slate-400">
+              <p className="text-[11px] sm:text-xs text-slate-500 dark:text-slate-400 truncate">
                 {t('persons.subtitle')}
               </p>
             </div>
@@ -262,26 +262,28 @@ export function PersonFormModal({
           <button
             type="button"
             onClick={onClose}
-            className="rounded-xl p-2 text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition"
+            aria-label={t('common.close')}
+            className="shrink-0 rounded-xl p-2 text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition"
           >
             <X className="h-5 w-5" />
           </button>
         </div>
 
-        {error && (
-          <div className="mt-4 rounded-xl border border-red-200 bg-red-50 p-3 text-xs font-medium text-red-600 dark:border-red-900/40 dark:bg-red-950/30 dark:text-red-400">
-            {error}
-          </div>
-        )}
+        <div className="flex-1 overflow-y-auto px-4 py-4 sm:px-8 sm:pb-8 sm:pt-4">
+          {error && (
+            <div className="mb-4 rounded-xl border border-red-200 bg-red-50 p-3 text-xs font-medium text-red-600 dark:border-red-900/40 dark:bg-red-950/30 dark:text-red-400">
+              {error}
+            </div>
+          )}
 
-        {/* Live Duplicate Warning */}
-        {duplicates.length > 0 && (
-          <div className="mt-4">
-            <DuplicateWarningBanner duplicates={duplicates} />
-          </div>
-        )}
+          {/* Live Duplicate Warning */}
+          {duplicates.length > 0 && (
+            <div className="mb-4">
+              <DuplicateWarningBanner duplicates={duplicates} />
+            </div>
+          )}
 
-        <form onSubmit={handleSubmit} className="mt-5 space-y-4">
+          <form onSubmit={handleSubmit} className="space-y-4">
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <div>
               <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
@@ -294,7 +296,7 @@ export function PersonFormModal({
                   value={fullName}
                   onChange={(e) => setFullName(e.target.value)}
                   placeholder="সম্পূর্ণ নাম লিখুন"
-                  className="block w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs font-medium placeholder-slate-400 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/20 dark:border-slate-700 dark:bg-slate-900 dark:text-white"
+                  className="block w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 sm:py-2 text-sm sm:text-xs font-medium placeholder-slate-400 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/20 dark:border-slate-700 dark:bg-slate-900 dark:text-white"
                 />
                 {isCheckingDup && (
                   <div className="absolute right-2.5 top-2.5">
@@ -313,7 +315,7 @@ export function PersonFormModal({
                 value={nickname}
                 onChange={(e) => setNickname(e.target.value)}
                 placeholder="যেমন: আকাশ, বাবু"
-                className="block w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs font-medium placeholder-slate-400 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/20 dark:border-slate-700 dark:bg-slate-900 dark:text-white"
+                className="block w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 sm:py-2 text-sm sm:text-xs font-medium placeholder-slate-400 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/20 dark:border-slate-700 dark:bg-slate-900 dark:text-white"
               />
             </div>
           </div>
@@ -326,7 +328,7 @@ export function PersonFormModal({
               <select
                 value={gender}
                 onChange={(e) => setGender(e.target.value)}
-                className="block w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs font-medium focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/20 dark:border-slate-700 dark:bg-slate-900 dark:text-white"
+                className="block w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 sm:py-2 text-sm sm:text-xs font-medium focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/20 dark:border-slate-700 dark:bg-slate-900 dark:text-white"
               >
                 <option value="male">পুরুষ (Male)</option>
                 <option value="female">নারী (Female)</option>
@@ -344,7 +346,7 @@ export function PersonFormModal({
                 value={occupation}
                 onChange={(e) => setOccupation(e.target.value)}
                 placeholder="ব্যবসায়ী, ইঞ্জিনিয়ার, শিক্ষক..."
-                className="block w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs font-medium placeholder-slate-400 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/20 dark:border-slate-700 dark:bg-slate-900 dark:text-white"
+                className="block w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 sm:py-2 text-sm sm:text-xs font-medium placeholder-slate-400 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/20 dark:border-slate-700 dark:bg-slate-900 dark:text-white"
               />
             </div>
 
@@ -359,7 +361,7 @@ export function PersonFormModal({
                 value={birthYear}
                 onChange={(e) => setBirthYear(e.target.value)}
                 placeholder="যেমন: 1990"
-                className="block w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs font-medium placeholder-slate-400 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/20 dark:border-slate-700 dark:bg-slate-900 dark:text-white"
+                className="block w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 sm:py-2 text-sm sm:text-xs font-medium placeholder-slate-400 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/20 dark:border-slate-700 dark:bg-slate-900 dark:text-white"
               />
             </div>
           </div>
@@ -373,15 +375,15 @@ export function PersonFormModal({
               value={phonesStr}
               onChange={(e) => setPhonesStr(e.target.value)}
               placeholder="01711..., +88018..., 019... (কমা দিয়ে আলাদা করুন)"
-              className="block w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs font-medium placeholder-slate-400 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/20 dark:border-slate-700 dark:bg-slate-900 dark:text-white"
+              className="block w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 sm:py-2 text-sm sm:text-xs font-medium placeholder-slate-400 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/20 dark:border-slate-700 dark:bg-slate-900 dark:text-white"
             />
           </div>
 
           {/* Social Profiles - Unlimited Multi-Account List */}
-          <div className="rounded-2xl border border-slate-100 bg-slate-50/70 p-4 dark:border-slate-800/80 dark:bg-slate-900/40 space-y-3">
+          <div className="rounded-2xl border border-slate-100 bg-slate-50/70 p-3 sm:p-4 dark:border-slate-800/80 dark:bg-slate-900/40 space-y-3">
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <div>
-                <div className="text-xs font-semibold text-slate-900 dark:text-white flex items-center gap-2">
+              <div className="min-w-0">
+                <div className="text-xs font-semibold text-slate-900 dark:text-white flex flex-wrap items-center gap-2">
                   <span>সামাজিক প্রোফাইল ও লিংক (Social Profiles)</span>
                   {socialLinks.length > 0 && (
                     <span className="rounded-full bg-blue-100 px-2 py-0.5 text-[10px] font-bold text-blue-700 dark:bg-blue-950 dark:text-blue-300">
@@ -393,7 +395,7 @@ export function PersonFormModal({
                   এক ব্যক্তির ১০টি ফেসবুক বা একাধিক যেকোনো সোশ্যাল অ্যাকাউন্ট ইচ্ছেমতো লেবেলসহ যোগ করতে পারবেন।
                 </div>
               </div>
-              <div className="flex items-center gap-2">
+              <div className="flex flex-wrap items-center gap-2">
                 <button
                   type="button"
                   onClick={handleAddFbAccount}
@@ -416,7 +418,7 @@ export function PersonFormModal({
             </div>
 
             {socialLinks.length === 0 ? (
-              <div className="text-center py-4 text-xs text-slate-400 rounded-xl border border-dashed border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950">
+              <div className="text-center py-4 px-2 text-xs text-slate-400 rounded-xl border border-dashed border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950">
                 কোনো সোশ্যাল লিংক যোগ করা নেই। &quot;+ ফেসবুক যোগ করুন&quot; বা &quot;+ অন্য লিংক&quot; বাটনে ক্লিক করে ইচ্ছেমতো লিংক যুক্ত করুন।
               </div>
             ) : (
@@ -424,59 +426,69 @@ export function PersonFormModal({
                 {socialLinks.map((link, idx) => (
                   <div
                     key={idx}
-                    className="flex flex-wrap sm:flex-nowrap items-center gap-2 rounded-xl bg-white p-2.5 border border-slate-200 dark:border-slate-700 dark:bg-slate-950 shadow-sm"
+                    className="grid grid-cols-1 sm:grid-cols-12 items-center gap-2 rounded-xl bg-white p-2.5 border border-slate-200 dark:border-slate-700 dark:bg-slate-950 shadow-sm"
                   >
-                    <span className="text-[11px] font-bold text-slate-400 w-4 text-center shrink-0">
-                      {idx + 1}.
-                    </span>
-
-                    <select
-                      value={link.platform}
-                      onChange={(e) => handleUpdateSocialLink(idx, 'platform', e.target.value)}
-                      className="w-32 shrink-0 rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs font-medium focus:border-blue-500 focus:outline-none dark:border-slate-700 dark:bg-slate-900 dark:text-white"
-                    >
-                      <option value="facebook">Facebook</option>
-                      <option value="linkedin">LinkedIn</option>
-                      <option value="twitter">X / Twitter</option>
-                      <option value="whatsapp">WhatsApp</option>
-                      <option value="telegram">Telegram</option>
-                      <option value="instagram">Instagram</option>
-                      <option value="youtube">YouTube</option>
-                      <option value="tiktok">TikTok</option>
-                      <option value="github">GitHub</option>
-                      <option value="website">Website</option>
-                      <option value="other">Other</option>
-                    </select>
+                    <div className="sm:col-span-3 flex items-center gap-2">
+                      <span className="text-[11px] font-bold text-slate-400 w-4 text-center shrink-0">
+                        {idx + 1}.
+                      </span>
+                      <select
+                        value={link.platform}
+                        onChange={(e) => handleUpdateSocialLink(idx, 'platform', e.target.value)}
+                        className="w-full min-w-0 rounded-lg border border-slate-300 bg-white px-2.5 py-2 sm:py-1.5 text-sm sm:text-xs font-medium focus:border-blue-500 focus:outline-none dark:border-slate-700 dark:bg-slate-900 dark:text-white"
+                      >
+                        <option value="facebook">Facebook</option>
+                        <option value="linkedin">LinkedIn</option>
+                        <option value="twitter">X / Twitter</option>
+                        <option value="whatsapp">WhatsApp</option>
+                        <option value="telegram">Telegram</option>
+                        <option value="instagram">Instagram</option>
+                        <option value="youtube">YouTube</option>
+                        <option value="tiktok">TikTok</option>
+                        <option value="github">GitHub</option>
+                        <option value="website">Website</option>
+                        <option value="other">Other</option>
+                      </select>
+                      <button
+                        type="button"
+                        onClick={() => handleRemoveSocialLink(idx)}
+                        title="মুছে ফেলুন"
+                        className="sm:hidden p-1.5 rounded-lg text-slate-400 hover:text-red-500 hover:bg-red-50 dark:hover:bg-red-950/40 transition shrink-0"
+                      >
+                        <Trash2 className="h-4 w-4" />
+                      </button>
+                    </div>
 
                     <input
                       type="text"
                       value={link.label || ''}
                       onChange={(e) => handleUpdateSocialLink(idx, 'label', e.target.value)}
-                      placeholder="লেবেল (যেমন: মেইন আইডি, ২য় আইডি, পেজ)"
-                      className="w-44 shrink-0 rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs placeholder-slate-400 focus:border-blue-500 focus:outline-none dark:border-slate-700 dark:bg-slate-900 dark:text-white"
-                    >
-                    </input>
-
-                    <input
-                      type="text"
-                      value={link.url}
-                      onChange={(e) => handleUpdateSocialLink(idx, 'url', e.target.value)}
-                      placeholder="লিংক বা ইউজারনেম (যেমন: facebook.com/user1 বা user1)"
-                      className="flex-1 min-w-[140px] rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs placeholder-slate-400 focus:border-blue-500 focus:outline-none dark:border-slate-700 dark:bg-slate-900 dark:text-white"
+                      placeholder="লেবেল (যেমন: মেইন আইডি, ২য় আইডি)"
+                      className="sm:col-span-4 w-full min-w-0 rounded-lg border border-slate-300 bg-white px-2.5 py-2 sm:py-1.5 text-sm sm:text-xs placeholder-slate-400 focus:border-blue-500 focus:outline-none dark:border-slate-700 dark:bg-slate-900 dark:text-white"
                     />
 
-                    <button
-                      type="button"
-                      onClick={() => handleRemoveSocialLink(idx)}
-                      title="মুছে ফেলুন"
-                      className="p-1.5 rounded-lg text-slate-400 hover:text-red-500 hover:bg-red-50 dark:hover:bg-red-950/40 transition"
-                    >
-                      <Trash2 className="h-4 w-4" />
-                    </button>
+                    <div className="sm:col-span-5 flex items-center gap-2 min-w-0">
+                      <input
+                        type="text"
+                        value={link.url}
+                        onChange={(e) => handleUpdateSocialLink(idx, 'url', e.target.value)}
+                        placeholder="লিংক বা ইউজারনেম"
+                        className="flex-1 w-full min-w-0 rounded-lg border border-slate-300 bg-white px-2.5 py-2 sm:py-1.5 text-sm sm:text-xs placeholder-slate-400 focus:border-blue-500 focus:outline-none dark:border-slate-700 dark:bg-slate-900 dark:text-white"
+                      />
+
+                      <button
+                        type="button"
+                        onClick={() => handleRemoveSocialLink(idx)}
+                        title="মুছে ফেলুন"
+                        className="hidden sm:inline-flex p-1.5 rounded-lg text-slate-400 hover:text-red-500 hover:bg-red-50 dark:hover:bg-red-950/40 transition shrink-0"
+                      >
+                        <Trash2 className="h-4 w-4" />
+                      </button>
+                    </div>
                   </div>
                 ))}
 
-                <div className="flex items-center justify-center gap-3 pt-2 text-xs">
+                <div className="flex flex-wrap items-center justify-center gap-3 pt-2 text-xs">
                   <button
                     type="button"
                     onClick={handleAddFbAccount}
@@ -500,7 +512,7 @@ export function PersonFormModal({
           </div>
 
           {/* Location Cascade */}
-          <div className="rounded-2xl border border-slate-100 bg-slate-50/70 p-4 dark:border-slate-800/80 dark:bg-slate-900/40">
+          <div className="rounded-2xl border border-slate-100 bg-slate-50/70 p-3 sm:p-4 dark:border-slate-800/80 dark:bg-slate-900/40">
             <div className="text-xs font-semibold text-slate-900 dark:text-white mb-2">
               {t('persons.location')}
             </div>
@@ -563,7 +575,8 @@ export function PersonFormModal({
               )}
             </button>
           </div>
-        </form>
+          </form>
+        </div>
       </div>
     </div>
   );

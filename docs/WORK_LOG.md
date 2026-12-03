@@ -31,4 +31,10 @@ Chronological record of every system modification, database operation, and deplo
   - Deployed React/Vite frontend (`ztree`) on Cloudflare Pages at `https://ztree-dkv.pages.dev` with `VITE_API_BASE_URL` pointing to Render.
   - Updated `web/public/_headers` CSP to allow `fonts.googleapis.com` and `fonts.gstatic.com` for `Noto Sans Bengali` and `Hind Siliguri`.
 
+- **19:20 BST** — **Mobile Modal Responsiveness Fix**
+  - Fixed flexbox vertical centering clipping (`items-center` pushing modal headers/top fields off-screen on mobile) across `PersonFormModal` and all 10 app modals by switching to `items-start sm:items-center` and viewport-bounded `max-h-[calc(100dvh-1rem)] sm:max-h-[90dvh]`.
+  - Made `PersonFormModal` use a sticky non-scrolling header + scrollable form body, mobile-friendly input sizing (`text-sm sm:text-xs`), and a responsive `grid-cols-1 sm:grid-cols-12` layout for social profile rows with zero horizontal overflow.
+  - Added `flex-wrap` to action button bars in `PeoplePage` and tightened mobile header margins in `Header.tsx`.
+
+
 
