@@ -125,16 +125,15 @@ def test_family_validation_empty_and_non_empty_matrix(auth_headers):
         assert res_g1.status_code == 201
         g1_id = res_g1.json()["id"]
 
-        # Case A1: Stranger with no family relationship anywhere rejected with 422 not_family_related
+        # Case A1: Person with no family relationship anywhere IS ALLOWED to seed empty family group
         res_stranger_empty = client.post(
             f"/groups/{g1_id}/members",
-            json={"person_id": str(stranger.id)},
+            json={"person_id": str(stranger.id), "role_label": "সদস্য"},
             headers=headers,
         )
-        assert res_stranger_empty.status_code == 422
-        assert res_stranger_empty.json()["error"]["code"] == "not_family_related"
+        assert res_stranger_empty.status_code == 201
 
-        # Case A2: Person who has >=1 active family relationship anywhere can seed empty family group
+        # Case A2: Person with family relationship can also be added to the same family group
         res_p_fam_seed = client.post(
             f"/groups/{g1_id}/members",
             json={"person_id": str(p_with_family.id), "role_label": "প্রতিষ্ঠাতা"},
@@ -155,7 +154,7 @@ def test_family_validation_empty_and_non_empty_matrix(auth_headers):
         assert res_ego_seed.status_code == 201
 
         # --- B. Non-Empty Family Group Matrix ---
-        # g1 currently contains [p_with_family].
+        # g1 currently contains [stranger, p_with_family].
         # Case B1: p_child has active family relation ('child') with p_with_family -> adding succeeds
         res_add_child = client.post(
             f"/groups/{g1_id}/members",
@@ -164,42 +163,22 @@ def test_family_validation_empty_and_non_empty_matrix(auth_headers):
         )
         assert res_add_child.status_code == 201
 
-        # Case B2: friend_person has social relation (friend) with ego, but NO family relation to any member of g1
+        # Case B2: friend_person has social relation (friend) with ego, no family relation to members of g1 -> still succeeds!
         res_add_friend = client.post(
             f"/groups/{g1_id}/members",
-            json={"person_id": str(friend_person.id)},
+            json={"person_id": str(friend_person.id), "role_label": "পরিচিত"},
             headers=headers,
         )
-        assert res_add_friend.status_code == 422
-        assert res_add_friend.json()["error"]["code"] == "not_family_related"
+        assert res_add_friend.status_code == 201
 
-        # Case B3: stranger has NO family relation to any member of g1 -> rejected
-        res_add_stranger = client.post(
+        # Case B3: Completely unrelated person with zero relationships can also be added to g1 -> succeeds!
+        unrelated_person = create_test_person("সম্পূর্ণ সম্পর্কহীন", db)
+        res_add_unrelated = client.post(
             f"/groups/{g1_id}/members",
-            json={"person_id": str(stranger.id)},
+            json={"person_id": str(unrelated_person.id), "role_label": "দূরসম্পর্কের"},
             headers=headers,
         )
-        assert res_add_stranger.status_code == 422
-        assert res_add_stranger.json()["error"]["code"] == "not_family_related"
-
-        # Case B4: If relation to tree member is strained or active:
-        # Create cousin relationship between stranger and p_child
-        create_relationship(
-            RelationshipCreate(
-                person_x_id=stranger.id,
-                person_y_id=p_child.id,
-                type_code_x_to_y="cousin",
-                status="active",
-            ),
-            db,
-        )
-        # Now stranger has active family relationship to p_child -> adding succeeds!
-        res_add_cousin = client.post(
-            f"/groups/{g1_id}/members",
-            json={"person_id": str(stranger.id), "role_label": "চাচাতো ভাই"},
-            headers=headers,
-        )
-        assert res_add_cousin.status_code == 201
+        assert res_add_unrelated.status_code == 201
 
         # --- C. Political Circle & Friend Gang Matrix (No family restrictions) ---
         new_stranger = create_test_person("সম্পূর্ণ বহিরাগত", db)

@@ -25,3 +25,11 @@ Format: Date, Question/Topic, Choice, Reason.
 - **Question:** Docker is not currently available/running in the Windows host environment, but PostgreSQL 18.6 is running as a local service on port 5432.
 - **Choice:** Provide `docker-compose.yml` for containerized environments (CI, Linux, macOS, and developers with Docker Desktop), while configuring the default local `.env` to connect to `postgresql://postgres:admin@localhost:5432/pg`.
 - **Reason:** Allows immediate, frictionless local development and test execution without blocking on Docker Desktop installation.
+
+---
+
+### 2026-12-03: Relax Family Group Member Relationship Constraint
+
+- **Question:** Must every member added to a `family` group already have an active `family` relationship edge with an existing member (or any family relationship when empty)?
+- **Choice:** Relaxed `validate_family_membership` in `app/services/groups.py` so any person can be added to a family group without requiring an existing relative relationship edge. Unique-per-tree constraint (`already_member_in_tree`) remains enforced.
+- **Reason:** Owner explicitly requested flexibility to build family groups before all pairwise relationship edges are recorded.

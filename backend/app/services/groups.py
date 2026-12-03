@@ -1,13 +1,11 @@
 import uuid
 from datetime import UTC, datetime
 
-from sqlalchemy import or_
 from sqlalchemy.orm import Session
 
 from app.core.errors import ConflictError, NotFoundError, ValidationError
 from app.models.group import FamilyGroup, GroupMember
 from app.models.person import Person
-from app.models.relationship import Relationship
 from app.schemas.group import (
     GroupCreate,
     GroupMemberCreate,
@@ -305,70 +303,12 @@ def get_group_tree(group_id: uuid.UUID, db: Session) -> GroupTreeResponse:
 
 
 def validate_family_membership(person: Person, group: FamilyGroup, db: Session) -> None:
-    """Validate family relationship requirement (§12.1).
+    """Validate family group membership eligibility.
 
-    For kind='family':
-    - If tree already has members: person must have >= 1 active family relationship
-      with a member of the same tree.
-    - If tree is empty: person must have >= 1 active family relationship with anyone
-      (or person.is_self).
+    Per owner requirement (2026-12-03), members added to a family group no longer
+    need an existing relative/family relationship edge with each other.
     """
-    if group.kind != "family":
-        return
-
-    # Existing active members in the same tree
-    tree_members = (
-        db.query(GroupMember.person_id)
-        .filter(
-            GroupMember.root_group_id == group.root_group_id,
-            GroupMember.deleted_at.is_(None),
-        )
-        .all()
-    )
-    existing_person_ids = [m[0] for m in tree_members]
-
-    if existing_person_ids:
-        # Must have active family relationship with at least one existing member of this tree
-        has_rel = (
-            db.query(Relationship)
-            .filter(
-                Relationship.category == "family",
-                Relationship.status == "active",
-                Relationship.deleted_at.is_(None),
-                or_(
-                    (Relationship.person_a_id == person.id)
-                    & (Relationship.person_b_id.in_(existing_person_ids)),
-                    (Relationship.person_b_id == person.id)
-                    & (Relationship.person_a_id.in_(existing_person_ids)),
-                ),
-            )
-            .first()
-        )
-        if not has_rel:
-            raise ValidationError(
-                f"Person '{person.full_name}' does not have an active family relationship with any existing member of this family tree",
-                code="not_family_related",
-            )
-    else:
-        # Empty tree: allow if person is Ego (is_self) or has any active family relationship
-        if person.is_self:
-            return
-
-        has_any_family_rel = (
-            db.query(Relationship)
-            .filter(
-                Relationship.category == "family",
-                Relationship.status == "active",
-                Relationship.deleted_at.is_(None),
-                or_(Relationship.person_a_id == person.id, Relationship.person_b_id == person.id),
-            )
-            .first()
-        )
-        if not has_any_family_rel:
-            raise ValidationError(
-                f"Person '{person.full_name}' is not self and has no active family relationship to seed a family group",
-                code="not_family_related",
-            )
+    return None
 
 
 def add_group_member(
@@ -376,7 +316,7 @@ def add_group_member(
     data: GroupMemberCreate,
     db: Session,
 ) -> GroupMember:
-    """Add member to group with family validation (§12.1) and unique-per-tree constraint (§5.2)."""
+    """Add member to group while enforcing unique-per-tree constraint (§5.2)."""
     group = get_group_by_id(group_id, db)
 
     person = (
@@ -401,7 +341,6 @@ def add_group_member(
             code="already_member_in_tree",
         )
 
-    # Family validation
     validate_family_membership(person, group, db)
 
     member = GroupMember(

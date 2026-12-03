@@ -394,7 +394,7 @@ export function GroupDetailPage(): React.ReactElement {
           {isAddMemberOpen && (
             <div className="rounded-2xl border border-purple-200 bg-purple-50/50 p-4 dark:border-purple-900/40 dark:bg-purple-950/20">
               <h4 className="text-xs font-bold text-slate-900 dark:text-white mb-2">
-                নতুন সদস্য যুক্ত করুন (Family Validation enforced)
+                নতুন সদস্য যুক্ত করুন
               </h4>
 
               {memberError && (

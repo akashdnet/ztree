@@ -152,7 +152,7 @@ def add_group_member_endpoint(
     db: Session = Depends(get_db),
     current_user: User = Depends(get_current_user),
 ):
-    """Add a person to group with family validation (§12.1) and unique-per-tree constraint (§5.2)."""
+    """Add a person to group while enforcing unique-per-tree constraint (§5.2)."""
     member = add_group_member(group_id, data, db)
     return serialize_group_member(member, db)
 
