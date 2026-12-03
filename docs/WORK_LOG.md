@@ -20,3 +20,8 @@ Chronological record of every system modification, database operation, and deplo
   - Created `activity_logs` database table (`backend/app/models/activity_log.py` + Alembic migration `0009_activity_logs`).
   - Implemented PII-scrubbed rotating file logger (`backend/app/core/logging_config.py` writing to `logs/app.log`) and automatic HTTP mutation audit recording (`backend/app/services/activity.py` + `RequestIdAndLoggingMiddleware`).
   - Added `/api/v1/activity-logs` endpoint (`backend/app/routers/activity.py`) and bilingual Activity Log UI (`web/src/pages/ActivityLogPage.tsx` at route `/activity`).
+
+- **18:05 BST** — **Cloud Deployment Blueprint & Auto-Seed Readiness**
+  - Updated `backend/Dockerfile` to run `python -m app.cli seed` idempotently right after `alembic upgrade head` on startup.
+  - Added `render.yaml` Blueprint for 1-click free-tier Docker deployment of the FastAPI backend on Render.
+
