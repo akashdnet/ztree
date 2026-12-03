@@ -18,6 +18,8 @@ interface PersonInstitutionItem {
   institution_id: string;
   person_id: string;
   role?: string | null;
+  designation?: string | null;
+  institution_name?: string | null;
   department?: string | null;
   joined_year?: number | null;
   left_year?: number | null;
@@ -161,11 +163,11 @@ function InstitutionLinkCard({
             href={`/institutions/${item.institution_id}`}
             className="text-xs font-bold text-slate-900 hover:text-blue-600 dark:text-white dark:hover:text-blue-400 transition"
           >
-            {item.institution?.name || 'প্রতিষ্ঠান'}
+            {item.institution_name || item.institution?.name || 'প্রতিষ্ঠান'}
           </a>
-          {item.role && (
+          {(item.designation || item.role) && (
             <p className="text-xs font-semibold text-slate-600 dark:text-slate-300 mt-0.5">
-              {item.role} {item.department ? `(${item.department})` : ''}
+              {item.designation || item.role} {item.department ? `(${item.department})` : ''}
             </p>
           )}
           {(item.joined_year || item.left_year) && (

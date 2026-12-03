@@ -18,6 +18,7 @@ class PersonBase(BaseModel):
     district_id: int | None = None
     upazila_id: int | None = None
     para_village: str | None = None
+    social_profiles: Any = Field(default_factory=list)
 
 
 class PersonCreate(PersonBase):
@@ -38,6 +39,7 @@ class PersonUpdate(BaseModel):
     district_id: int | None = None
     upazila_id: int | None = None
     para_village: str | None = None
+    social_profiles: Any = None
 
 
 class PersonResponse(PersonBase):

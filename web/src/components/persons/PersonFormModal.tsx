@@ -1,9 +1,15 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
-import { X, UserPlus, Loader2, Save } from 'lucide-react';
-import { apiFetch, type PersonResponse, type Schemas } from '../../api/client';
+import { X, UserPlus, Loader2, Save, Plus, Trash2 } from 'lucide-react';
+import { apiFetch, type PersonResponse } from '../../api/client';
 import { LocationPicker } from '../common/LocationPicker';
 import { DuplicateWarningBanner, type DuplicateCandidate } from './DuplicateWarningBanner';
+
+interface SocialLinkEntry {
+  platform: string;
+  url: string;
+  label?: string;
+}
 
 interface PersonFormModalProps {
   isOpen: boolean;
@@ -33,6 +39,7 @@ export function PersonFormModal({
   const [upazilaId, setUpazilaId] = useState<number | null>(null);
   const [paraVillage, setParaVillage] = useState<string | null>(null);
   const [addressDetail, setAddressDetail] = useState('');
+  const [socialLinks, setSocialLinks] = useState<SocialLinkEntry[]>([]);
 
   const [duplicates, setDuplicates] = useState<DuplicateCandidate[]>([]);
   const [isCheckingDup, setIsCheckingDup] = useState(false);
@@ -56,6 +63,29 @@ export function PersonFormModal({
       setUpazilaId(initialData.upazila_id || null);
       setParaVillage(initialData.para_village || null);
       setAddressDetail(initialData.address_detail || '');
+      if (initialData.social_profiles) {
+        if (Array.isArray(initialData.social_profiles)) {
+          setSocialLinks(
+            initialData.social_profiles.map((s: any) => ({
+              platform: s.platform || 'facebook',
+              url: s.url || s.link || '',
+              label: s.label || '',
+            }))
+          );
+        } else if (typeof initialData.social_profiles === 'object') {
+          setSocialLinks(
+            Object.entries(initialData.social_profiles).map(([platform, url]) => ({
+              platform,
+              url: String(url || ''),
+              label: '',
+            }))
+          );
+        } else {
+          setSocialLinks([]);
+        }
+      } else {
+        setSocialLinks([]);
+      }
     } else {
       setFullName('');
       setSurname('');
@@ -70,10 +100,40 @@ export function PersonFormModal({
       setUpazilaId(null);
       setParaVillage(null);
       setAddressDetail('');
+      setSocialLinks([]);
     }
     setDuplicates([]);
     setError(null);
   }, [initialData, isOpen]);
+
+  const handleAddSocialLink = (platform: string = 'facebook') => {
+    setSocialLinks((prev) => [...prev, { platform, url: '', label: '' }]);
+  };
+
+  const handleAddFbAccount = () => {
+    setSocialLinks((prev) => {
+      const fbCount = prev.filter((l) => l.platform === 'facebook').length;
+      const defaultLabel =
+        fbCount === 0
+          ? 'মেইন ফেসবুক'
+          : fbCount === 1
+          ? '২য় ফেসবুক'
+          : `${fbCount + 1}তম ফেসবুক`;
+      return [...prev, { platform: 'facebook', url: '', label: defaultLabel }];
+    });
+  };
+
+  const handleUpdateSocialLink = (index: number, field: keyof SocialLinkEntry, val: string) => {
+    setSocialLinks((prev) => {
+      const updated = [...prev];
+      updated[index] = { ...updated[index], [field]: val };
+      return updated;
+    });
+  };
+
+  const handleRemoveSocialLink = (index: number) => {
+    setSocialLinks((prev) => prev.filter((_, idx) => idx !== index));
+  };
 
   // Debounced live duplicate check (only for new person or when name changes)
   useEffect(() => {
@@ -134,7 +194,15 @@ export function PersonFormModal({
       .map((p) => p.trim())
       .filter(Boolean);
 
-    const payload: Schemas['PersonCreate'] = {
+    const validSocialProfiles = socialLinks
+      .filter((item) => item.url.trim().length > 0)
+      .map((item) => ({
+        platform: item.platform.trim() || 'facebook',
+        url: item.url.trim(),
+        label: item.label?.trim() || undefined,
+      }));
+
+    const payload: any = {
       full_name: fullName.trim(),
       surname: surname.trim() || null,
       nickname: nickname.trim() || null,
@@ -148,6 +216,7 @@ export function PersonFormModal({
       para_village: paraVillage,
       address_detail: addressDetail.trim() || null,
       is_self: isSelf,
+      social_profiles: validSocialProfiles,
     };
 
     try {
@@ -306,6 +375,128 @@ export function PersonFormModal({
               placeholder="01711..., +88018..., 019... (কমা দিয়ে আলাদা করুন)"
               className="block w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs font-medium placeholder-slate-400 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/20 dark:border-slate-700 dark:bg-slate-900 dark:text-white"
             />
+          </div>
+
+          {/* Social Profiles - Unlimited Multi-Account List */}
+          <div className="rounded-2xl border border-slate-100 bg-slate-50/70 p-4 dark:border-slate-800/80 dark:bg-slate-900/40 space-y-3">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <div className="text-xs font-semibold text-slate-900 dark:text-white flex items-center gap-2">
+                  <span>সামাজিক প্রোফাইল ও লিংক (Social Profiles)</span>
+                  {socialLinks.length > 0 && (
+                    <span className="rounded-full bg-blue-100 px-2 py-0.5 text-[10px] font-bold text-blue-700 dark:bg-blue-950 dark:text-blue-300">
+                      {socialLinks.length}টি লিংক
+                    </span>
+                  )}
+                </div>
+                <div className="text-[11px] text-slate-500 dark:text-slate-400">
+                  এক ব্যক্তির ১০টি ফেসবুক বা একাধিক যেকোনো সোশ্যাল অ্যাকাউন্ট ইচ্ছেমতো লেবেলসহ যোগ করতে পারবেন।
+                </div>
+              </div>
+              <div className="flex items-center gap-2">
+                <button
+                  type="button"
+                  onClick={handleAddFbAccount}
+                  className="inline-flex items-center gap-1 rounded-xl bg-blue-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-blue-700 shadow-sm transition"
+                  title="আরেকটি ফেসবুক অ্যাকাউন্ট যোগ করুন"
+                >
+                  <Plus className="h-3.5 w-3.5" />
+                  <span>+ ফেসবুক যোগ করুন</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => handleAddSocialLink('other')}
+                  className="inline-flex items-center gap-1 rounded-xl bg-slate-200/80 px-3 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-300 dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-700 transition"
+                  title="অন্যান্য প্ল্যাটফর্ম লিংক যোগ করুন"
+                >
+                  <Plus className="h-3.5 w-3.5" />
+                  <span>+ অন্য লিংক</span>
+                </button>
+              </div>
+            </div>
+
+            {socialLinks.length === 0 ? (
+              <div className="text-center py-4 text-xs text-slate-400 rounded-xl border border-dashed border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950">
+                কোনো সোশ্যাল লিংক যোগ করা নেই। &quot;+ ফেসবুক যোগ করুন&quot; বা &quot;+ অন্য লিংক&quot; বাটনে ক্লিক করে ইচ্ছেমতো লিংক যুক্ত করুন।
+              </div>
+            ) : (
+              <div className="space-y-2.5">
+                {socialLinks.map((link, idx) => (
+                  <div
+                    key={idx}
+                    className="flex flex-wrap sm:flex-nowrap items-center gap-2 rounded-xl bg-white p-2.5 border border-slate-200 dark:border-slate-700 dark:bg-slate-950 shadow-sm"
+                  >
+                    <span className="text-[11px] font-bold text-slate-400 w-4 text-center shrink-0">
+                      {idx + 1}.
+                    </span>
+
+                    <select
+                      value={link.platform}
+                      onChange={(e) => handleUpdateSocialLink(idx, 'platform', e.target.value)}
+                      className="w-32 shrink-0 rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs font-medium focus:border-blue-500 focus:outline-none dark:border-slate-700 dark:bg-slate-900 dark:text-white"
+                    >
+                      <option value="facebook">Facebook</option>
+                      <option value="linkedin">LinkedIn</option>
+                      <option value="twitter">X / Twitter</option>
+                      <option value="whatsapp">WhatsApp</option>
+                      <option value="telegram">Telegram</option>
+                      <option value="instagram">Instagram</option>
+                      <option value="youtube">YouTube</option>
+                      <option value="tiktok">TikTok</option>
+                      <option value="github">GitHub</option>
+                      <option value="website">Website</option>
+                      <option value="other">Other</option>
+                    </select>
+
+                    <input
+                      type="text"
+                      value={link.label || ''}
+                      onChange={(e) => handleUpdateSocialLink(idx, 'label', e.target.value)}
+                      placeholder="লেবেল (যেমন: মেইন আইডি, ২য় আইডি, পেজ)"
+                      className="w-44 shrink-0 rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs placeholder-slate-400 focus:border-blue-500 focus:outline-none dark:border-slate-700 dark:bg-slate-900 dark:text-white"
+                    >
+                    </input>
+
+                    <input
+                      type="text"
+                      value={link.url}
+                      onChange={(e) => handleUpdateSocialLink(idx, 'url', e.target.value)}
+                      placeholder="লিংক বা ইউজারনেম (যেমন: facebook.com/user1 বা user1)"
+                      className="flex-1 min-w-[140px] rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs placeholder-slate-400 focus:border-blue-500 focus:outline-none dark:border-slate-700 dark:bg-slate-900 dark:text-white"
+                    />
+
+                    <button
+                      type="button"
+                      onClick={() => handleRemoveSocialLink(idx)}
+                      title="মুছে ফেলুন"
+                      className="p-1.5 rounded-lg text-slate-400 hover:text-red-500 hover:bg-red-50 dark:hover:bg-red-950/40 transition"
+                    >
+                      <Trash2 className="h-4 w-4" />
+                    </button>
+                  </div>
+                ))}
+
+                <div className="flex items-center justify-center gap-3 pt-2 text-xs">
+                  <button
+                    type="button"
+                    onClick={handleAddFbAccount}
+                    className="inline-flex items-center gap-1 font-semibold text-blue-600 hover:underline dark:text-blue-400"
+                  >
+                    <Plus className="h-3.5 w-3.5" />
+                    <span>আরেকটি ফেসবুক যোগ করুন</span>
+                  </button>
+                  <span className="text-slate-300 dark:text-slate-700">|</span>
+                  <button
+                    type="button"
+                    onClick={() => handleAddSocialLink('other')}
+                    className="inline-flex items-center gap-1 font-semibold text-slate-600 hover:underline dark:text-slate-400"
+                  >
+                    <Plus className="h-3.5 w-3.5" />
+                    <span>অন্য সোশ্যাল লিংক যোগ করুন</span>
+                  </button>
+                </div>
+              </div>
+            )}
           </div>
 
           {/* Location Cascade */}

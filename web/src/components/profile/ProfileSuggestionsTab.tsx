@@ -182,10 +182,18 @@ export function ProfileSuggestionsTab({
 
   const isLoading = isProfileLoading || isFamilyLoading || isLinksLoading || isGroupsLoading;
 
-  const profileItems = profileData?.items || [];
-  const familyItems = familyData?.items || [];
-  const linksItems = linksData?.items || [];
-  const groupItems = groupsData?.items || [];
+  const profileItems: SuggestionEnvelope[] = Array.isArray(profileData)
+    ? profileData
+    : (profileData as any)?.items || [];
+  const familyItems: SuggestionEnvelope[] = Array.isArray(familyData)
+    ? familyData
+    : (familyData as any)?.items || [];
+  const linksItems: SuggestionEnvelope[] = Array.isArray(linksData)
+    ? linksData
+    : (linksData as any)?.items || [];
+  const groupItems: SuggestionEnvelope[] = Array.isArray(groupsData)
+    ? groupsData
+    : (groupsData as any)?.items || [];
 
   const allItems: SuggestionEnvelope[] = [
     ...familyItems,

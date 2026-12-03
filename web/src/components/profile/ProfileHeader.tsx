@@ -10,6 +10,8 @@ import {
   Loader2,
   Calendar,
   Briefcase,
+  Share2,
+  ExternalLink,
 } from 'lucide-react';
 import { apiFetch, type PersonResponse } from '../../api/client';
 import { PhotoUploadModal } from '../persons/PhotoUploadModal';
@@ -18,6 +20,87 @@ interface ProfileHeaderProps {
   person: PersonResponse;
   onEdit: () => void;
   onReload: () => void;
+}
+
+function formatSocialUrl(platform: string, rawUrl: string): string {
+  const url = rawUrl.trim();
+  if (url.startsWith('http://') || url.startsWith('https://')) {
+    return url;
+  }
+  const cleanHandle = url.replace(/^@/, '');
+  const p = platform.toLowerCase();
+  if (p === 'facebook') {
+    if (url.includes('facebook.com') || url.includes('fb.com')) {
+      return `https://${url}`;
+    }
+    return `https://facebook.com/${cleanHandle}`;
+  }
+  if (p === 'twitter' || p === 'x') {
+    if (url.includes('twitter.com') || url.includes('x.com')) {
+      return `https://${url}`;
+    }
+    return `https://x.com/${cleanHandle}`;
+  }
+  if (p === 'linkedin') {
+    if (url.includes('linkedin.com')) {
+      return `https://${url}`;
+    }
+    return `https://linkedin.com/in/${cleanHandle}`;
+  }
+  if (p === 'instagram') {
+    if (url.includes('instagram.com')) {
+      return `https://${url}`;
+    }
+    return `https://instagram.com/${cleanHandle}`;
+  }
+  if (p === 'youtube') {
+    if (url.includes('youtube.com')) {
+      return `https://${url}`;
+    }
+    return `https://youtube.com/@${cleanHandle}`;
+  }
+  if (p === 'github') {
+    if (url.includes('github.com')) {
+      return `https://${url}`;
+    }
+    return `https://github.com/${cleanHandle}`;
+  }
+  if (p === 'whatsapp') {
+    const cleanPhone = url.replace(/[^0-9]/g, '');
+    return `https://wa.me/${cleanPhone}`;
+  }
+  if (p === 'telegram') {
+    if (url.includes('t.me')) {
+      return `https://${url}`;
+    }
+    return `https://t.me/${cleanHandle}`;
+  }
+  return `https://${url}`;
+}
+
+function getPlatformBadgeStyle(platform: string): string {
+  const p = platform.toLowerCase();
+  switch (p) {
+    case 'facebook':
+      return 'bg-blue-50 text-blue-700 border-blue-200 hover:bg-blue-100 dark:bg-blue-950/60 dark:text-blue-300 dark:border-blue-800';
+    case 'linkedin':
+      return 'bg-sky-50 text-sky-700 border-sky-200 hover:bg-sky-100 dark:bg-sky-950/60 dark:text-sky-300 dark:border-sky-800';
+    case 'twitter':
+    case 'x':
+      return 'bg-slate-100 text-slate-800 border-slate-300 hover:bg-slate-200 dark:bg-slate-800 dark:text-slate-200 dark:border-slate-700';
+    case 'whatsapp':
+      return 'bg-emerald-50 text-emerald-700 border-emerald-200 hover:bg-emerald-100 dark:bg-emerald-950/60 dark:text-emerald-300 dark:border-emerald-800';
+    case 'instagram':
+      return 'bg-pink-50 text-pink-700 border-pink-200 hover:bg-pink-100 dark:bg-pink-950/60 dark:text-pink-300 dark:border-pink-800';
+    case 'youtube':
+      return 'bg-red-50 text-red-700 border-red-200 hover:bg-red-100 dark:bg-red-950/60 dark:text-red-300 dark:border-red-800';
+    case 'telegram':
+      return 'bg-cyan-50 text-cyan-700 border-cyan-200 hover:bg-cyan-100 dark:bg-cyan-950/60 dark:text-cyan-300 dark:border-cyan-800';
+    case 'github':
+      return 'bg-slate-200 text-slate-900 border-slate-300 hover:bg-slate-300 dark:bg-slate-800 dark:text-slate-100 dark:border-slate-700';
+    default:
+      return 'bg-slate-100 text-slate-700 border-slate-200 hover:bg-blue-50 hover:text-blue-600 dark:bg-slate-800 dark:text-slate-300 dark:border-slate-700';
+  }
 }
 
 export function ProfileHeader({
@@ -149,6 +232,60 @@ export function ProfileHeader({
                   <span className="font-mono">{person.phones.join(', ')}</span>
                 </div>
               )}
+
+              {/* Social Profiles */}
+              {(() => {
+                const links: { platform: string; url: string; label?: string }[] = [];
+                if (Array.isArray(person.social_profiles)) {
+                  person.social_profiles.forEach((s: any) => {
+                    if (s && (s.url || s.link)) {
+                      links.push({
+                        platform: s.platform || 'link',
+                        url: s.url || s.link,
+                        label: s.label || undefined,
+                      });
+                    }
+                  });
+                } else if (person.social_profiles && typeof person.social_profiles === 'object') {
+                  Object.entries(person.social_profiles).forEach(([platform, url]) => {
+                    if (url && typeof url === 'string' && url.trim()) {
+                      links.push({
+                        platform,
+                        url: url.trim(),
+                      });
+                    }
+                  });
+                }
+
+                if (links.length === 0) return null;
+
+                return (
+                  <div className="flex flex-wrap items-center gap-2 pt-0.5">
+                    {links.map((item, idx) => {
+                      const displayTitle = item.label
+                        ? `${item.platform} (${item.label})`
+                        : item.platform;
+                      const formattedHref = formatSocialUrl(item.platform, item.url);
+                      const badgeStyle = getPlatformBadgeStyle(item.platform);
+
+                      return (
+                        <a
+                          key={`${item.platform}-${idx}`}
+                          href={formattedHref}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className={`inline-flex items-center gap-1.5 rounded-xl border px-3 py-1 text-xs font-semibold shadow-xs transition ${badgeStyle}`}
+                          title={`${displayTitle} — ${formattedHref}`}
+                        >
+                          <Share2 className="h-3 w-3 opacity-70" />
+                          <span className="capitalize">{displayTitle}</span>
+                          <ExternalLink className="h-2.5 w-2.5 opacity-60" />
+                        </a>
+                      );
+                    })}
+                  </div>
+                );
+              })()}
             </div>
           </div>
         </div>

@@ -11,6 +11,8 @@ interface AuthState {
   setUser: (user: UserResponse | null) => void;
 }
 
+let checkAuthPromise: Promise<void> | null = null;
+
 export const useAuthStore = create<AuthState>((set) => {
   // Listen for 401 unauthorized events from client.ts
   if (typeof window !== 'undefined') {
@@ -65,28 +67,56 @@ export const useAuthStore = create<AuthState>((set) => {
     },
 
     checkAuth: async () => {
-      const refreshToken = authStorage.getRefreshToken();
-      if (!refreshToken) {
-        set({ user: null, isAuthenticated: false, isLoading: false });
-        return;
+      if (checkAuthPromise) {
+        return checkAuthPromise;
       }
 
-      try {
-        // Try refresh to get new access token
-        const tokenData = await apiFetch<TokenResponse>('/api/v1/auth/refresh', {
-          method: 'POST',
-          body: JSON.stringify({ refresh_token: refreshToken }),
-        });
-        authStorage.setAccessToken(tokenData.access_token);
-        authStorage.setRefreshToken(tokenData.refresh_token);
+      checkAuthPromise = (async () => {
+        const refreshToken = authStorage.getRefreshToken();
+        if (!refreshToken) {
+          set({ user: null, isAuthenticated: false, isLoading: false });
+          return;
+        }
 
-        const me = await apiFetch<UserResponse>('/api/v1/auth/me');
-        authStorage.setUser(me);
-        set({ user: me, isAuthenticated: true, isLoading: false });
-      } catch {
-        authStorage.clear();
-        set({ user: null, isAuthenticated: false, isLoading: false });
-      }
+        try {
+          const accessToken = authStorage.getAccessToken();
+          if (accessToken) {
+            try {
+              const me = await apiFetch<UserResponse>('/api/v1/auth/me');
+              authStorage.setUser(me);
+              set({ user: me, isAuthenticated: true, isLoading: false });
+              return;
+            } catch {
+              // Access token expired or invalid, proceed to refresh
+            }
+          }
+
+          const currentRefreshToken = authStorage.getRefreshToken();
+          if (!currentRefreshToken) {
+            set({ user: null, isAuthenticated: false, isLoading: false });
+            return;
+          }
+
+          // Try refresh to get new access token
+          const tokenData = await apiFetch<TokenResponse>('/api/v1/auth/refresh', {
+            method: 'POST',
+            body: JSON.stringify({ refresh_token: currentRefreshToken }),
+          });
+          authStorage.setAccessToken(tokenData.access_token);
+          authStorage.setRefreshToken(tokenData.refresh_token);
+
+          const me = await apiFetch<UserResponse>('/api/v1/auth/me');
+          authStorage.setUser(me);
+          set({ user: me, isAuthenticated: true, isLoading: false });
+        } catch {
+          authStorage.clear();
+          set({ user: null, isAuthenticated: false, isLoading: false });
+        } finally {
+          checkAuthPromise = null;
+        }
+      })();
+
+      return checkAuthPromise;
     },
 
     setUser: (user: UserResponse | null) => {

@@ -1,3 +1,4 @@
+from typing import Any
 import uuid
 
 from sqlalchemy import (
@@ -10,7 +11,7 @@ from sqlalchemy import (
     String,
     Text,
 )
-from sqlalchemy.dialects.postgresql import ARRAY, UUID
+from sqlalchemy.dialects.postgresql import ARRAY, JSONB, UUID
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from app.core.db import Base
@@ -90,6 +91,12 @@ class Person(Base, SyncMixin):
         nullable=True,
     )
     para_village: Mapped[str | None] = mapped_column(Text, nullable=True)
+    social_profiles: Mapped[Any] = mapped_column(
+        JSONB,
+        default=list,
+        server_default="[]",
+        nullable=False,
+    )
 
     is_self: Mapped[bool] = mapped_column(Boolean, default=False, nullable=False)
     merged_into_id: Mapped[uuid.UUID | None] = mapped_column(

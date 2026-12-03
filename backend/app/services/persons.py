@@ -176,6 +176,7 @@ def create_person(data: PersonCreate, db: Session, commit: bool = True) -> Perso
         upazila_id=upz_id,
         para_village=data.para_village.strip() if data.para_village else None,
         is_self=data.is_self,
+        social_profiles=data.social_profiles if data.social_profiles is not None else [],
         search_text=st,
     )
 
@@ -218,6 +219,9 @@ def update_person(person_id: uuid.UUID, data: PersonUpdate, db: Session) -> Pers
     # Phones normalization
     if "phones" in update_dict and update_dict["phones"] is not None:
         person.phones = normalize_phones(update_dict["phones"])
+
+    if "social_profiles" in update_dict and update_dict["social_profiles"] is not None:
+        person.social_profiles = update_dict["social_profiles"]
 
     # Update other scalar fields
     for field in (
