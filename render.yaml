@@ -24,14 +24,10 @@ services:
       - key: REFRESH_TOKEN_EXPIRE_DAYS
         value: "30"
       - key: CORS_ORIGINS
-        sync: false
+        value: https://ztree-dkv.pages.dev
       - key: STORAGE_BACKEND
-        value: r2
+        value: local
       - key: R2_ACCOUNT_ID
-        sync: false
-      - key: R2_ACCESS_KEY_ID
-        sync: false
-      - key: R2_SECRET_ACCESS_KEY
-        sync: false
+        value: bddfd0da1304bd2d1d734be1a4663d10
       - key: R2_BUCKET
         value: personal-graph-media
