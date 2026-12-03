@@ -1,3 +1,4 @@
+from app.models.activity_log import ActivityLog
 from app.models.dossier import DossierCache
 from app.models.group import FamilyGroup, GroupLink, GroupMember
 from app.models.institution import Institution, PersonInstitution
@@ -29,4 +30,5 @@ __all__ = [
     "NoteMention",
     "SuggestionDismissal",
     "DossierCache",
+    "ActivityLog",
 ]

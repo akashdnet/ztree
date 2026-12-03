@@ -18,6 +18,7 @@
     "decision": "Decision Lab",
     "alerts": "Alerts & Intel",
     "search": "Search",
+    "activity": "Activity Log",
     "settings": "Settings",
     "logout": "Logout"
   },
@@ -419,5 +420,20 @@
       "top_mediators": "Top Ranked Mediators",
       "excluded_badge": "conflicted persons excluded"
     }
+  },
+  "activity": {
+    "title": "Activity Log",
+    "subtitle": "Chronological timeline of actions performed across the system",
+    "filter_entity": "Filter by Entity",
+    "all_entities": "All Entities",
+    "refresh": "Refresh",
+    "empty": "No activity logs recorded yet.",
+    "time": "Timestamp",
+    "action": "Action",
+    "entity": "Entity",
+    "summary": "Details",
+    "request_id": "Request ID",
+    "total_records": "Total events",
+    "load_more": "Load More"
   }
 }

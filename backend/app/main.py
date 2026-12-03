@@ -13,9 +13,12 @@ from starlette.responses import Response
 from starlette.staticfiles import StaticFiles
 
 from app.core.config import get_settings
+from app.core.db import SessionLocal
 from app.core.deps import limiter
 from app.core.errors import register_error_handlers
+from app.core.logging_config import configure_logging
 from app.routers import (
+    activity,
     auth,
     backup,
     decision,
@@ -35,7 +38,9 @@ from app.routers import (
     suggestions,
     sync,
 )
+from app.services.activity import classify_http_mutation, record_activity
 
+configure_logging()
 settings = get_settings()
 
 app = FastAPI(
@@ -88,6 +93,8 @@ app.include_router(backup.router)
 app.include_router(backup.router, prefix="/api/v1")
 app.include_router(sync.router)
 app.include_router(sync.router, prefix="/api/v1")
+app.include_router(activity.router)
+app.include_router(activity.router, prefix="/api/v1")
 
 # Mount local media directory for avatars/photos (§3.6)
 local_media_dir = Path(settings.LOCAL_STORAGE_DIR).resolve()
@@ -128,6 +135,34 @@ class RequestIdAndLoggingMiddleware(BaseHTTPMiddleware):
             response.status_code,
             duration_ms,
         )
+
+        # Persist database activity log for successful mutations
+        if 200 <= response.status_code < 300:
+            classified = classify_http_mutation(request.method, request.url.path)
+            if classified:
+                action, entity_type, entity_id, summary = classified
+                db = SessionLocal()
+                try:
+                    record_activity(
+                        db=db,
+                        action=action,
+                        entity_type=entity_type,
+                        entity_id=entity_id,
+                        summary=summary,
+                        request_id=req_id,
+                        meta={
+                            "method": request.method,
+                            "path": request.url.path,
+                            "status_code": response.status_code,
+                            "duration_ms": round(duration_ms, 2),
+                        },
+                    )
+                except Exception:
+                    db.rollback()
+                    logger.debug("Activity log skipped or failed for %s", request.url.path)
+                finally:
+                    db.close()
+
         return response
 
 

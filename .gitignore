@@ -28,6 +28,7 @@ wheels/
 .coverage
 htmlcov/
 *.log
+logs/
 
 # Node
 web/node_modules/

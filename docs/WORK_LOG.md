@@ -1,0 +1,22 @@
+# Project Work Log (কাজের লগ)
+
+Chronological record of every system modification, database operation, and deployment step with exact timestamps.
+
+---
+
+### 2026-12-03
+
+- **17:54 BST** — **Relaxed Family Group Membership Constraint (`f97a8e3`)**
+  - Updated `validate_family_membership` in `backend/app/services/groups.py` so adding a person to a `family` group no longer requires an existing `family` relationship edge between members.
+  - Updated `web/src/pages/GroupDetailPage.tsx` label to remove the "Family Validation enforced" warning.
+  - Updated `backend/tests/test_groups.py` (7/7 tests passing) and recorded architectural change in `docs/DECISIONS.md`.
+
+- **17:56 BST** — **Database Entity Cleanup (`d9a7356`)**
+  - Added `reset-data` CLI command in `backend/app/cli.py`.
+  - Cleared all previous test/demo records (`persons`, `relationships`, `relationship_history`, `institutions`, `person_institutions`, `family_groups`, `group_members`, `group_links`, `notes`, `note_mentions`, `suggestion_dismissals`, `dossier_cache`, `refresh_tokens`) and reset `sync_seq_global`.
+  - Preserved the `owner` login account (`users`: 1) and reference seed datasets (`locations`: 567, `relation_types`: 32).
+
+- **18:00 BST** — **Activity Log & Structured File Logging**
+  - Created `activity_logs` database table (`backend/app/models/activity_log.py` + Alembic migration `0009_activity_logs`).
+  - Implemented PII-scrubbed rotating file logger (`backend/app/core/logging_config.py` writing to `logs/app.log`) and automatic HTTP mutation audit recording (`backend/app/services/activity.py` + `RequestIdAndLoggingMiddleware`).
+  - Added `/api/v1/activity-logs` endpoint (`backend/app/routers/activity.py`) and bilingual Activity Log UI (`web/src/pages/ActivityLogPage.tsx` at route `/activity`).

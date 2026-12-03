@@ -1,7 +1,9 @@
 import type { components } from './schema';
 
 export type Schemas = components['schemas'];
-export type PersonResponse = Schemas['PersonResponse'];
+export type PersonResponse = Schemas['PersonResponse'] & {
+  social_profiles?: any;
+};
 export type RelationshipResponse = Schemas['RelationshipResponse'];
 export type InstitutionResponse = Schemas['InstitutionResponse'];
 export type GroupResponse = Schemas['GroupResponse'];
@@ -741,6 +743,36 @@ export const backupApi = {
       method: 'POST',
       body: formData,
     });
+  },
+};
+
+export interface ActivityLogItem {
+  id: string;
+  created_at: string;
+  action: string;
+  entity_type: string;
+  entity_id: string | null;
+  summary: string;
+  request_id: string | null;
+  meta: Record<string, unknown> | null;
+}
+
+export interface ActivityLogListResponse {
+  items: ActivityLogItem[];
+  total: number;
+  limit: number;
+  offset: number;
+}
+
+export const activityApi = {
+  list: (params?: { entity_type?: string; action?: string; limit?: number; offset?: number }) => {
+    const sp = new URLSearchParams();
+    if (params?.entity_type) sp.set('entity_type', params.entity_type);
+    if (params?.action) sp.set('action', params.action);
+    if (params?.limit) sp.set('limit', String(params.limit));
+    if (params?.offset) sp.set('offset', String(params.offset));
+    const qs = sp.toString();
+    return apiFetch<ActivityLogListResponse>(`/api/v1/activity-logs${qs ? `?${qs}` : ''}`);
   },
 };
 

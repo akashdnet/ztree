@@ -134,6 +134,21 @@ def reset_data(confirm: bool = False) -> None:
 
         db.execute(text("SELECT setval('sync_seq_global', 1, false);"))
         db.commit()
+
+        try:
+            from app.services.activity import record_activity
+
+            total_deleted = sum(deleted_counts.values())
+            record_activity(
+                db=db,
+                action="reset_data",
+                entity_type="system",
+                summary=f"Cleared {total_deleted} previous entity rows while preserving owner & seeds",
+                meta={"deleted_counts": deleted_counts},
+            )
+        except Exception:
+            db.rollback()
+
         print("Database entity data cleared successfully:")
         for tbl, cnt in deleted_counts.items():
             print(f"  - {tbl}: {cnt} rows deleted")

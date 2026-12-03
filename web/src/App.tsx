@@ -16,6 +16,7 @@ import { SettingsPage } from './pages/SettingsPage';
 import { GraphPage } from './pages/GraphPage';
 import { DecisionLabPage } from './pages/DecisionLabPage';
 import { AlertsPage } from './pages/AlertsPage';
+import { ActivityLogPage } from './pages/ActivityLogPage';
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -48,6 +49,7 @@ export function App(): React.ReactElement {
               <Route path="/graph" element={<GraphPage />} />
               <Route path="/decision" element={<DecisionLabPage />} />
               <Route path="/alerts" element={<AlertsPage />} />
+              <Route path="/activity" element={<ActivityLogPage />} />
             </Route>
           </Route>
 
