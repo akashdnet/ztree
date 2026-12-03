@@ -2,6 +2,8 @@ import argparse
 import getpass
 import sys
 
+from sqlalchemy import text
+
 from app.core.constants import PASSWORD_MIN_LENGTH
 from app.core.db import SessionLocal
 from app.core.security import hash_password
@@ -96,6 +98,52 @@ def seed_data() -> None:
     )
 
 
+def reset_data(confirm: bool = False) -> None:
+    """Wipe all user-entered graph/CRM data while preserving owner login & reference seeds."""
+    if not confirm:
+        ans = input(
+            "WARNING: This will delete all persons, relationships, institutions, groups, and notes.\n"
+            "Owner login and location/relation reference data will be preserved.\n"
+            "Type 'YES' to proceed: "
+        )
+        if ans.strip() != "YES":
+            print("Aborted.")
+            sys.exit(0)
+
+    db = SessionLocal()
+    try:
+        tables = [
+            "suggestion_dismissals",
+            "note_mentions",
+            "notes",
+            "group_links",
+            "group_members",
+            "person_institutions",
+            "relationship_history",
+            "relationships",
+            "family_groups",
+            "institutions",
+            "dossier_cache",
+            "persons",
+            "refresh_tokens",
+        ]
+        deleted_counts: dict[str, int] = {}
+        for tbl in tables:
+            res = db.execute(text(f"DELETE FROM {tbl};"))
+            deleted_counts[tbl] = res.rowcount or 0
+
+        db.execute(text("SELECT setval('sync_seq_global', 1, false);"))
+        db.commit()
+        print("Database entity data cleared successfully:")
+        for tbl, cnt in deleted_counts.items():
+            print(f"  - {tbl}: {cnt} rows deleted")
+    except Exception:
+        db.rollback()
+        raise
+    finally:
+        db.close()
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description="Personal Graph CLI")
     subparsers = parser.add_subparsers(dest="command", required=True)
@@ -112,6 +160,12 @@ def main() -> None:
     # seed
     subparsers.add_parser("seed", help="Seed reference datasets")
 
+    # reset-data
+    reset_parser = subparsers.add_parser(
+        "reset-data", help="Delete all entity/demo data while keeping owner & reference seeds"
+    )
+    reset_parser.add_argument("--yes", action="store_true", help="Skip interactive confirmation")
+
     args = parser.parse_args()
 
     if args.command == "create-owner":
@@ -120,6 +174,8 @@ def main() -> None:
         reset_lockout(args.username)
     elif args.command == "seed":
         seed_data()
+    elif args.command == "reset-data":
+        reset_data(confirm=args.yes)
 
 
 if __name__ == "__main__":
