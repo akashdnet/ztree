@@ -25,3 +25,10 @@ Chronological record of every system modification, database operation, and deplo
   - Updated `backend/Dockerfile` to run `python -m app.cli seed` idempotently right after `alembic upgrade head` on startup.
   - Added `render.yaml` Blueprint for 1-click free-tier Docker deployment of the FastAPI backend on Render.
 
+- **19:03 BST** — **Production Live Deployment (Neon + Render + Cloudflare Pages)**
+  - Provisioned Neon PostgreSQL (`personal-graph-db`, `ap-southeast-1`, `pg_trgm` enabled, pooled connection).
+  - Deployed FastAPI backend (`personal-graph-api`) on Render at `https://personal-graph-api.onrender.com`.
+  - Deployed React/Vite frontend (`ztree`) on Cloudflare Pages at `https://ztree-dkv.pages.dev` with `VITE_API_BASE_URL` pointing to Render.
+  - Updated `web/public/_headers` CSP to allow `fonts.googleapis.com` and `fonts.gstatic.com` for `Noto Sans Bengali` and `Hind Siliguri`.
+
+
